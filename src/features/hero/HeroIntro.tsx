@@ -1,0 +1,31 @@
+import type { PointerEvent } from 'react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { profile } from '../../i18n/profile'
+import HeroWatermark from './HeroWatermark'
+
+type Props = { title: string; statement: string; contact: string; work: string }
+
+export default function HeroIntro({ title, statement, contact, work }: Props) {
+  function followPointer(event: PointerEvent<HTMLHeadingElement>) {
+    if (event.pointerType === 'touch') return
+    const heading = event.currentTarget
+    const bounds = heading.getBoundingClientRect()
+    heading.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
+    heading.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
+  }
+
+  return <>
+    <HeroWatermark />
+    <p className="hero-byline">{profile.role}</p>
+    <h1 id="hero-title" onPointerMove={followPointer} onPointerLeave={({ currentTarget }) => {
+      currentTarget.style.removeProperty('--pointer-x')
+      currentTarget.style.removeProperty('--pointer-y')
+    }}>{title}</h1>
+    <p className="hero-statement">{statement.split(/<focus>(.*?)<\/focus>/g).map((part, index) =>
+      index % 2 ? <mark key={index}>{part}</mark> : part)}</p>
+    <div className="hero-actions">
+      <a className="hero-work" href="#work">{work} <ArrowDown size={18} aria-hidden="true" /></a>
+      <a className="hero-contact" href="#contact">{contact} <ArrowUpRight size={18} aria-hidden="true" /></a>
+    </div>
+  </>
+}

@@ -1,4 +1,4 @@
-import { type RefObject, useCallback, useEffect, useState } from 'react'
+import { type RefObject, useCallback, useLayoutEffect, useState } from 'react'
 
 type MobileMenuOptions = {
   menuRef: RefObject<HTMLDivElement | null>
@@ -6,17 +6,20 @@ type MobileMenuOptions = {
 }
 
 const focusableSelector =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  'a[href], button:not([disabled]), input:checked, [tabindex]:not([tabindex="-1"])'
 
 export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
   const [isOpen, setIsOpen] = useState(false)
   const close = useCallback(() => setIsOpen(false), [])
   const toggle = useCallback(() => setIsOpen((current) => !current), [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return
 
     const previousOverflow = document.body.style.overflow
+    const desktop = window.matchMedia('(min-width: 861px)')
+    const closeOnDesktop = () => { if (desktop.matches) close() }
+    const menu = menuRef.current
     const trigger = triggerRef.current
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -43,17 +46,28 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
       }
     }
 
+    const background = document.querySelectorAll<HTMLElement>(
+      '.skip-link:not([inert]), .section-rail:not([inert]), .brand:not([inert]), main:not([inert])',
+    )
+    background.forEach(element => { element.inert = true })
     document.body.style.overflow = 'hidden'
+    desktop.addEventListener('change', closeOnDesktop)
+    window.addEventListener('popstate', close)
     window.addEventListener('keydown', handleKeyDown)
     const focusFrame = window.requestAnimationFrame(() => {
       menuRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus()
     })
 
     return () => {
+      background.forEach(element => { element.inert = false })
       window.cancelAnimationFrame(focusFrame)
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
-      trigger?.focus()
+      desktop.removeEventListener('change', closeOnDesktop)
+      window.removeEventListener('popstate', close)
+      if (!desktop.matches && (menu?.contains(document.activeElement) || document.activeElement === document.body)) {
+        trigger?.focus({ preventScroll: true })
+      }
     }
   }, [close, isOpen, menuRef, triggerRef])
 

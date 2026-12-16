@@ -1,19 +1,40 @@
 .theme-switcher {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-
-.theme-switcher:hover {
-  background: var(--lime);
-  color: #020305;
-  transform: rotate(10deg);
+.theme-switcher label { position: relative; cursor: pointer; }
+.theme-switcher input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme-switcher span {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  color: var(--muted);
+}
+.theme-switcher span::before {
+  content: "";
+  position: absolute;
+  inset: 5px 2px;
+  border-radius: 6px;
+}
+.theme-switcher svg { position: relative; }
+.theme-switcher label:hover span { color: var(--ink); }
+.theme-switcher input:checked + span { color: var(--carbon); }
+.theme-switcher input:checked + span::before { background: var(--brand-lime); }
+.theme-switcher input:focus-visible + span::before {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }

@@ -1,20 +1,31 @@
-import { memo } from 'react'
+import { useId } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { usePortfolio } from '../../../app/providers/usePortfolio'
 import type { ThemeCode } from '../../types'
 import './ThemeSwitcher.css'
 
 type ThemeSwitcherProps = {
-  label: string
   onToggle: () => void
   theme: ThemeCode
 }
 
-function ThemeSwitcher({ label, onToggle, theme }: ThemeSwitcherProps) {
+export default function ThemeSwitcher({ onToggle, theme }: ThemeSwitcherProps) {
+  const { t } = usePortfolio()
+  const group = useId()
+
   return (
-    <button className="theme-switcher" type="button" aria-label={label} title={label} onClick={onToggle}>
-      {theme === 'dark' ? <Sun aria-hidden="true" size={17} /> : <Moon aria-hidden="true" size={17} />}
-    </button>
+    <fieldset className="theme-switcher" aria-label={t('nav.themeSelector')}>
+      {(['light', 'dark'] as const).map(value => {
+        const Icon = value === 'light' ? Sun : Moon
+        const label = t(value === 'light' ? 'nav.themeLight' : 'nav.themeDark')
+        return (
+          <label key={value} title={label}>
+            <input type="radio" name={group} value={value} aria-label={label}
+              checked={theme === value} onChange={onToggle} />
+            <span><Icon size={16} aria-hidden="true" /></span>
+          </label>
+        )
+      })}
+    </fieldset>
   )
 }
-
-export default memo(ThemeSwitcher)

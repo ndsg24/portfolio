@@ -1,0 +1,13 @@
+.react-bits-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.react-bits-background:not([data-ready]) {
+  background: var(--effect-poster) center / cover no-repeat;
+}

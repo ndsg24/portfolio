@@ -1,0 +1,140 @@
+import { useEffect, useRef, type RefObject } from 'react'
+import { useTheme } from '../../../app/providers/useTheme'
+import bruma from './bruma.frag?raw'
+import grainient from './grainient.frag?raw'
+import iridescence from './iridescence.frag?raw'
+import './ReactBitsBackground.css'
+
+const fragments = { iridescence, grainient, bruma }
+
+// Adapted from React Bits by David Haz. Each fragment identifies its upstream effect.
+// The upstream license is included in public/react-bits-LICENSE.txt.
+const vertex = `#version 300 es
+const vec2 corners[3] = vec2[3](vec2(-1., -1.), vec2(3., -1.), vec2(-1., 3.));
+void main() { gl_Position = vec4(corners[gl_VertexID], 0., 1.); }`
+
+function createProgram(gl: WebGL2RenderingContext, fragment: string) {
+  const program = gl.createProgram()
+  if (!program) return null
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    const shader = gl.createShader(type)
+    if (!shader) {
+      gl.deleteProgram(program)
+      return null
+    }
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program
+  gl.deleteProgram(program)
+  return null
+}
+
+export default function ReactBitsBackground({ effect, paused = false, speed = 1, visibilityRef }: {
+  effect: keyof typeof fragments
+  paused?: boolean
+  speed?: number
+  visibilityRef?: RefObject<HTMLElement | null>
+}) {
+  const { theme } = useTheme()
+  const light = theme === 'light'
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const controls = useRef({ light, paused, speed })
+  const refresh = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    controls.current = { light, paused, speed }
+    refresh.current()
+  }, [light, paused, speed])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power' })
+    if (!gl) return
+    let program = createProgram(gl, fragments[effect])
+    if (!program) return
+    const uniforms = (linked: WebGLProgram) => ({
+      time: gl.getUniformLocation(linked, 'uTime'),
+      size: gl.getUniformLocation(linked, 'uResolution'),
+      light: gl.getUniformLocation(linked, 'uLight'),
+    })
+    let locations = uniforms(program)
+    let phase = 8.0
+    let previous = 0
+    let frame = 0
+    let visible = false
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+    function draw(now: number) {
+      frame = 0
+      if (!canvas || !gl || !program || !visible || document.hidden || gl.isContextLost()) return
+      const moving = !controls.current.paused && !reduced.matches
+      if (!previous || now - previous >= 1000 / 32) {
+        if (moving && previous) phase += Math.min(now - previous, 100) * 0.00043 * controls.current.speed
+        previous = now
+        gl.viewport(0, 0, canvas.width, canvas.height)
+        gl.useProgram(program)
+        gl.uniform1f(locations.time, phase)
+        gl.uniform2f(locations.size, canvas.width, canvas.height)
+        gl.uniform1f(locations.light, controls.current.light ? 1 : 0)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        canvas.dataset.ready = 'true'
+      }
+      if (moving) frame = requestAnimationFrame(draw)
+    }
+
+    function restart() {
+      cancelAnimationFrame(frame)
+      previous = 0
+      if (visible && !document.hidden) frame = requestAnimationFrame(draw)
+    }
+
+    const resize = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1_500_000 / Math.max(1, width * height)))
+      canvas.width = Math.max(1, Math.round(width * ratio))
+      canvas.height = Math.max(1, Math.round(height * ratio))
+      restart()
+    })
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      restart()
+    })
+    const onLost = (event: Event) => {
+      event.preventDefault()
+      cancelAnimationFrame(frame)
+      delete canvas.dataset.ready
+    }
+    const onRestored = () => {
+      program = createProgram(gl, fragments[effect])
+      if (!program) return
+      locations = uniforms(program)
+      restart()
+    }
+    refresh.current = restart
+    observer.observe(visibilityRef?.current ?? canvas)
+    resize.observe(canvas)
+    document.addEventListener('visibilitychange', restart)
+    reduced.addEventListener('change', restart)
+    canvas.addEventListener('webglcontextlost', onLost)
+    canvas.addEventListener('webglcontextrestored', onRestored)
+    return () => {
+      refresh.current = () => {}
+      cancelAnimationFrame(frame)
+      resize.disconnect()
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', restart)
+      reduced.removeEventListener('change', restart)
+      canvas.removeEventListener('webglcontextlost', onLost)
+      canvas.removeEventListener('webglcontextrestored', onRestored)
+      gl.deleteProgram(program)
+      delete canvas.dataset.ready
+    }
+  }, [effect, visibilityRef])
+
+  return <canvas className="react-bits-background" data-effect={effect} ref={canvasRef} aria-hidden="true" />
+}

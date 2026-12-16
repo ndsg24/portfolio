@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { getStoredTheme, setStoredTheme } from '../../shared/lib/storage'
 import type { ThemeCode } from '../../shared/types'
 
@@ -9,23 +9,34 @@ function applyTheme(theme: ThemeCode) {
 
   root.dataset.theme = theme
   root.style.colorScheme = theme
-  themeColor?.setAttribute('content', theme === 'light' ? '#ffffff' : '#020305')
+  themeColor?.setAttribute('content', theme === 'light' ? '#f7f7f3' : '#08090b')
   if (favicon) {
-    favicon.href = `${import.meta.env.BASE_URL}${theme === 'light' ? 'favicon-light.svg' : 'favicon.svg'}`
+    favicon.href = `${import.meta.env.BASE_URL}${theme === 'light' ? 'favicon-light.svg?v=2' : 'favicon.svg?v=2'}`
   }
 }
 
 export function usePortfolioTheme() {
-  const [theme, setTheme] = useState<ThemeCode>(getStoredTheme)
+  const [preference, setPreference] = useState(getStoredTheme)
+  const [systemLight, setSystemLight] = useState(() => matchMedia('(prefers-color-scheme: light)').matches)
+  const theme = preference ?? (systemLight ? 'light' : 'dark')
+
+  useEffect(() => {
+    const system = matchMedia('(prefers-color-scheme: light)')
+    const sync = () => setSystemLight(system.matches)
+    system.addEventListener('change', sync)
+    sync()
+    return () => system.removeEventListener('change', sync)
+  }, [])
 
   useLayoutEffect(() => {
     applyTheme(theme)
-    setStoredTheme(theme)
   }, [theme])
 
   const toggleTheme = useCallback(() => {
-    setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')
-  }, [])
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setStoredTheme(next)
+    setPreference(next)
+  }, [theme])
 
   return { theme, toggleTheme }
 }

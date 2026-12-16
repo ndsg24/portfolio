@@ -1,12 +1,1 @@
-Company logos used by the portfolio:
-
-- amaris.webp
-- cencosud.png
-- esmax.png
-- kti.png
-- logistica.png
-- ripley.png
-
-These files are mapped in `src/lib/companyMarks.js`.
-
-The UI reads optimized transparent assets from `clean/*.png`.
+El portafolio carga los logos WebP de `clean/` y `cencosud.png` para Cencosud y Cencosud ITX. La correspondencia está en `src/features/experience/companyMarks.ts`.

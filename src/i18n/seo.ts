@@ -1,28 +1,19 @@
-import type { LanguageCode } from "../shared/types";
+import type { LanguageCode } from '../shared/types'
 
-type SeoContent = {
-  description: string;
-  locale: string;
-  title: string;
-};
-
-export const seoContent: Record<LanguageCode, SeoContent> = {
+export const seoContent = {
   es: {
-    title: "Nelson Daniel Silva Gutierrez | Senior Full Stack & Tech Lead",
-    description:
-      "Senior Full Stack Engineer y Tech Lead en Chile. Liderazgo técnico, arquitectura y delivery de software de negocio para equipos y productos LATAM.",
-    locale: "es_CL",
+    title: 'Daniel Silva | Senior Full Stack Engineer en Chile',
+    description: 'Trayectoria de Daniel Silva en desarrollo full stack y liderazgo técnico. Microservicios de fidelización con NestJS, integración de precios y modernización logística.',
+    locale: 'es_CL',
   },
   en: {
-    title: "Nelson Daniel Silva Gutierrez | Senior Full Stack & Tech Lead",
-    description:
-      "Senior Full Stack Engineer and Tech Lead based in Chile. Technical leadership, architecture, and sustainable software delivery for LATAM products and teams.",
-    locale: "en_US",
+    title: 'Daniel Silva | Senior Full Stack Engineer in Chile',
+    description: 'Daniel Silva’s full stack engineering and technical leadership experience, from NestJS loyalty services to retail pricing integrations and logistics modernization.',
+    locale: 'en_US',
   },
   pt: {
-    title: "Nelson Daniel Silva Gutierrez | Senior Full Stack & Tech Lead",
-    description:
-      "Senior Full Stack Engineer e Tech Lead no Chile. Liderança técnica, arquitetura e delivery sustentável de software para produtos e equipes na LATAM.",
-    locale: "pt_BR",
+    title: 'Daniel Silva | Senior Full Stack Engineer no Chile',
+    description: 'Experiência de Daniel Silva em desenvolvimento full stack e liderança técnica. Microsserviços de fidelização com NestJS, integração de preços e modernização logística.',
+    locale: 'pt_BR',
   },
-};
+} satisfies Record<LanguageCode, { title: string; description: string; locale: string }>

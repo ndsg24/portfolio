@@ -17,7 +17,7 @@ function Header() {
   const { t } = usePortfolio();
   const { theme } = useTheme();
   const isCompact = useHeaderCompact();
-  const { activeSection, setActiveSection } = useActiveSection();
+  const { activeSection } = useActiveSection();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menu = useMobileMenu({ menuRef: mobileMenuRef, triggerRef: menuButtonRef });
@@ -25,25 +25,23 @@ function Header() {
   return (
     <>
       <header
+        data-glass={activeSection !== "#home"}
         className={`topbar ${isCompact ? "compact" : "full"} ${menu.isOpen ? "menu-open" : ""}`}
       >
         <a
           className="brand"
           href="#home"
-          aria-label="Nelson Daniel Silva Gutierrez"
+          aria-label={`Dani Silva, ${t("nav.home")}`}
         >
-          <span>
-            <img
-              alt=""
-              src={theme === "light" ? lightLogoSrc : darkLogoSrc}
-              width={42}
-              height={42}
-            />
-          </span>
+          <img
+            alt=""
+            src={theme === "light" ? lightLogoSrc : darkLogoSrc}
+            width={120}
+            height={42}
+          />
         </a>
         <DesktopNavigation
           activeSection={activeSection}
-          onNavigate={setActiveSection}
         />
         <HeaderActions />
         <button
@@ -63,7 +61,6 @@ function Header() {
         isOpen={menu.isOpen}
         menuRef={mobileMenuRef}
         onClose={menu.close}
-        onNavigate={setActiveSection}
       />
     </>
   );

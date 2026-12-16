@@ -1,43 +1,66 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
 import Hero from '../features/hero/Hero'
-import ScrollProgress from '../shared/components/ScrollProgress/ScrollProgress'
+import Experience from '../features/experience/Experience'
+import Principles from '../features/principles/Principles'
+import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
+import ScrollProgress from '../features/navigation/ScrollProgress'
 import LazySectionFallback from '../shared/components/LazySectionFallback/LazySectionFallback'
 import NavigationProvider from '../features/navigation/NavigationProvider'
 import { usePortfolio } from './providers/usePortfolio'
 
-const Experience = lazy(() => import('../features/experience/Experience'))
-const Principles = lazy(() => import('../features/principles/Principles'))
 const StackSection = lazy(() => import('../features/stack/StackSection'))
 const Contact = lazy(() => import('../features/contact/Contact'))
 const Footer = lazy(() => import('../shared/components/Footer/Footer'))
 
-function SectionFallback() {
-  return <LazySectionFallback />
-}
-
 export default function PortfolioLayout() {
   const { t } = usePortfolio()
+  const [backdropPaused, setBackdropPaused] = useState(false)
+
+  const stackRef = useRef<HTMLElement>(null)
+  const [loadStack, setLoadStack] = useState(() => window.location.hash === '#stack')
+
+  useEffect(() => {
+    const section = stackRef.current
+    if (loadStack || !section) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setLoadStack(true)
+    }, { rootMargin: '100% 0px' })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [loadStack])
 
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{t('nav.skipContent')}</a>
-      <div aria-hidden="true" className="ambient-background">
-        <span className="ambient-orbit ambient-orbit-one" />
-        <span className="ambient-orbit ambient-orbit-two" />
-        <span className="ambient-scan" />
-      </div>
+      <div aria-hidden="true" className="ambient-background" />
       <NavigationProvider>
         <ScrollProgress />
         <Header />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <Hero />
-          <Suspense fallback={<SectionFallback />}><Experience /></Suspense>
-          <Suspense fallback={<SectionFallback />}><Principles /></Suspense>
-          <Suspense fallback={<SectionFallback />}><StackSection /></Suspense>
-          <Suspense fallback={<SectionFallback />}><Contact /></Suspense>
+          <Experience />
+          <div className="bruma-sections">
+            <div className="bruma-backdrop" aria-hidden="true">
+              <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />
+            </div>
+            <Principles />
+            <section className="bento-section stack-section" id="stack" ref={stackRef}
+              tabIndex={loadStack ? -1 : 0} onFocus={() => setLoadStack(true)} aria-label={t('nav.stack')}>
+              <Suspense fallback={<LazySectionFallback />}>
+                {loadStack ? <StackSection onBackdropPauseChange={setBackdropPaused} /> : <h2>{t('stack.title')}</h2>}
+              </Suspense>
+            </section>
+          </div>
+          <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
+            <Suspense fallback={<LazySectionFallback />}>
+              <Contact />
+            </Suspense>
+            <Suspense fallback={null}>
+              <Footer />
+            </Suspense>
+          </section>
         </main>
-        <Suspense fallback={null}><Footer /></Suspense>
       </NavigationProvider>
     </div>
   )

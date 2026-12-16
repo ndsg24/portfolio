@@ -1,70 +1,41 @@
-import { m } from "framer-motion";
-import { ArrowUpRight, Languages, MessageCircle } from "lucide-react";
-import { GitHubLogo } from "../../shared/components/BrandIcons/BrandIcons";
-import { fadeUp, stagger } from "../../shared/motion/animation";
-import { usePortfolio } from "../../app/providers/usePortfolio";
-import "./Contact.css";
+import { ArrowUpRight, Languages } from 'lucide-react'
+import { GitHubLogo } from '../../shared/components/BrandIcons/BrandIcons'
+import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
+import { usePortfolio } from '../../app/providers/usePortfolio'
+import { profile } from '../../i18n/profile'
+import './Contact.css'
 
-function Contact() {
-  const { t } = usePortfolio();
+export default function Contact() {
+  const { t } = usePortfolio()
+
   return (
-    <section className="contact-section" id="contact">
-      <m.div
-        className="contact-band"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.35 }}
-        variants={stagger}
-      >
-        <div aria-hidden="true" className="contact-index">
-          {t("contact.backdrop")}
-        </div>
-        <m.div className="contact-copy" variants={fadeUp}>
-          <p className="eyebrow">{t("nav.contact")}</p>
-          <h2>{t("contact.title")}</h2>
-          <p>{t("contact.text")}</p>
-        </m.div>
-        <m.div className="contact-connect" variants={fadeUp}>
-          <a
-            className="contact-primary"
-            href="https://www.linkedin.com/in/nelson-daniel-dev/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="contact-primary-icon">
-              <MessageCircle size={22} aria-hidden="true" />
-            </span>
-            <span>
-              <small>{t("contact.cta")}</small>
-              <strong>LinkedIn</strong>
-            </span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-          <div className="contact-socials">
-            <a
-              className="icon-link"
-              href="https://github.com/ndsg24"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GitHubLogo />
-              GitHub
-              <ArrowUpRight size={15} aria-hidden="true" />
+    <>
+      <div className="contact-watermark" aria-hidden="true">
+        <ReactBitsBackground effect="bruma" speed={0.28} />
+        <img src={`${import.meta.env.BASE_URL}dani-isotipo-carbon.svg`} alt="" width="369" height="336" />
+      </div>
+      <div className="contact-reveal">
+        <div className="contact-invitation">
+          <header className="bento-heading contact-heading">
+            <p>{t('nav.contact')}</p>
+            <h2>{t('contact.title')}</h2>
+          </header>
+          <p className="contact-copy">{t('contact.text')}</p>
+          <div className="contact-actions">
+            <a className="contact-primary" href={profile.linkedIn} target="_blank" rel="noreferrer">
+              {t('contact.cta')} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-            <span className="contact-availability">
-              <span aria-hidden="true" />
-              {t("nav.available")}
-            </span>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              <GitHubLogo /> GitHub <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-          <div className="contact-languages">
-            <Languages size={18} aria-hidden="true" />
-            <span>{t("contact.languagesLabel")}</span>
-            <strong>{t("contact.languages")}</strong>
-          </div>
-        </m.div>
-      </m.div>
-    </section>
-  );
+        </div>
+        <div className="contact-languages">
+          <Languages size={18} aria-hidden="true" />
+          <span>{t('contact.languagesLabel')}</span>
+          <strong>{t('contact.languages')}</strong>
+        </div>
+      </div>
+    </>
+  )
 }
-
-export default Contact;
