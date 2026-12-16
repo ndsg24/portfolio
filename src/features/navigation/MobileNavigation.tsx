@@ -9,16 +9,16 @@ type MobileNavigationProps = {
   isOpen: boolean
   menuRef: RefObject<HTMLDivElement | null>
   onClose: () => void
-  onNavigate: (target: NavigationTarget) => void
 }
 
-export default function MobileNavigation({ activeSection, isOpen, menuRef, onClose, onNavigate }: MobileNavigationProps) {
+export default function MobileNavigation({ activeSection, isOpen, menuRef, onClose }: MobileNavigationProps) {
   const { t } = usePortfolio()
 
   return (
     <div
       aria-hidden={!isOpen}
       aria-label={t('nav.mobileNavigation')}
+      data-surface={activeSection === "#work" ? "journey" : undefined}
       className={`mobile-menu ${isOpen ? 'open' : ''}`}
       id="mobile-navigation"
       ref={menuRef}
@@ -31,10 +31,7 @@ export default function MobileNavigation({ activeSection, isOpen, menuRef, onClo
             className={activeSection === item.href ? 'active' : undefined}
             href={item.href}
             key={item.href}
-            onClick={() => {
-              onNavigate(item.href)
-              onClose()
-            }}
+            onClick={onClose}
           >
             <span>{t(item.labelKey)}</span>
             <ArrowUpRight aria-hidden="true" size={24} />
@@ -42,7 +39,7 @@ export default function MobileNavigation({ activeSection, isOpen, menuRef, onClo
         ))}
       </nav>
       <div className="mobile-menu-footer">
-        <span>NDSG / 2026</span>
+        <span>Daniel Silva / 2026</span>
         <HeaderActions className="mobile-menu-controls" onLanguageChanged={onClose} />
       </div>
     </div>

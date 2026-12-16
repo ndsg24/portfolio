@@ -1,8 +1,5 @@
-export type PrincipleId = 'architecture' | 'full-stack' | 'team' | 'delivery'
-
-export type Principle = {
-  id: PrincipleId
-  kicker?: string
-  text: string
+export type WorkflowStep = {
+  id: 'discover' | 'plan' | 'build' | 'deliver'
   title: string
+  description: string
 }

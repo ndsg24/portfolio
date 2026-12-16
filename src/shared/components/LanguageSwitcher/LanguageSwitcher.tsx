@@ -1,118 +1,103 @@
-import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { Check, ChevronDown, Languages } from 'lucide-react'
 import { languages } from '../../../i18n/languages'
 import type { LanguageCode } from '../../types'
+import { localLanguageUrl } from '../../../i18n/profile'
+import { setStoredLanguage } from '../../lib/storage'
 import './LanguageSwitcher.css'
 
 type LanguageSwitcherProps = {
   label: string
   currentLanguage: LanguageCode
-  onChange: (language: LanguageCode) => void | Promise<void>
+  onSelect?: () => void
 }
 
-function LanguageSwitcher({ currentLanguage, label, onChange }: LanguageSwitcherProps) {
+export default function LanguageSwitcher({ currentLanguage, label, onSelect }: LanguageSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
-  const activeLanguage = useMemo(
-    () => languages.find((language) => language.code === currentLanguage) || languages[0],
-    [currentLanguage],
-  )
-  const otherLanguages = useMemo(
-    () => languages.filter((language) => language.code !== activeLanguage.code),
-    [activeLanguage.code],
-  )
+  const activeLanguage = languages.find(language => language.code === currentLanguage) ?? languages[0]
 
   useEffect(() => {
     if (!isOpen) return
+    menuRef.current?.querySelector<HTMLAnchorElement>('[aria-checked="true"]')?.focus()
 
-    const handlePointerDown = (event: PointerEvent) => {
+    const dismissOutside = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false)
     }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-        triggerRef.current?.focus()
-        return
-      }
+    document.addEventListener('pointerdown', dismissOutside)
+    return () => document.removeEventListener('pointerdown', dismissOutside)
+  }, [isOpen])
 
-      if (!menuRef.current || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
-
-      const items = Array.from(menuRef.current.querySelectorAll<HTMLButtonElement>('button'))
-      if (items.length === 0) return
+  function onMenuKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      event.stopPropagation()
+      setIsOpen(false)
+      triggerRef.current?.focus()
+      return
+    }
+    if (event.key === ' ' && event.target instanceof HTMLAnchorElement) {
       event.preventDefault()
-      const currentIndex = items.indexOf(document.activeElement as HTMLButtonElement)
-      const nextIndex =
-        event.key === 'Home'
-          ? 0
-          : event.key === 'End'
-            ? items.length - 1
-            : event.key === 'ArrowDown'
-              ? (currentIndex + 1) % items.length
-              : (currentIndex - 1 + items.length) % items.length
-      items[nextIndex]?.focus()
+      event.target.click()
+      return
     }
+    const items = Array.from(event.currentTarget.querySelectorAll('a'))
+    const index = items.indexOf(event.target as HTMLAnchorElement)
+    const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 }[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    items[(next + items.length) % items.length]?.focus()
+  }
 
-    document.addEventListener('pointerdown', handlePointerDown)
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen])
-
-  useEffect(() => {
-    if (!isOpen) return
-    const frame = window.requestAnimationFrame(() => {
-      menuRef.current?.querySelector<HTMLButtonElement>('button')?.focus()
-    })
-    return () => window.cancelAnimationFrame(frame)
-  }, [isOpen])
-
-  const handleSelect = async (language: LanguageCode) => {
-    await onChange(language)
+  function select(language: LanguageCode) {
+    triggerRef.current?.focus()
     setIsOpen(false)
+    setStoredLanguage(language)
+    onSelect?.()
   }
 
   return (
-    <div className="language-switcher" ref={rootRef}>
+    <div className="language-switcher" ref={rootRef}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false) }}>
       <button
         className="language-current"
-        aria-controls={menuId}
+        aria-controls={isOpen ? menuId : undefined}
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        aria-label={label}
-        onClick={() => setIsOpen((value) => !value)}
+        aria-label={`${label} · ${activeLanguage.name}`}
+        title={label}
+        onClick={() => setIsOpen(value => !value)}
+        onKeyDown={event => {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            setIsOpen(true)
+          }
+        }}
         ref={triggerRef}
       >
-        <span aria-hidden="true">{activeLanguage.flag}</span>
-        <small>{activeLanguage.label}</small>
+        <Languages size={17} aria-hidden="true" />
+        {activeLanguage.label}
+        <ChevronDown className="language-chevron" size={13} aria-hidden="true" />
       </button>
-      <div
-        aria-hidden={!isOpen}
-        className={`language-menu ${isOpen ? 'open' : ''}`}
-        id={menuId}
-        ref={menuRef}
-        role="menu"
-      >
-        {otherLanguages.map((language) => (
-          <button
-            key={language.code}
-            onClick={() => void handleSelect(language.code)}
-            role="menuitem"
-            tabIndex={isOpen ? 0 : -1}
-            type="button"
-            title={language.name}
-          >
-            <span aria-hidden="true">{language.flag}</span>
-            <small>{language.label}</small>
-          </button>
-        ))}
-      </div>
+      {isOpen && (
+        <div className="language-menu" aria-label={label} id={menuId} role="menu" ref={menuRef} onKeyDown={onMenuKey}>
+          {languages.map(language => (
+            <a key={language.code} role="menuitemradio" hrefLang={language.code}
+              href={localLanguageUrl(language.code, new URL(window.location.href)).href} aria-checked={language.code === currentLanguage}
+              tabIndex={-1} lang={language.code} onClick={event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                if (currentLanguage === language.code) event.preventDefault()
+                select(language.code)
+              }}>
+              {language.name}
+              {language.code === currentLanguage && <Check size={16} aria-hidden="true" />}
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
-
-export default memo(LanguageSwitcher)

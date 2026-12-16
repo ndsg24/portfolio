@@ -6,20 +6,17 @@
   padding: 28px 0 40px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: .875rem;
   letter-spacing: 0.04em;
-  scroll-snap-align: end;
-  scroll-snap-stop: always;
 }
 
 .footer-identity {
   color: var(--soft);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .footer-meta {
-  font-family: var(--mono);
-  font-weight: 750;
+  font: var(--type-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -31,7 +28,7 @@
   padding-bottom: 4px;
   border-bottom: 1px solid var(--line-strong);
   color: var(--ink);
-  font-weight: 850;
+  font-weight: 600;
   transition:
     color 180ms ease,
     border-color 180ms ease;
@@ -45,7 +42,7 @@
 .footer-back-top:hover,
 .footer-back-top:focus-visible {
   border-color: var(--lime);
-  color: var(--lime);
+  color: var(--accent-text);
 }
 
 .footer-back-top:hover svg,
@@ -54,7 +51,7 @@
 }
 
 .footer-back-top:focus-visible {
-  outline: 1px solid var(--lime);
+  outline: 1px solid var(--accent-text);
   outline-offset: 5px;
 }
 

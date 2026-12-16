@@ -7,26 +7,35 @@ export type CompanyId =
   | 'falabella-logistics'
   | 'kti'
 
+type ProjectId =
+  | 'esmax-benefits'
+  | 'itx-lead'
+  | 'itx-store-operations'
+  | 'cencosud-unify'
+  | 'ripley-marketplace'
+  | 'ripley-loyalty'
+  | 'falabella-atlas'
+  | 'kti-apps'
+
 export type Role = {
   company: string
   companyId: CompanyId
-  id: string
-  isCurrent: boolean
-  parentCompany?: string
-  parentCompanyId?: CompanyId
   period: string
-  scope?: 'company' | 'client'
-  text: string
   title: string
+  stages: {
+    id: ProjectId
+    aliases?: ProjectId[]
+    contributions: string[]
+    assignment?: {
+      client: CompanyId
+      period: string
+      title: string
+    }
+  }[]
 }
 
-export type CompanyBrand = {
-  key: CompanyId
-  label: string
-  logoHeight?: number
-  logoPath?: string
-  logoWidth?: number
-  mark: string
-  prefix?: string
-  tone: string
+export type ExperienceStop = {
+  role: Role
+  stage: Role['stages'][number]
+  title: string
 }

@@ -1,35 +1,32 @@
 import { memo } from 'react'
-import { m } from 'framer-motion'
-import { fadeUp } from '../../shared/motion/animation'
-import type { Role } from './experience.types'
-import CompanyMark from '../../shared/components/CompanyMark/CompanyMark'
 import { companyMarks } from './companyMarks'
+import type { ExperienceStop } from './experience.types'
 
 type ExperienceCardProps = {
-  currentLabel: string
-  role: Role
-  variant?: 'company' | 'client'
+  stop: ExperienceStop
+  active: boolean
+  clientLabel: string
 }
 
-function ExperienceCard({ currentLabel, role, variant = 'company' }: ExperienceCardProps) {
-  const brand = companyMarks[role.companyId]
-
+function ExperienceCard({ stop, active, clientLabel }: ExperienceCardProps) {
+  const { role, stage, title } = stop
+  const { assignment } = stage
   return (
-    <m.article
-      aria-label={`${role.company}: ${role.title}, ${role.period}`}
-      className={`${variant === 'client' ? 'client-node' : 'career-node'} ${role.isCurrent ? 'current' : ''}`}
-      variants={fadeUp}
-    >
-      <CompanyMark brand={brand} />
-      <div className="case-body">
-        <div className="case-meta">
-          <span>{role.company}</span>
-          {role.isCurrent ? <em>{currentLabel}</em> : null}
+    <article className="timeline-slide" inert={!active} aria-labelledby={`title-${stage.id}`}>
+      <div className="project-reading">
+        <header>
+          <p className="career-period">{assignment?.period ?? role.period}</p>
+          <h3 id={`title-${stage.id}`}>{title}</h3>
+          <p className="career-context">
+            <strong>{role.company}</strong>
+            {assignment && <span>{clientLabel} · {companyMarks[assignment.client].label}</span>}
+          </p>
+        </header>
+        <div className="project-contributions">
+          {stage.contributions.map(action => <p key={action}>{action}</p>)}
         </div>
-        <strong>{role.title}</strong>
-        <p>{role.text}</p>
       </div>
-    </m.article>
+    </article>
   )
 }
 

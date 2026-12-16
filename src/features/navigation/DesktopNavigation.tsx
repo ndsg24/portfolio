@@ -3,10 +3,9 @@ import { navigationItems, type NavigationTarget } from './navigation'
 
 type DesktopNavigationProps = {
   activeSection: NavigationTarget
-  onNavigate: (target: NavigationTarget) => void
 }
 
-export default function DesktopNavigation({ activeSection, onNavigate }: DesktopNavigationProps) {
+export default function DesktopNavigation({ activeSection }: DesktopNavigationProps) {
   const { t } = usePortfolio()
 
   return (
@@ -17,7 +16,6 @@ export default function DesktopNavigation({ activeSection, onNavigate }: Desktop
           className={activeSection === item.href ? 'active' : undefined}
           href={item.href}
           key={item.href}
-          onClick={() => onNavigate(item.href)}
         >
           {t(item.labelKey)}
         </a>

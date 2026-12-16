@@ -4,167 +4,179 @@ const pt = {
   nav: {
     home: "Início",
     work: "Trajetória",
+    workflow: "Como trabalho",
     principles: "Critério",
     sectionNavigation: "Navegação por seções",
     stack: "Stack",
     contact: "Contato",
-    available: "Disponível",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     languageSelector: "Selecionar idioma",
     mobileNavigation: "Navegação móvel",
     primaryNavigation: "Navegação principal",
     skipContent: "Pular para o conteúdo",
+    themeSelector: "Tema de cor",
     themeDark: "Usar tema escuro",
     themeLight: "Usar tema claro",
   },
   hero: {
-    eyebrow: "Senior Full Stack Engineer · Tech Lead · Arquitetura",
-    statement:
-      "Lidero software de negócio na LATAM, conectando arquitetura, produto e times para transformar sistemas complexos em entregas sustentáveis.",
-    locationLabel: "Localização",
-    roleLabel: "Função",
-    focusEyebrow: "Arquitetura · Produto",
-    focusTitle: "Software feito para operar",
+    title: "Daniel Silva",
+    statement: "<focus>Crio software</focus> sob medida para o seu negócio, da ideia à implantação.",
     ctaPrimary: "Vamos conversar",
-    ctaSecondary: "Explorar trajetória",
-    signalKicker: "Atualmente",
-    signalMain: "Senior Consultant na Amaris",
-    signalNote:
-      "Arquitetura hexagonal, DDD, CQRS, microserviços e liderança técnica sem ruído.",
-    traits: ["Arquitetura", "Delivery", "Mentoria", "Produto"],
+    ctaSecondary: "Ver trajetória",
   },
-  highlights: [
-    {
-      value: "7+ anos",
-      label: "desenhando, construindo e liderando software de negócio",
-    },
-    {
-      value: "8 devs",
-      label: "liderados tecnicamente em iniciativas paralelas",
-    },
-    { value: "60-70", label: "histórias entregues em aprox. 8 meses como TL" },
-    {
-      value: "LATAM",
-      label: "experiência em plataformas regionais de alto impacto",
-    },
-  ],
   work: {
-    current: "Atual",
-    logLabel: "Histórico profissional",
-    rangeEnd: "hoje",
-    title: "Experiência técnica",
+    title: "Experiência profissional",
+    client: "Cliente",
+    previous: "Cargo anterior",
+    latest: "Cargo mais recente",
+    next: "Próximo cargo",
+    role: "Cargo e contribuições",
   },
   roles: [
     {
-      id: "amaris-consultant",
       companyId: "amaris",
-      isCurrent: true,
-      period: "Ago 2022 - Atual",
       company: "Amaris Consulting",
-      title: "Senior Consultant / Senior Full Stack Engineer / Tech Lead",
-      text: "Lidero decisões de arquitetura e padrões técnicos para clientes como Esmax e Cencosud ITX, apoiando revisão de soluções, testing e evolução dos times.",
+      period: "ago 2022 – out 2026",
+      title: "Senior Consultant",
+      stages: [
+        {
+          id: "esmax-benefits",
+          contributions: [
+            "Desenvolvi microsserviços em NestJS para processar benefícios de fidelidade. Integrei sistemas externos por eventos com Azure Service Bus e separei consultas de operações de escrita com CQRS.",
+          ],
+          assignment: {
+            client: "esmax",
+            period: "dez 2024 – out 2026",
+            title: "Senior Full Stack Engineer · Referência técnica"
+          }
+        },
+        {
+          id: "itx-lead",
+          contributions: [
+            "Defini critérios de arquitetura e qualidade para aplicações em React e NestJS. Revisei código e ajudei a resolver dificuldades de implementação.",
+          ],
+          assignment: {
+            client: "cencosud-itx",
+            period: "jan 2024 – dez 2024",
+            title: "Technical Lead"
+          }
+        },
+        {
+          id: "itx-store-operations",
+          contributions: [
+            "Implementei treinamento autoinstrucional para novos profissionais de TI no Chile. Desenvolvi funcionalidades em React e NestJS para a operação diária de supermercados.",
+          ],
+          assignment: {
+            client: "cencosud-itx",
+            period: "out 2023 – jan 2024",
+            title: "Senior Software Engineer"
+          }
+        },
+        {
+          id: "cencosud-unify",
+          contributions: [
+            "Conduzi o desenvolvimento do backend regional de preços e promoções. Integrei os caixas e o comércio eletrônico usando Kafka, NCR Regional POS e VTEX.",
+          ],
+          assignment: {
+            client: "cencosud",
+            period: "ago 2022 – set 2023",
+            title: "Senior Software Engineer · Tech Lead substituto"
+          }
+        }
+      ]
     },
     {
-      id: "esmax-reference",
-      companyId: "esmax",
-      parentCompanyId: "amaris",
-      isCurrent: true,
-      period: "Dez 2024 - Atual",
-      company: "Esmax",
-      parentCompany: "Amaris Consulting",
-      scope: "client",
-      title: "Senior Full Stack Engineer / Referência Técnica",
-      text: "Projeto e acompanho microserviços orientados a eventos com Azure Service Bus e CQRS, fortalecendo testing, critérios de arquitetura e mentoria técnica.",
-    },
-    {
-      id: "cencosud-itx-lead",
-      companyId: "cencosud-itx",
-      parentCompanyId: "amaris",
-      isCurrent: false,
-      period: "Jan 2024 - Dez 2024",
-      company: "Cencosud ITX",
-      parentCompany: "Amaris Consulting",
-      scope: "client",
-      title: "Technical Lead",
-      text: "Liderei 8 desenvolvedores em 8 projetos paralelos, tornando explícitos padrões, automação e decisões de escalabilidade para sustentar qualidade e delivery.",
-    },
-    {
-      id: "cencosud-unify",
-      companyId: "cencosud",
-      parentCompanyId: "amaris",
-      isCurrent: false,
-      period: "Ago 2022 - Set 2023",
-      company: "Cencosud",
-      parentCompany: "Amaris Consulting",
-      scope: "client",
-      title: "Senior Software Engineer / Backup Tech Lead",
-      text: "Construí e evoluí o backend regional do UNIFY para pricing e promoções, integrando NCR Regional POS e VTEX com microserviços e padrões compartilhados.",
-    },
-    {
-      id: "ripley-marketplace",
       companyId: "ripley",
-      isCurrent: false,
-      period: "Nov 2021 - Ago 2022",
       company: "Ripley Chile",
+      period: "nov 2021 – ago 2022",
       title: "Senior Software Engineer",
-      text: "Marketplace, onboarding de sellers, gestão de produtos e integrações com IBM Commerce e Mirakl.",
+      stages: [
+        {
+          id: "ripley-marketplace",
+          aliases: ["ripley-loyalty"],
+          contributions: [
+            "Desenvolvi o cadastro de vendedores e a gestão do catálogo. Conduzi a integração com IBM Commerce e Mirakl.",
+            "Implementei cartões-presente e cupons no backend de fidelidade.",
+          ]
+        },
+      ]
     },
     {
-      id: "falabella-logistics",
       companyId: "falabella-logistics",
-      isCurrent: false,
-      period: "Jan 2021 - Nov 2021",
-      company: "Logistica Falabella",
+      company: "Logística Falabella",
+      period: "jan 2021 – nov 2021",
       title: "Senior Software Engineer",
-      text: "Modernização de sistemas core, migração de C# para TypeScript e soluções internas críticas.",
+      stages: [
+        {
+          id: "falabella-atlas",
+          contributions: [
+            "Conduzi a migração de um sistema logístico de C# para TypeScript no frontend e no backend. Desenvolvi ferramentas de operação com React, Next.js e Node.js.",
+          ]
+        }
+      ]
     },
     {
-      id: "kti-projects",
       companyId: "kti",
-      isCurrent: false,
-      period: "Jul 2019 - Jan 2021",
-      company: "KTI Engenharia",
+      company: "KTI Ingeniería",
+      period: "jul 2019 – jan 2021",
       title: "Web & Mobile Developer / IT Project Manager",
-      text: "Desenvolvimento web e mobile, gestão de projetos TI e coordenação técnica de soluções internas.",
-    },
+      stages: [
+        {
+          id: "kti-apps",
+          contributions: [
+            "Desenvolvi aplicações web e móveis para saúde e seguros com React, Laravel e React Native. Planejei as entregas com cada cliente e coordenei os lançamentos.",
+          ]
+        }
+      ]
+    }
   ],
   principles: {
-    title: "Como trabalho",
+    title: "Como trabalhamos juntos",
+    cta: "Vamos conversar sobre seu projeto",
     items: [
       {
-        id: "architecture",
-        kicker: "Arquitetura",
-        title: "Arquitetura útil",
-        text: "Desenho soluções fáceis de evoluir, operar e escalar, sem adicionar complexidade desnecessária.",
+        id: "discover",
+        title: "Entender o problema",
+        description: "Você me mostra como trabalha hoje e onde o processo trava.",
       },
       {
-        id: "full-stack",
-        kicker: "Full stack",
-        title: "Visão integral",
-        text: "Conecto frontend, backend, dados, cloud e observabilidade para o produto avançar como um único sistema.",
+        id: "plan",
+        title: "Escolher o primeiro passo",
+        description: "Apresento as opções e decidimos o que vale a pena construir primeiro.",
       },
       {
-        id: "team",
-        kicker: "Time",
-        title: "Autonomia técnica",
-        text: "Torno explícitas decisões, padrões e revisões para o time avançar com autonomia.",
+        id: "build",
+        title: "Testar uma versão",
+        description: "Construo uma primeira versão. Você testa com um caso real e ajustamos o que for preciso.",
       },
       {
-        id: "delivery",
-        kicker: "Entrega",
-        title: "Entrega sustentável",
-        text: "Prefiro releases pequenos e rastreáveis: menos risco, feedback antecipado e dívida técnica sob controle.",
+        id: "deliver",
+        title: "Colocar em operação",
+        description: "Conferimos como a solução funciona no seu ambiente e o que sua equipe precisa para mantê-la.",
       },
     ],
   },
   stack: {
-    status: "Experiência em produção",
-    title: "Stack de produção",
+    title: "Stack",
+    previousLayer: "Camada anterior",
+    nextLayer: "Próxima camada",
+    stages: {
+      infrastructure: "Implantar a base",
+      architecture: "Definir a estrutura",
+      data: "Persistir e comunicar",
+      backend: "Executar a lógica",
+      frontend: "Dar acesso",
+      quality: "Verificar e observar",
+    },
+    pauseTour: "Pausar percurso",
+    playTour: "Reproduzir percurso",
+    toolsLabel: "Ferramentas da área",
+    areaLabel: "Área de conhecimento",
     groups: [
       {
         id: "frontend",
-        title: "Frontend & mobile",
+        label: "Interfaces",
         items: [
           "React",
           "Next.js",
@@ -176,24 +188,30 @@ const pt = {
       },
       {
         id: "backend",
-        title: "Backend & arquitetura",
+        label: "Backend",
         items: [
           "Node.js",
           "NestJS",
           "Express",
           "Go",
-          ".NET",
           "C#",
-          "Microserviços",
-          "TDD",
-          "CQRS",
+          ".NET",
+          "Laravel",
+        ],
+      },
+      {
+        id: "architecture",
+        label: "Arquitetura",
+        items: [
+          "Microsserviços",
           "DDD",
-          "Arquitetura Hexagonal",
+          "CQRS",
+          "Arquitetura hexagonal",
         ],
       },
       {
         id: "data",
-        title: "Dados, mensageria & cloud",
+        label: "Dados",
         items: [
           "PostgreSQL",
           "MongoDB",
@@ -203,19 +221,28 @@ const pt = {
           "Redis",
           "Kafka",
           "Azure Service Bus",
+        ],
+      },
+      {
+        id: "infrastructure",
+        label: "Infraestrutura",
+        items: [
+          "Docker",
+          "Kubernetes",
           "AWS",
-          "GCP",
+          "Google Cloud (GCP)",
           "Azure",
         ],
       },
       {
-        id: "operations",
-        title: "DevOps, QA & observabilidade",
+        id: "quality",
+        label: "Qualidade",
         items: [
-          "Docker",
-          "Kubernetes",
+          "TDD",
           "Jest",
-          "Testing unitário/integração/e2e",
+          "Testes unitários",
+          "Testes de integração",
+          "Testes de ponta a ponta",
           "Elasticsearch",
           "Grafana",
         ],
@@ -223,15 +250,14 @@ const pt = {
     ],
   },
   contact: {
-    backdrop: "VAMOS FALAR",
-    title: "Vamos falar sobre o próximo passo",
-    text: "Estou aberto a fazer parte de um time como Senior Full Stack Engineer ou Tech Lead, e também a atuar como consultor em desafios de arquitetura, produto e delivery.",
-    cta: "Vamos conversar",
+    title: "Vamos conversar",
+    text: "Disponível para posições de Senior Full Stack Engineer e Tech Lead e para consultoria em arquitetura de software e integração de sistemas.",
+    cta: "Fale comigo no LinkedIn",
     languagesLabel: "Idiomas",
-    languages: "Espanhol · Inglês · Português",
+    languages: "Espanhol nativo · Português C1 · Inglês B2",
   },
   footer: {
-    copyright: "© 2026 Nelson Daniel Silva Gutierrez",
+    copyright: "© 2026 Daniel Silva",
     meta: "Chile · ES / EN / PT",
     backToTop: "Voltar ao topo",
   },

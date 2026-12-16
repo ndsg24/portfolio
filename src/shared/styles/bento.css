@@ -1,0 +1,78 @@
+:root {
+  --wave-poster: url("/wave-dark.webp");
+  --glass-accent: var(--brand-lime);
+}
+
+:root[data-theme="light"] {
+  --wave-poster: url("/wave-light.webp");
+}
+
+.bruma-sections {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+.bruma-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bruma-backdrop .react-bits-background {
+  position: sticky;
+  inset: 0 auto auto;
+  z-index: auto;
+  height: 100vh;
+  height: 100dvh;
+  --effect-poster: radial-gradient(ellipse at 98% 88%, #53395e, transparent 65%),
+    radial-gradient(ellipse at 0% 19%, #28475a, #0f1117 70%);
+}
+
+[data-theme="light"] .bruma-backdrop .react-bits-background {
+  --effect-poster: radial-gradient(ellipse at 98% 88%, #cfbcdd, transparent 65%),
+    radial-gradient(ellipse at 0% 19%, #b5ccd8, #f3f3f1 70%);
+}
+
+.bento-section {
+  position: relative;
+  padding: clamp(100px, 8vw, 128px) var(--page-gutter) clamp(56px, 6vw, 96px);
+}
+
+.bento-heading {
+  margin-bottom: clamp(24px, 2.6vw, 42px);
+}
+
+.bento-heading > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font: var(--type-label);
+}
+
+.bento-heading > p::before {
+  content: "";
+  width: 18px;
+  height: 6px;
+  transform: skewX(-24deg);
+  background: var(--glass-accent);
+}
+
+.bento-heading h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.15vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+
+@media (max-width: 860px) {
+  .bento-section { padding-right: max(36px, var(--page-gutter)); }
+}
+
+@media (max-width: 520px) {
+  .bento-heading h2 { font-size: clamp(2rem, 10.5vw, 2.7rem); }
+}

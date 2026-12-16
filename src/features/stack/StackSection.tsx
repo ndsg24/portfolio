@@ -1,127 +1,91 @@
-import { memo, type CSSProperties } from 'react'
-import { m } from 'framer-motion'
-import { Activity, Code2, DatabaseZap, ServerCog } from 'lucide-react'
-import { fadeUp, stagger } from '../../shared/motion/animation'
-import { techLogos } from './techLogos'
+import { useEffect, useMemo, useRef } from 'react'
+import { ArrowLeft, ArrowRight, GitBranch, Layers, Mail, Pause, Play, TestTubeDiagonal, Workflow } from 'lucide-react'
 import { usePortfolio } from '../../app/providers/usePortfolio'
-import type { StackGroupId } from './stack.types'
+import StackPlates from './StackPlates'
+import { areaIcons } from './stackIcons'
+import { techLogos } from './techLogos'
+import { stackLayerOrder } from './stack.types'
+import { useStackTour } from './useStackTour'
 import './StackSection.css'
 
-const fallbackLabels: Record<string, string> = {
-  'SQL Server': 'SQL',
-  'Azure Service Bus': 'ASB',
-  'AWS': 'AWS',
-  'Azure': 'AZ',
-  'Microservices': 'MS',
-  'Microservicios': 'MS',
-  'Microserviços': 'MS',
-  'TDD': 'TDD',
-  'CQRS': 'CQ',
-  'DDD': 'DDD',
-  'Arquitectura Hexagonal': 'HX',
-  'Hexagonal Architecture': 'HX',
-  'Arquitetura Hexagonal': 'HX',
-  'Testing unitario/integración/e2e': 'TST',
-  'Unit/integration/e2e testing': 'TST',
-  'Testing unitário/integração/e2e': 'TST',
+const conceptIcons: Record<string, typeof Workflow> = {
+  DDD: Layers, CQRS: GitBranch, TDD: TestTubeDiagonal, 'Azure Service Bus': Mail,
 }
+const stepNumber = (index: number) => String(index + 1).padStart(2, '0')
 
-const getFallbackLabel = (name: string): string => fallbackLabels[name] || name.slice(0, 2).toUpperCase()
-
-const featuredSkills = [
-  'React',
-  'TypeScript',
-  'Node.js',
-  'NestJS',
-  'PostgreSQL',
-  'Kafka',
-  'Docker',
-  'Kubernetes',
-]
-
-const groupIcons = {
-  frontend: Code2,
-  backend: ServerCog,
-  data: DatabaseZap,
-  operations: Activity,
-} satisfies Record<StackGroupId, typeof Code2>
-
-type TechLogoProps = {
-  name: string
-}
-
-const TechLogo = memo(function TechLogo({ name }: TechLogoProps) {
-  const logo = techLogos[name]
-
-  if (!logo) {
-    return <span className="tech-fallback">{getFallbackLabel(name)}</span>
-  }
-
-  return (
-    <svg aria-hidden="true" className="tech-logo" viewBox="0 0 24 24">
-      <path d={logo.path} />
-    </svg>
+export default function StackSection({ onBackdropPauseChange }: { onBackdropPauseChange: (paused: boolean) => void }) {
+  const { stackGroups, t } = usePortfolio()
+  const groups = useMemo(
+    () => [...stackGroups].sort((a, b) => stackLayerOrder.indexOf(a.id) - stackLayerOrder.indexOf(b.id)),
+    [stackGroups],
   )
-})
+  const {
+    layoutRef, index, visible, playing, running, disassembling, isLastLayer, selectLayer, togglePlayback,
+  } = useStackTour(groups.length, onBackdropPauseChange)
+  const stepsRef = useRef<HTMLFieldSetElement>(null)
+  useEffect(() => {
+    const strip = stepsRef.current
+    const step = strip?.querySelector<HTMLElement>('.stack-step:has(:checked)')
+    if (!visible || !strip || !step || strip.scrollWidth <= strip.clientWidth) return
+    const left = step.offsetLeft
+    const right = left + step.offsetWidth
+    if (left < strip.scrollLeft) strip.scrollLeft = left
+    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth
+  }, [index, visible, groups])
+  const selected = groups[index]
+  const PlaybackIcon = playing ? Pause : Play
+  const playbackLabel = t(playing ? 'stack.pauseTour' : 'stack.playTour')
 
-function StackSection() {
-  const { stackGroups: groups, t } = usePortfolio()
   return (
-    <m.section
-      className="section stack-section"
-      id="stack"
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
-      variants={stagger}
-    >
-      <div className="section-heading">
-        <m.p className="eyebrow" variants={fadeUp}>
-          {t('nav.stack')}
-        </m.p>
-        <m.h2 variants={fadeUp}>{t('stack.title')}</m.h2>
+    <div className="stack-layout" ref={layoutRef} data-visible={visible}>
+      <header className="stack-heading">
+        <h2>{t('stack.title')}</h2>
+        <div className="stack-controls">
+          <span className="stack-count">{stepNumber(index)} / {stepNumber(groups.length - 1)}</span>
+          <button type="button" disabled={index === 0} onClick={() => selectLayer(index - 1)} aria-label={t('stack.previousLayer')}>
+            <ArrowLeft />
+          </button>
+          <button type="button" onClick={togglePlayback} aria-label={playbackLabel} title={playbackLabel}>
+            <PlaybackIcon />
+          </button>
+          <button type="button" disabled={isLastLayer} onClick={() => selectLayer(index + 1)} aria-label={t('stack.nextLayer')}>
+            <ArrowRight />
+          </button>
+        </div>
+      </header>
+      <div className="stack-scene">
+        <StackPlates groups={groups} activeIndex={index} onSelect={selectLayer}
+          disassembling={disassembling} running={running} onDisassembled={() => selectLayer(0)} />
+        <div className="stack-tools" id="stack-tools" key={selected.id}>
+          <p>{t(`stack.stages.${selected.id}`)}</p>
+          <h3>{selected.label}</h3>
+          <ul aria-label={t('stack.toolsLabel')}>
+            {selected.items.map(name => {
+              const logo = techLogos[name]
+              const Icon = conceptIcons[name] ?? areaIcons[selected.id]
+              return (
+                <li key={name}>
+                  {logo
+                    ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={logo.path} /></svg>
+                    : <Icon aria-hidden="true" />}
+                  <span>{name}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
-      <m.div className="stack-board" variants={fadeUp}>
-        <div className="stack-live" aria-hidden="true">
-          <span /> {t('stack.status')}
-        </div>
-        <div className="stack-core">
-          {featuredSkills.map((skill, index) => (
-            <span
-              className="stack-core-item"
-              key={skill}
-              style={{ '--skill-index': index } as CSSProperties}
-            >
-              <TechLogo name={skill} />
-              {skill}
-            </span>
-          ))}
-        </div>
-        <div className="stack-clusters">
-          {groups.map((group) => {
-            const GroupIcon = groupIcons[group.id]
-
-            return (
-              <m.article className="stack-cluster" key={group.id} variants={fadeUp}>
-                <span className="stack-cluster-mark" aria-hidden="true">
-                  <GroupIcon size={18} />
-                </span>
-                <h3>{group.title}</h3>
-                <div className="stack-chip-grid">
-                  {group.items.map((skill) => (
-                    <span className="stack-chip" key={skill}>
-                      <TechLogo name={skill} />
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </m.article>
-            )
-          })}
-        </div>
-      </m.div>
-    </m.section>
+      <fieldset ref={stepsRef} className="stack-steps" aria-label={t('stack.areaLabel')}>
+        {groups.map((group, step) => (
+          <label key={group.id} className="stack-step" data-built={step <= index}>
+            <input type="radio" name="stack-area" value={group.id} checked={step === index}
+              aria-controls="stack-tools" onChange={() => selectLayer(step)}
+              onClick={() => { if (step === index) selectLayer(step) }} />
+            <small aria-hidden="true">{stepNumber(step)}</small>
+            <span>{group.label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
   )
 }
-
-export default memo(StackSection)

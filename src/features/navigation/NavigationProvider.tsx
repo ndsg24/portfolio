@@ -1,14 +1,16 @@
 import { type PropsWithChildren, useMemo } from "react";
 import { NavigationContext } from "./NavigationContext";
 import { useActiveSectionState } from "./useActiveSection";
+import { useSectionScroll } from "./useSectionScroll";
 import { useInitialHashNavigation } from "./useInitialHashNavigation";
 
 export default function NavigationProvider({ children }: PropsWithChildren) {
   const [activeSection, setActiveSection] = useActiveSectionState();
   useInitialHashNavigation(setActiveSection);
+  useSectionScroll();
   const value = useMemo(
-    () => ({ activeSection, setActiveSection }),
-    [activeSection, setActiveSection],
+    () => ({ activeSection }),
+    [activeSection],
   );
 
   return (

@@ -1,5 +1,7 @@
-.brand-logo {
+.github-logo {
   width: 19px;
   height: 19px;
-  fill: currentColor;
+  display: inline-block;
+  background: currentColor;
+  mask: url('simple-icons/icons/github.svg') center / contain no-repeat;
 }

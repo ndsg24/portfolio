@@ -1,7 +1,8 @@
-export type StackGroupId = 'frontend' | 'backend' | 'data' | 'operations'
+export const stackLayerOrder = ['infrastructure', 'architecture', 'data', 'backend', 'frontend', 'quality'] as const
+export type StackGroupId = (typeof stackLayerOrder)[number]
 
 export type StackGroup = {
   id: StackGroupId
+  label: string
   items: string[]
-  title: string
 }

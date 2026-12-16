@@ -3,9 +3,9 @@ import type { LanguageCode, LanguageOption } from '../shared/types'
 export const defaultLanguage: LanguageCode = 'es'
 
 export const languages = [
-  { code: 'es', label: 'ES', flag: '🇨🇱', name: 'Español' },
-  { code: 'en', label: 'EN', flag: '🇺🇸', name: 'English' },
-  { code: 'pt', label: 'PT', flag: '🇧🇷', name: 'Português' },
+  { code: 'es', label: 'ES', name: 'Español' },
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'pt', label: 'PT', name: 'Português' },
 ] satisfies LanguageOption[]
 
 export function isLanguageCode(value: unknown): value is LanguageCode {

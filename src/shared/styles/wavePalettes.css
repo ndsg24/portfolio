@@ -1,0 +1,12 @@
+:root[data-wave="grafito"] {
+  --wave-filter: grayscale(1) contrast(1.08);
+}
+:root[data-wave="indigo"] {
+  --wave-filter: grayscale(1) sepia(.95) hue-rotate(195deg) saturate(2.2);
+}
+:root[data-wave="cobre"] {
+  --wave-filter: grayscale(1) sepia(.95) hue-rotate(335deg) saturate(1.55);
+}
+[data-wave] .ambient-background {
+  filter: var(--wave-filter);
+}
