@@ -161,10 +161,6 @@
   .site-shell .profile-inner {
     padding-right: 40px;
   }
-
-  .about-story {
-    max-width: 58vw;
-  }
 }
 
 @media (width <= 720px), (aspect-ratio < 1/1) {

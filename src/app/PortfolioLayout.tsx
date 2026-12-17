@@ -14,6 +14,7 @@ import ScrollProgress from '../features/navigation/ScrollProgress'
 import LazySectionFallback from '../shared/components/LazySectionFallback/LazySectionFallback'
 import NavigationProvider from '../features/navigation/NavigationProvider'
 import { usePortfolio } from './providers/usePortfolio'
+import { useTheme } from './providers/useTheme'
 
 const StackSection = lazy(() => import('../features/stack/StackSection'))
 const Contact = lazy(() => import('../features/contact/Contact'))
@@ -21,6 +22,7 @@ const Footer = lazy(() => import('../shared/components/Footer/Footer'))
 
 export default function PortfolioLayout() {
   const { t, currentLanguage } = usePortfolio()
+  const { theme } = useTheme()
   const [backdropPaused, setBackdropPaused] = useState(false)
 
   const stackRef = useRef<HTMLElement>(null)
@@ -75,7 +77,7 @@ export default function PortfolioLayout() {
               </Suspense>
             </section>
           </div>
-          <About language={currentLanguage} Paragraph={BlurText}>
+          <About language={currentLanguage} theme={theme} Paragraph={BlurText}>
             <ReactBitsBackground effect="andes" speed={0.5} />
           </About>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>

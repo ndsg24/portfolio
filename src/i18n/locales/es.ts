@@ -61,8 +61,11 @@ const es = {
     brands: 'Mi trabajo en',
     lead: 'Soy Daniel',
     bio: 'Soy <focus>ingeniero de software</focus> y llevo más de siete años creando aplicaciones web. Te ayudo a lanzar tu producto y a automatizar las tareas que hoy le quitan horas a tu equipo.',
-    approach:
-      'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con la cordillera y un cielo donde cada estrella titila a su ritmo.',
+    approach: {
+      light:
+        'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con el sol asomando entre las cumbres de los Andes.',
+      dark: 'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con la cordillera y un cielo donde cada estrella titila a su ritmo.',
+    },
   },
   cases: {
     read: 'Ver caso',

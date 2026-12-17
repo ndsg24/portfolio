@@ -61,8 +61,11 @@ const en = {
     brands: 'My work at',
     lead: 'I’m Daniel',
     bio: 'I’m a <focus>software engineer</focus> with over seven years of experience building web apps. I help you launch your product and automate the tasks that take up hours of your team’s time.',
-    approach:
-      'I also love drawing with code. I live in Chile, so I brought <focus>a little bit of home</focus> to this page with the Andes and a sky where each star twinkles at its own pace.',
+    approach: {
+      light:
+        'I also love drawing with code. I live in Chile, so I brought <focus>a little bit of home</focus> to this page with the sun rising over the Andes.',
+      dark: 'I also love drawing with code. I live in Chile, so I brought <focus>a little bit of home</focus> to this page with the Andes and a sky where each star twinkles at its own pace.',
+    },
   },
   cases: {
     read: 'View case',

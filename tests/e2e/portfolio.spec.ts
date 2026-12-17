@@ -298,6 +298,16 @@ test('Should offer the CV and link to experience and contact from the mobile bio
   await expect(page.locator('#contact')).toBeInViewport()
 })
 
+test('Should match the description of the Andes to the selected theme', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/es/#about')
+  const story = page.locator('#about .about-approach')
+  await page.getByRole('radio', { name: 'Usar tema claro' }).check()
+  await expect(story).toContainText('el sol asomando')
+  await page.getByRole('radio', { name: 'Usar tema oscuro' }).check()
+  await expect(story).toContainText('cada estrella titila')
+})
+
 test('Should stagger the biography and show it immediately with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/es/#about')

@@ -2,6 +2,7 @@ import type { Role } from '../features/experience/experience.types'
 import type { WorkflowStep } from '../features/principles/principles.types'
 import type { StackGroup, StackGroupId } from '../features/stack/stack.types'
 import type { Project } from '../features/projects/catalog'
+import type { ThemeCode } from '../shared/types'
 
 export type TranslationResource = {
   services: {
@@ -20,7 +21,7 @@ export type TranslationResource = {
     }[]
     questions: [string, string][]
   }
-  about: { brands: string; lead: string; bio: string; approach: string }
+  about: { brands: string; lead: string; bio: string; approach: Record<ThemeCode, string> }
   cases: Record<Project['id'], [string, string]> & { read: string; challenge: string; solution: string }
   projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>
   contact: {

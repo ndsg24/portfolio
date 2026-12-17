@@ -11,7 +11,7 @@ it.each(['es', 'en', 'pt'] as const)(
     const section = within(screen.getByRole('region', { name: about.lead }))
     const highlights = section.getAllByRole('mark')
     expect(highlights).toHaveLength(2)
-    for (const [index, text] of [about.bio, about.approach].entries()) {
+    for (const [index, text] of [about.bio, about.approach.dark].entries()) {
       expect(highlights[index]).toHaveTextContent(text.split(/<\/?focus>/)[1] ?? '')
       expect(highlights[index]?.closest('p')?.textContent).toBe(text.replace(/<\/?focus>/g, ''))
     }

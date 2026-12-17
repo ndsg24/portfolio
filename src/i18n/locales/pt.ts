@@ -61,8 +61,11 @@ const pt = {
     brands: 'Meu trabalho na',
     lead: 'Sou Daniel',
     bio: 'Sou <focus>engenheiro de software</focus> e desenvolvo aplicações web há mais de sete anos. Ajudo você a lançar seu produto e a automatizar as tarefas que hoje consomem horas da sua equipe.',
-    approach:
-      'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com a Cordilheira dos Andes e um céu onde cada estrela pisca no seu ritmo.',
+    approach: {
+      light:
+        'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com o sol nascendo entre os picos dos Andes.',
+      dark: 'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com a Cordilheira dos Andes e um céu onde cada estrela pisca no seu ritmo.',
+    },
   },
   cases: {
     read: 'Ver caso',

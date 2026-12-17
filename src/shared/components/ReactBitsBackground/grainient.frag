@@ -66,17 +66,38 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   vec3 color = mix(base, sky, 0.22 + 0.65 * east);
   color = mix(color, haze, 0.86 * glow);
 
-  // Each star has a fixed home and its own phase, rate and small orbit.
+  float aspect = uResolution.x / uResolution.y;
   float t = uTime - 8.0;
-  vec2 stars = gl_FragCoord.xy / 25.0;
-  float seed = hash(floor(stars));
-  float phase = seed * 241.0 + t * (5.0 + 8.0 * fract(seed * 37.0));
-  vec2 offset = vec2(sin(phase * 0.21), cos(phase * 0.29)) * 0.085;
-  float speck = length(fract(stars) - 0.5 - 0.5 * (fract(seed * vec2(53.0, 71.0)) - 0.5) - offset);
-  float pulse = 0.5 + 0.5 * sin(phase);
-  float spark = 1.0 - smoothstep(0.0, 0.038 + 0.039 * pulse, speck);
-  float halo = 1.0 - smoothstep(0.0, 0.15, speck);
-  color += step(0.82, seed) * (0.18 + 0.76 * pulse) * (spark + halo * 0.15) * mix(1.0, 0.55, uLight);
+  float sunlight = 0.0;
+  if (uLight > 0.5) {
+    // Keep the sun circular and place it in the open sky below the lettering.
+    vec2 sun = mix(vec2(0.907, 0.512), vec2(0.39, 0.215), mobile);
+    float radius = mix(0.059, min(0.034, aspect * 0.074), mobile);
+    vec2 delta = (uv - sun) * vec2(aspect, 1.0) / radius;
+    float r = length(delta);
+    float angle = atan(delta.y, delta.x);
+    float rays = 0.5 + 0.25 * sin(18.0 * angle + t) + 0.25 * cos(29.0 * angle - 0.8 * t);
+    float warmth = exp(-0.12 * r * r);
+    sunlight = exp(-0.45 * r * r);
+    vec3 daylight = mix(vec3(1.0, 0.82, 0.66), vec3(0.52, 0.76, 0.98), smoothstep(0.28, 0.90, y));
+    color = mix(color, daylight, 0.69 * east);
+    color = mix(color, vec3(1.0, 0.70, 0.32), warmth * 0.87);
+    color += vec3(1.0, 0.84, 0.48) * (0.16 + 0.045 * sin(t * 3.0) + 0.16 * rays) * warmth;
+    float disc = 1.0 - smoothstep(0.98, 1.02, r);
+    color = mix(color, vec3(1.0, 1.0, 0.93), disc);
+  } else {
+    // Each star has a fixed home and its own phase, rate and small orbit.
+    vec2 stars = gl_FragCoord.xy / 25.0;
+    float seed = hash(floor(stars));
+    float phase = seed * 241.0 + t * (5.0 + 8.0 * fract(seed * 37.0));
+    vec2 offset = vec2(sin(phase * 0.21), cos(phase * 0.29)) * 0.085;
+    float speck = length(fract(stars) - 0.5 - 0.5 * (fract(seed * vec2(53.0, 71.0)) - 0.5) - offset);
+    float pulse = 0.5 + 0.5 * sin(phase);
+    float spark = 1.0 - smoothstep(0.0, 0.038 + 0.039 * pulse, speck);
+    float halo = 1.0 - smoothstep(0.0, 0.15, speck);
+    color += step(0.82, seed) * (0.18 + 0.76 * pulse) * (spark + halo * 0.15);
+  }
+
   float farRidge = 0.20 + 0.12 * east + ridge(23.0 * x + 2.0);
   float peak = 0.12 + 0.13 * east + 0.29 * summit + ridge(x * 17.0 + 8.0);
   float nearRidge = 0.07 + 0.11 * east + ridge(13.0 * x + 53.0);
@@ -92,11 +113,12 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   rock = mix(rock, mix(ice, haze, 0.62), snow * 0.95);
   color = mix(color, rock, 1.0 - smoothstep(peak, peak + 0.002, y));
   color = mix(color, mix(base, shade, 0.34), 1.0 - smoothstep(nearRidge, nearRidge + 0.002, y));
+  // Catch warm light on the ridge in front of the sun.
+  color += vec3(0.19, 0.07, 0.01) * sunlight;
   float clearArea = (0.16 + east * 0.84) * smoothstep(0.0, 0.23, y);
   color = mix(base, color, clearArea * (1.0 - mobile * smoothstep(0.47, 0.83, y)));
 
   // Anchor the baseline just below the summit. Keep the moving sky out of the letters.
-  float aspect = uResolution.x / uResolution.y;
   float width = mix(0.368, min(0.78, 0.41 / aspect), mobile);
   vec2 size = vec2(width, min(width * aspect / 3.64, mix(0.21, 0.085, mobile)));
   vec2 baseline = vec2(mix(0.760, 0.503, mobile), foothills + mix(0.48, 0.167, mobile));

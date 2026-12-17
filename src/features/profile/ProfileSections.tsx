@@ -2,7 +2,7 @@ import { highlightText } from '../../shared/lib/highlightText.tsx'
 import type { ComponentType, ReactNode } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { content } from '../../i18n/content.ts'
-import type { LanguageCode } from '../../shared/types.ts'
+import type { LanguageCode, ThemeCode } from '../../shared/types.ts'
 import { companyMarks } from '../experience/companyMarks.ts'
 
 const careerLinks = [
@@ -30,11 +30,12 @@ export function ResumeLink({ language }: Props) {
 }
 
 type AboutProps = Props & {
+  theme?: ThemeCode
   children?: ReactNode
   Paragraph?: 'p' | ComponentType<{ children: ReactNode; className?: string }>
 }
 
-export function About({ language, children, Paragraph = 'p' }: AboutProps) {
+export function About({ language, children, theme = 'dark', Paragraph = 'p' }: AboutProps) {
   const { about, nav, hero } = content[language]
   return (
     <section id="about" className="profile-section" aria-labelledby="about-title" tabIndex={-1}>
@@ -45,7 +46,7 @@ export function About({ language, children, Paragraph = 'p' }: AboutProps) {
             <div className="about-meta">{nav.about}</div>
             <h2 id="about-title">{about.lead}</h2>
             <Paragraph>{highlightText(about.bio)}</Paragraph>
-            <Paragraph className="about-approach">{highlightText(about.approach)}</Paragraph>
+            <Paragraph className="about-approach">{highlightText(about.approach[theme])}</Paragraph>
             <div className="about-actions">
               <ResumeLink language={language} />
               <a className="about-contact" href="#contact">
