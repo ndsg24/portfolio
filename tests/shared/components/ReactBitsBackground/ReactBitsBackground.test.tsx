@@ -67,6 +67,39 @@ afterEach(() => {
   if (getContext) Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', getContext)
 })
 
+it('Should advance the shooting star clock only on visible nights with motion enabled', () => {
+  const { gl } = setup()
+  const media = Object.assign(new EventTarget(), { matches: false })
+  stubGlobal('matchMedia', () => media)
+  const mountain = (theme: 'dark' | 'light') => (
+    <ThemeContext.Provider value={{ theme, toggleTheme: jest.fn() }}>
+      <ReactBitsBackground effect="andes" speed={0.5} />
+    </ThemeContext.Provider>
+  )
+  const nightTime = () => gl.uniform1f.mock.calls.filter(([name]) => name === 'uNightTime').at(-1)?.[1]
+  const { rerender } = render(mountain('dark'))
+  visibility(true)
+  jest.advanceTimersByTime(3500)
+  expect(nightTime()).toBeCloseTo(3.5, 0)
+  visibility(false)
+  const stopped = nightTime()
+  jest.advanceTimersByTime(9000)
+  visibility(true)
+  jest.advanceTimersByTime(20)
+  expect(nightTime()).toBe(stopped)
+  media.matches = true
+  media.dispatchEvent(new Event('change'))
+  jest.advanceTimersByTime(100)
+  expect(nightTime()).toBe(0)
+  media.matches = false
+  media.dispatchEvent(new Event('change'))
+  jest.advanceTimersByTime(1000)
+  expect(nightTime()).toBeCloseTo(1, 0)
+  rerender(mountain('light'))
+  jest.advanceTimersByTime(3500)
+  expect(nightTime()).toBe(0)
+})
+
 it('Should cap rendering resolution and stop drawing offscreen or after unmount', () => {
   const { view, gl } = setup()
   const { container, unmount, rerender } = render(view(false))

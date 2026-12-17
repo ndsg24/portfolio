@@ -82,9 +82,11 @@ export default function ReactBitsBackground({
       time: gl.getUniformLocation(linked, 'uTime'),
       size: gl.getUniformLocation(linked, 'uResolution'),
       light: gl.getUniformLocation(linked, 'uLight'),
+      nightTime: effect === 'andes' ? gl.getUniformLocation(linked, 'uNightTime') : null,
     })
     let locations = uniforms(program)
     let phase = 8.0
+    let nightTime = 0
     let previous = 0
     let frame = 0
     let visible = false
@@ -95,13 +97,18 @@ export default function ReactBitsBackground({
       if (!canvas || !gl || !program || !visible || document.hidden || gl.isContextLost()) return
       const moving = !controls.current.paused && !reduced.matches
       if (!previous || now - previous >= 1000 / 32) {
-        if (moving && previous) phase += Math.min(now - previous, 100) * 0.00043 * controls.current.speed
+        const elapsed = moving && previous ? Math.min(now - previous, 100) : 0
+        phase += elapsed * 0.00043 * controls.current.speed
         previous = now
         gl.viewport(0, 0, canvas.width, canvas.height)
         gl.useProgram(program)
         gl.uniform1f(locations.time, phase)
         gl.uniform2f(locations.size, canvas.width, canvas.height)
         gl.uniform1f(locations.light, controls.current.light ? 1 : 0)
+        if (locations.nightTime) {
+          nightTime = moving && !controls.current.light ? nightTime + elapsed / 1000 : 0
+          gl.uniform1f(locations.nightTime, nightTime)
+        }
         gl.drawArrays(gl.TRIANGLES, 0, 3)
         canvas.dataset.ready = 'true'
       }

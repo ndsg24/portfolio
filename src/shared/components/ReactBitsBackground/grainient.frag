@@ -22,6 +22,31 @@ float noise(vec2 p) {
 }
 
 #ifdef ANDES
+uniform float uNightTime;
+
+// Vary the delay and flight path per pass. Only shade the trail during its brief flight.
+vec3 shootingStar(vec2 uv, float mobile) {
+  float pass = floor(uNightTime / 13.0);
+  float seed = hash(vec2(pass, 0.0));
+  float age = mod(uNightTime, 13.0) - 3.0 - seed * 4.0;
+  if (age <= 0.0 || age >= 1.25) return vec3(0.0);
+
+  // On portrait screens the open sky is between the lettering and the foothills.
+  vec2 start = mix(vec2(0.93 - 0.12 * seed, 0.91), vec2(0.60 - 0.08 * seed, 0.25), mobile);
+  vec2 end = mix(vec2(0.53, 0.765 + 0.05 * seed), vec2(0.07, 0.175 + 0.035 * seed), mobile);
+  vec2 path = (end - start) * uResolution;
+  vec2 head = mix(start, end, age / 1.25);
+  vec2 delta = (uv - head) * uResolution;
+  vec2 axis = normalize(path);
+  float behind = -dot(delta, axis);
+  float across = abs(dot(delta, vec2(-axis.y, axis.x)));
+  float tail = clamp(1.0 - behind / (0.36 * length(path)), 0.0, 1.0);
+  float streak = step(0.0, behind) * tail * tail * (1.0 - smoothstep(0.0, 1.5, across));
+  float bloom = exp(-0.36 * length(delta)) + 0.15 * tail * exp(-0.45 * across) * step(0.0, behind);
+  float fade = smoothstep(0.0, 0.22, age) * (1.0 - smoothstep(0.84, 1.25, age));
+  return fade * (vec3(0.86, 0.93, 1.0) * streak + vec3(0.66, 0.84, 1.0) * bloom);
+}
+
 // Geometric CHILE lettering in sky coordinates. The terrain pass occludes the lower strokes.
 float chile(vec2 p) {
   float aa = fwidth(p.y);
@@ -104,6 +129,7 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
     float spark = 1.0 - smoothstep(0.0, 0.038 + 0.039 * pulse, speck);
     float halo = 1.0 - smoothstep(0.0, 0.15, speck);
     color += step(0.82, seed) * (0.18 + 0.76 * pulse) * (spark + halo * 0.15);
+    color += shootingStar(uv, mobile);
   }
 
   float farRidge = 0.20 + 0.12 * east + ridge(23.0 * x + 2.0);
