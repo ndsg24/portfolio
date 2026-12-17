@@ -32,5 +32,5 @@ export default {
     '!src/shared/types.ts',
   ],
   coverageReporters: ['text', 'html'],
-  coverageThreshold: { global: { statements: 84, branches: 72, functions: 87, lines: 85 } },
+  coverageThreshold: { global: { statements: 95, branches: 95, functions: 95, lines: 95 } },
 }

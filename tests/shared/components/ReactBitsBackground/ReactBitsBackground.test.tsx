@@ -8,7 +8,7 @@ import ReactBitsBackground from '../../../../src/shared/components/ReactBitsBack
 function setup() {
   const gl = {
     createProgram: jest.fn<() => WebGLProgram | null>(() => ({})),
-    createShader: jest.fn(() => ({})),
+    createShader: jest.fn<() => WebGLShader | null>(() => ({})),
     shaderSource: jest.fn(),
     compileShader: jest.fn(),
     attachShader: jest.fn(),
@@ -16,7 +16,7 @@ function setup() {
     linkProgram: jest.fn(),
     getProgramParameter: jest.fn(() => true),
     deleteProgram: jest.fn(),
-    getUniformLocation: jest.fn(),
+    getUniformLocation: jest.fn((_program: WebGLProgram, name: string) => name),
     isContextLost: jest.fn(() => false),
     viewport: jest.fn(),
     useProgram: jest.fn(),
@@ -121,4 +121,45 @@ it('Should avoid shader work when the driver cannot allocate a program', () => {
   gl.createProgram.mockReturnValue(null)
   render(view(false))
   expect(gl.createShader).not.toHaveBeenCalled()
+})
+
+it('Should release the program if shader allocation fails', () => {
+  const { gl, view } = setup()
+  gl.createShader.mockReturnValue(null)
+  render(view(false))
+  expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
+  expect(gl.linkProgram).not.toHaveBeenCalled()
+})
+it('Should avoid rendering with a lost context or a failed restoration', () => {
+  const { gl, view } = setup()
+  const { container } = render(view(false))
+  const canvas = container.querySelector('canvas')
+  if (!canvas) throw new Error('Missing canvas')
+  gl.isContextLost.mockReturnValue(true)
+  visibility(true)
+  jest.advanceTimersByTime(50)
+  expect(gl.drawArrays).not.toHaveBeenCalled()
+  gl.isContextLost.mockReturnValue(false)
+  gl.createProgram.mockReturnValue(null)
+  canvas.dispatchEvent(new Event('webglcontextrestored'))
+  jest.advanceTimersByTime(50)
+  expect(gl.drawArrays).not.toHaveBeenCalled()
+  expect(canvas.dataset.ready).toBeUndefined()
+})
+
+it('Should render a light theme frame at native scale without a reported pixel ratio', () => {
+  const { gl } = setup()
+  stubGlobal('devicePixelRatio', 0)
+  const target = document.createElement('section')
+  const { container } = render(
+    <ThemeContext.Provider value={{ theme: 'light', toggleTheme: jest.fn() }}>
+      <ReactBitsBackground effect="grainient" visibilityRef={{ current: target }} paused />
+    </ThemeContext.Provider>,
+  )
+  resize(400, 250)
+  visibility(true)
+  jest.advanceTimersByTime(50)
+  expect(container.querySelector('canvas')?.width).toBe(400)
+  expect(gl.uniform1f).toHaveBeenCalledWith('uLight', 1)
+  expect(gl.drawArrays).toHaveBeenCalledTimes(1)
 })

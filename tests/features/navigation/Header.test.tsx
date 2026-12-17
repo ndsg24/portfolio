@@ -1,3 +1,4 @@
+import ScrollProgress from '../../../src/features/navigation/ScrollProgress'
 import { expect, it } from '@jest/globals'
 import { fireEvent, screen, within } from '@testing-library/react'
 import { mount, copy } from '../../helpers/portfolio'
@@ -33,4 +34,19 @@ it('Should switch the theme from the header and update the brand asset', () => {
   fireEvent.click(screen.getByRole('radio', { name: copy.nav.themeLight }))
   expect(localStorage.getItem('portfolio-theme-v2')).toBe('light')
   expect(document.querySelector('.brand img')?.getAttribute('src')).toContain('logo-mark-light.svg')
+})
+
+it('Should mark the work section consistently in the mobile menu and section rail', () => {
+  const { container } = mount(
+    <>
+      <Header />
+      <ScrollProgress />
+    </>,
+    '#work',
+  )
+  const rail = screen.getByRole('navigation', { name: copy.nav.sectionNavigation })
+  expect(rail).toHaveAttribute('data-surface', 'journey')
+  expect(within(rail).getByRole('link', { current: 'location' })).toHaveAttribute('href', '#work')
+  fireEvent.click(screen.getByRole('button', { name: copy.nav.menuOpen }))
+  expect(container.querySelector('#mobile-navigation')).toHaveAttribute('data-surface', 'journey')
 })

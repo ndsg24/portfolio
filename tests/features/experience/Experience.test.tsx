@@ -42,3 +42,23 @@ it('Should link map markers and next controls to the same career stop', () => {
   fireEvent.click(screen.getByRole('button', { name: copy.work.next }))
   expect(location.hash.slice(1)).toBe(stops[1]?.id)
 })
+
+it('Should return to the previous stop and leave unrelated keys alone', () => {
+  jest.useFakeTimers()
+  mount(<Experience />)
+  const work = screen.getByRole('region', { name: copy.nav.work })
+  work.scrollTo = jest.fn()
+  const stops = work.querySelectorAll('.timeline-anchor')
+  Object.defineProperties(work, { scrollHeight: { value: stops.length * 100 }, clientHeight: { value: 100 } })
+  work.scrollTop = 100
+  fireEvent.scroll(work)
+  act(() => {
+    jest.advanceTimersByTime(32)
+  })
+  expect(fireEvent.keyDown(work, { key: 'Tab' })).toBe(true)
+  expect(fireEvent.keyDown(work, { key: 'ArrowLeft' })).toBe(false)
+  expect(location.hash.slice(1)).toBe(stops[0]?.id)
+  history.replaceState(null, '', '/')
+  fireEvent.click(screen.getByRole('button', { name: copy.work.previous }))
+  expect(location.hash.slice(1)).toBe(stops[0]?.id)
+})

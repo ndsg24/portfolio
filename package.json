@@ -17,7 +17,8 @@
     "test:unit": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:unit"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:unit",
+    "check:push": "npm run format:check && npm run lint && npm run test:coverage && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "framer-motion": "12.42.2",
