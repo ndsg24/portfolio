@@ -5,16 +5,22 @@ import { languageUrl, profile } from '../src/i18n/profile'
 
 test('sitemap lists only canonical translations with reciprocal links', async ({ page }) => {
   await page.goto('/sitemap.xml')
-  const records = await page.evaluate(() => Array.from(document.getElementsByTagNameNS(
-    'http://www.sitemaps.org/schemas/sitemap/0.9', 'url',
-  ), entry => ({
-    url: entry.querySelector('loc')?.textContent,
-    links: Array.from(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'),
-      link => [link.getAttribute('hreflang'), link.getAttribute('href')]),
-  })))
+  const records = await page.evaluate(() =>
+    Array.from(
+      document.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'url'),
+      (entry) => ({
+        url: entry.querySelector('loc')?.textContent,
+        links: Array.from(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'), (link) => [
+          link.getAttribute('hreflang'),
+          link.getAttribute('href'),
+        ]),
+      }),
+    ),
+  )
   const translations = languages.map(({ code }) => [code, languageUrl(code).href])
-  expect(records.map(record => record.url)).toEqual(translations.map(([, url]) => url))
-  for (const record of records) expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
+  expect(records.map((record) => record.url)).toEqual(translations.map(([, url]) => url))
+  for (const record of records)
+    expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
 })
 
 test.describe('initial HTML without JavaScript', () => {
@@ -29,11 +35,20 @@ test.describe('initial HTML without JavaScript', () => {
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url.href)
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url.href)
       for (const { code: other } of languages) {
-        await expect(page.locator('link[hreflang=' + other + ']')).toHaveAttribute('href', languageUrl(other).href)
+        await expect(page.locator('link[hreflang=' + other + ']')).toHaveAttribute(
+          'href',
+          languageUrl(other).href,
+        )
       }
-      const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? 'null')
-      expect(json).toMatchObject({ '@type': 'ProfilePage', inLanguage: code, url: url.href,
-        mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] } })
+      const json: unknown = JSON.parse(
+        (await page.locator('script[type="application/ld+json"]').textContent()) ?? 'null',
+      )
+      expect(json).toMatchObject({
+        '@type': 'ProfilePage',
+        inLanguage: code,
+        url: url.href,
+        mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] },
+      })
       await expect(page.locator('#work')).toContainText('NestJS')
       await expect(page.locator('#stack')).toContainText('React')
       await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
@@ -43,8 +58,10 @@ test.describe('initial HTML without JavaScript', () => {
 
 test('localized navigation, theme and lazy modules under CSP', async ({ page }) => {
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   await page.goto('/?lang=es&paleta=invalid')
   await expect(page.locator('html')).not.toHaveAttribute('data-wave')
   await page.locator('.language-current:visible').first().click()
@@ -59,7 +76,11 @@ test('localized navigation, theme and lazy modules under CSP', async ({ page }) 
 
 test('invalid preferences cannot redirect outside the portfolio', async ({ page }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(window, 'localStorage', { get() { throw new Error('Unavailable') } })
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('Unavailable')
+      },
+    })
   })
   await page.goto('/?lang=invalid#unknown')
   await expect(page.locator('.site-shell')).toBeVisible()
@@ -67,7 +88,7 @@ test('invalid preferences cannot redirect outside the portfolio', async ({ page 
 })
 
 test('a failed contact chunk restores the static document', async ({ page }) => {
-  await page.route('**/assets/Contact-*.js', route => route.abort())
+  await page.route('**/assets/Contact-*.js', (route) => route.abort())
   await page.goto('/es/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
   await expect(page.locator('.profile-document #contact a').first()).toHaveAttribute('href', profile.linkedIn)
@@ -82,13 +103,21 @@ test('mobile entry keeps historical language and section links', async ({ page }
 })
 
 test('portrait cover keeps navigation clear of the name and actions', async ({ page }) => {
-  for (const [width, height, code] of [[320, 568, 'pt'], [390, 844, 'es'], [430, 932, 'en']] as const) {
+  for (const [width, height, code] of [
+    [320, 568, 'pt'],
+    [390, 844, 'es'],
+    [430, 932, 'en'],
+  ] as const) {
     await page.setViewportSize({ width, height })
     await page.goto('/' + code + '/')
     await page.locator('.hero-copy').waitFor()
     await page.evaluate(() => document.fonts.ready)
     const bounds = await page.evaluate(() => {
-      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const box = (selector: string) => {
+        const element = document.querySelector(selector)
+        if (!element) throw new Error('Missing element ' + selector)
+        return element.getBoundingClientRect()
+      }
       return {
         above: box('.hero-copy').top - box('.topbar').bottom,
         below: box('.section-rail').top - box('.hero-actions').bottom,

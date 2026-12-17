@@ -12,25 +12,42 @@ export default function Principles() {
   const PlaybackIcon = paused ? Play : Pause
 
   return (
-    <section className="bento-section principles-section" id="principles" tabIndex={-1} aria-labelledby="principles-title"
-      data-active={activeSection === '#principles'} data-paused={paused}>
+    <section
+      className="bento-section principles-section"
+      id="principles"
+      tabIndex={-1}
+      aria-labelledby="principles-title"
+      data-active={activeSection === '#principles'}
+      data-paused={paused}
+    >
       <div className="principles-layout">
         <div className="workflow-intro">
           <header className="bento-heading workflow-heading">
             <p>{t('nav.principles')}</p>
             <h2 id="principles-title">{t('principles.title')}</h2>
           </header>
-          <button className="workflow-playback" type="button" onClick={() => setPaused(value => !value)}
-            aria-label={t(paused ? 'stack.playTour' : 'stack.pauseTour')} aria-controls="workflow-steps">
+          <button
+            className="workflow-playback"
+            type="button"
+            onClick={() => setPaused((value) => !value)}
+            aria-label={t(paused ? 'stack.playTour' : 'stack.pauseTour')}
+            aria-controls="workflow-steps"
+          >
             <PlaybackIcon size={16} aria-hidden="true" />
           </button>
         </div>
         <ol className="workflow" id="workflow-steps" role="list">
           {principles.map((step, index) => (
-            <li className="workflow-step" key={step.id} style={{ '--step-delay': `${index * 2.5}s` } as CSSProperties}>
+            <li
+              className="workflow-step"
+              key={step.id}
+              style={{ '--step-delay': `${index * 2.5}s` } as CSSProperties}
+            >
               <WorkflowThread step={step.id} />
               <div className="workflow-copy">
-                <span className="workflow-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span className="workflow-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </div>

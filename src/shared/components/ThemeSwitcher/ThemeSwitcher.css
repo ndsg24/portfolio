@@ -6,7 +6,12 @@
   padding: 0;
   border: 0;
 }
-.theme-switcher label { position: relative; cursor: pointer; }
+
+.theme-switcher label {
+  position: relative;
+  cursor: pointer;
+}
+
 .theme-switcher input {
   position: absolute;
   inset: 0;
@@ -16,6 +21,7 @@
   opacity: 0;
   cursor: pointer;
 }
+
 .theme-switcher span {
   pointer-events: none;
   display: grid;
@@ -24,16 +30,30 @@
   height: 44px;
   color: var(--muted);
 }
+
 .theme-switcher span::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 5px 2px;
   border-radius: 6px;
 }
-.theme-switcher svg { position: relative; }
-.theme-switcher label:hover span { color: var(--ink); }
-.theme-switcher input:checked + span { color: var(--carbon); }
-.theme-switcher input:checked + span::before { background: var(--brand-lime); }
+
+.theme-switcher svg {
+  position: relative;
+}
+
+.theme-switcher label:hover span {
+  color: var(--ink);
+}
+
+.theme-switcher input:checked + span {
+  color: var(--carbon);
+}
+
+.theme-switcher input:checked + span::before {
+  background: var(--brand-lime);
+}
+
 .theme-switcher input:focus-visible + span::before {
   outline: 2px solid var(--ink);
   outline-offset: 2px;

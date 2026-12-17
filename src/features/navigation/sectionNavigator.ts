@@ -6,12 +6,14 @@ import { navigationItems } from './navigation'
 const snapTolerance = 2
 
 export function createSectionNavigator() {
-  const sections = navigationItems.map(item => document.querySelector<HTMLElement>(item.href))
+  const sections = navigationItems.map((item) => document.querySelector<HTMLElement>(item.href))
   let readingFragment: string | null = null
   let transition: { from: HTMLElement; to: HTMLElement } | null = null
 
   function findAlignedSection() {
-    return sections.find(section => section && Math.abs(section.getBoundingClientRect().top) < snapTolerance)
+    return sections.find(
+      (section) => section && Math.abs(section.getBoundingClientRect().top) < snapTolerance,
+    )
   }
 
   function findDestination(target: EventTarget | null, direction: number, horizontal: boolean) {
@@ -26,7 +28,7 @@ export function createSectionNavigator() {
       transition = null
     }
     const viewportHeight = window.innerHeight
-    const index = sections.findIndex(section => {
+    const index = sections.findIndex((section) => {
       const box = section?.getBoundingClientRect()
       return box && box.top <= snapTolerance && box.bottom >= viewportHeight - snapTolerance
     })
@@ -40,7 +42,8 @@ export function createSectionNavigator() {
     }
     let node = section.contains(target) ? target : section
     while (section.contains(node)) {
-      const remaining = direction > 0 ? node.scrollHeight - node.clientHeight - node.scrollTop : node.scrollTop
+      const remaining =
+        direction > 0 ? node.scrollHeight - node.clientHeight - node.scrollTop : node.scrollTop
       if (node === section && section.id === 'work') {
         const stops = getTimelineStops(section)
         const next = stops[getTimelineIndex(section, stops.length) + direction]

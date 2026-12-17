@@ -8,16 +8,16 @@ type HeaderActionsProps = {
   onLanguageChanged?: () => void
 }
 
-export default function HeaderActions({ className = 'topbar-actions', onLanguageChanged }: HeaderActionsProps) {
+export default function HeaderActions({
+  className = 'topbar-actions',
+  onLanguageChanged,
+}: HeaderActionsProps) {
   const { currentLanguage, t } = usePortfolio()
   const { theme, toggleTheme } = useTheme()
 
   return (
     <div className={`header-preferences ${className}`}>
-      <ThemeSwitcher
-        onToggle={toggleTheme}
-        theme={theme}
-      />
+      <ThemeSwitcher onToggle={toggleTheme} theme={theme} />
       <LanguageSwitcher
         currentLanguage={currentLanguage}
         label={t('nav.languageSelector')}

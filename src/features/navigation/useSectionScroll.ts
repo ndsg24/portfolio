@@ -21,7 +21,7 @@ export function useSectionScroll() {
       lastDelta = delta
 
       // Ignore fading momentum, but let a held wheel or a renewed push take the next step.
-      const fading = !accelerating && Math.abs(delta) < Math.abs(jumpDelta) * .75
+      const fading = !accelerating && Math.abs(delta) < Math.abs(jumpDelta) * 0.75
       if (jumpDelta && continuing && (now - lastJump < 260 || fading)) {
         event.preventDefault()
         return
@@ -40,8 +40,11 @@ export function useSectionScroll() {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.key !== 'PageUp' && event.key !== 'PageDown') return
-      if (!(event.target instanceof HTMLElement) ||
-          event.target.closest('input, textarea, select, [contenteditable], [role="menu"]')) return
+      if (
+        !(event.target instanceof HTMLElement) ||
+        event.target.closest('input, textarea, select, [contenteditable], [role="menu"]')
+      )
+        return
       const next = findDestination(event.target, event.key === 'PageDown' ? 1 : -1, false)
       if (!next) return
       event.preventDefault()
@@ -52,7 +55,10 @@ export function useSectionScroll() {
 
     function start(event: TouchEvent) {
       const finger = event.touches[0]
-      touch = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, native: false, jumped: false } : null
+      touch =
+        finger && event.touches.length === 1
+          ? { x: finger.clientX, y: finger.clientY, native: false, jumped: false }
+          : null
     }
 
     function move(event: TouchEvent) {
@@ -61,8 +67,10 @@ export function useSectionScroll() {
         event.preventDefault()
         return
       }
-      const dx = touch.x - event.touches[0].clientX
-      const dy = touch.y - event.touches[0].clientY
+      const finger = event.touches[0]
+      if (!finger) return
+      const dx = touch.x - finger.clientX
+      const dy = touch.y - finger.clientY
       const horizontal = Math.abs(dx) > Math.abs(dy)
       const delta = horizontal ? dx : dy
       if (!delta) return

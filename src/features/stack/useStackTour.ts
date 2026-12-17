@@ -22,17 +22,20 @@ export function useStackTour(layerCount: number, onBackdropPauseChange: (paused:
     if (!section) return
     let inView = false
     const updateVisibility = () => setVisible(inView && !document.hidden)
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= visibilityThreshold
-      updateVisibility()
-    }, { threshold: visibilityThreshold })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = (entry?.intersectionRatio ?? 0) >= visibilityThreshold
+        updateVisibility()
+      },
+      { threshold: visibilityThreshold },
+    )
     observer.observe(section)
     document.addEventListener('visibilitychange', updateVisibility)
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const respectPreference = () => {
       if (motion.matches) {
         setPlaying(false)
-        setSelection(current => current.disassembling ? { index: 0, disassembling: false } : current)
+        setSelection((current) => (current.disassembling ? { index: 0, disassembling: false } : current))
       }
     }
     motion.addEventListener('change', respectPreference)
@@ -68,6 +71,6 @@ export function useStackTour(layerCount: number, onBackdropPauseChange: (paused:
     isLastLayer,
     disassembling: selection.disassembling,
     selectLayer,
-    togglePlayback: () => setPlaying(value => !value),
+    togglePlayback: () => setPlaying((value) => !value),
   }
 }

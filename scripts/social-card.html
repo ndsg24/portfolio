@@ -1,69 +1,96 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<title>Daniel Silva · Social card</title>
-<style>
-  @font-face {
-    font-family: Inter Tight;
-    src: url('../src/assets/fonts/inter-tight-latin.woff2');
-    font-weight: 100 900;
-  }
-  * { box-sizing: border-box }
-  html, body { margin: 0 }
-  main {
-    width: 1200px;
-    height: 630px;
-    overflow: hidden;
-    position: relative;
-    isolation: isolate;
-    background:
-      radial-gradient(ellipse at 98% -5%, #605f81 0%, transparent 48%),
-      radial-gradient(ellipse at 75% 83%, #313c54, transparent 56%),
-      linear-gradient(115deg, #101319 14%, #1a202e 67%, #363745);
-    color: #f7f7f3;
-    font-family: 'Inter Tight', sans-serif;
-  }
-  header, h1, p { position: absolute; left: 80px; margin: 0 }
-  header { top: 66px }
-  header img { width: 133px; display: block }
-  h1 { top: 159px; font-size: 149px; font-weight: 660; line-height: .87; letter-spacing: -.065em }
-  p { bottom: 72px; font-size: 38px; font-weight: 480; letter-spacing: -.035em }
-  .emblem {
-    position: absolute;
-    width: 510px;
-    height: 468px;
-    top: 74px;
-    right: 63px;
-    transform: rotate(-9deg) skewY(-3deg);
-    filter: drop-shadow(12px 26px 24px #0d101991);
-    z-index: -1;
-  }
-  .slice {
-    position: absolute;
-    inset: 0;
-    mask: url('../public/dani-isotipo-carbon.svg') center / contain no-repeat;
-    background: linear-gradient(142deg, #a9b784 5%, #242c45 27%, #697189 51%, #161a26 80%);
-    transform: translate(var(--offset), var(--offset));
-  }
-  .face {
-    background: linear-gradient(140deg, #f0ffc2 6%, #c1ff00 38%, #ace400 67%, #ddff78 96%);
-  }
-</style>
-<main>
-  <header><img src="../public/logo-mark.svg" alt="DANI"></header>
-  <h1>Daniel<br>Silva</h1>
-  <p>Senior Full Stack Engineer</p>
-  <div class="emblem" aria-hidden="true">
-    <div class="slice face"></div>
-  </div>
-</main>
-<script>
-  const emblem = document.querySelector('.emblem')
-  for (let offset = 1; offset <= 32; offset++) {
-    const slice = document.createElement('div')
-    slice.className = 'slice'
-    slice.style.setProperty('--offset', offset + 'px')
-    emblem.prepend(slice)
-  }
-</script>
+  <meta charset="utf-8" />
+  <title>Daniel Silva · Social card</title>
+  <style>
+    @font-face {
+      font-family: Inter Tight;
+      src: url('../src/assets/fonts/inter-tight-latin.woff2');
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html,
+    body {
+      margin: 0;
+    }
+    main {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 98% -5%, #605f81 0%, transparent 48%),
+        radial-gradient(ellipse at 75% 83%, #313c54, transparent 56%),
+        linear-gradient(115deg, #101319 14%, #1a202e 67%, #363745);
+      color: #f7f7f3;
+      font-family: 'Inter Tight', sans-serif;
+    }
+    header,
+    h1,
+    p {
+      position: absolute;
+      left: 80px;
+      margin: 0;
+    }
+    header {
+      top: 66px;
+    }
+    header img {
+      width: 133px;
+      display: block;
+    }
+    h1 {
+      top: 159px;
+      font-size: 149px;
+      font-weight: 660;
+      line-height: 0.87;
+      letter-spacing: -0.065em;
+    }
+    p {
+      bottom: 72px;
+      font-size: 38px;
+      font-weight: 480;
+      letter-spacing: -0.035em;
+    }
+    .emblem {
+      position: absolute;
+      width: 510px;
+      height: 468px;
+      top: 74px;
+      right: 63px;
+      transform: rotate(-9deg) skewY(-3deg);
+      filter: drop-shadow(12px 26px 24px #0d101991);
+      z-index: -1;
+    }
+    .slice {
+      position: absolute;
+      inset: 0;
+      mask: url('../public/dani-isotipo-carbon.svg') center / contain no-repeat;
+      background: linear-gradient(142deg, #a9b784 5%, #242c45 27%, #697189 51%, #161a26 80%);
+      transform: translate(var(--offset), var(--offset));
+    }
+    .face {
+      background: linear-gradient(140deg, #f0ffc2 6%, #c1ff00 38%, #ace400 67%, #ddff78 96%);
+    }
+  </style>
+  <main>
+    <header><img src="../public/logo-mark.svg" alt="DANI" /></header>
+    <h1>Daniel<br />Silva</h1>
+    <p>Senior Full Stack Engineer</p>
+    <div class="emblem" aria-hidden="true">
+      <div class="slice face"></div>
+    </div>
+  </main>
+  <script>
+    const emblem = document.querySelector('.emblem')
+    for (let offset = 1; offset <= 32; offset++) {
+      const slice = document.createElement('div')
+      slice.className = 'slice'
+      slice.style.setProperty('--offset', offset + 'px')
+      emblem.prepend(slice)
+    }
+  </script>
 </html>

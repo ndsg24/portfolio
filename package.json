@@ -5,9 +5,19 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "playwright test",
-    "check:site": "node scripts/check-site.mjs"
+    "lint": "npm run lint:js && npm run lint:css",
+    "test": "npm run test:unit && npm run test:e2e",
+    "check:site": "node scripts/check-site.mjs",
+    "prepare": "husky",
+    "lint:js": "eslint . --max-warnings=0",
+    "lint:css": "stylelint \"**/*.css\" --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "commitlint": "commitlint",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:unit"
   },
   "dependencies": {
     "framer-motion": "12.42.2",
@@ -19,18 +29,31 @@
     "simple-icons": "16.25.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.8",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "4.1.12",
     "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.3",
     "globals": "17.7.0",
+    "husky": "9.1.7",
     "jiti": "2.7.0",
+    "jsdom": "29.1.1",
+    "prettier": "3.10.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "vitest": "4.1.12"
   }
 }

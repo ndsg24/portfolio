@@ -23,16 +23,21 @@ export default function PortfolioLayout() {
   useEffect(() => {
     const section = stackRef.current
     if (loadStack || !section) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setLoadStack(true)
-    }, { rootMargin: '100% 0px' })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setLoadStack(true)
+      },
+      { rootMargin: '100% 0px' },
+    )
     observer.observe(section)
     return () => observer.disconnect()
   }, [loadStack])
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">{t('nav.skipContent')}</a>
+      <a className="skip-link" href="#main-content">
+        {t('nav.skipContent')}
+      </a>
       <div aria-hidden="true" className="ambient-background" />
       <NavigationProvider>
         <ScrollProgress />
@@ -45,10 +50,20 @@ export default function PortfolioLayout() {
               <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />
             </div>
             <Principles />
-            <section className="bento-section stack-section" id="stack" ref={stackRef}
-              tabIndex={loadStack ? -1 : 0} onFocus={() => setLoadStack(true)} aria-label={t('nav.stack')}>
+            <section
+              className="bento-section stack-section"
+              id="stack"
+              ref={stackRef}
+              tabIndex={loadStack ? -1 : 0}
+              onFocus={() => setLoadStack(true)}
+              aria-label={t('nav.stack')}
+            >
               <Suspense fallback={<LazySectionFallback />}>
-                {loadStack ? <StackSection onBackdropPauseChange={setBackdropPaused} /> : <h2>{t('stack.title')}</h2>}
+                {loadStack ? (
+                  <StackSection onBackdropPauseChange={setBackdropPaused} />
+                ) : (
+                  <h2>{t('stack.title')}</h2>
+                )}
               </Suspense>
             </section>
           </div>
