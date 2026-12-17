@@ -1,93 +1,108 @@
-<div align="center">
+<p align="center">
+  <a href="https://danisilva.dev/en/"><img src="docs/previews/home.jpg" width="100%" alt="Daniel Silva, Senior Full Stack Engineer. Visit the portfolio." /></a>
+</p>
 
-<a href="https://danisilva.dev/"><img src="public/daniel-silva-social.jpg" alt="Daniel Silva · Senior Full Stack Engineer" width="100%" /></a>
+<p align="center">
+  <strong><a href="https://danisilva.dev/">danisilva.dev ↗</a></strong>
+  &nbsp; · &nbsp; <a href="https://danisilva.dev/es/">Español</a>
+  &nbsp; · &nbsp; <a href="https://danisilva.dev/en/">English</a>
+  &nbsp; · &nbsp; <a href="https://danisilva.dev/pt/">Português</a>
+</p>
 
-# Portafolio · Nelson Daniel Silva Gutiérrez
+<p align="center">
+  <a href="https://github.com/ndsg24/portfolio/actions/workflows/pages.yml"><img src="https://github.com/ndsg24/portfolio/actions/workflows/pages.yml/badge.svg?branch=main" alt="GitHub Pages deployment status" /></a>
+  <a href="https://github.com/ndsg24/portfolio/actions/workflows/monitor.yml"><img src="https://github.com/ndsg24/portfolio/actions/workflows/monitor.yml/badge.svg?branch=main" alt="Daily availability and security checks" /></a>
+</p>
 
-Portafolio personal multilenguaje, rápido y accesible, con tema claro/oscuro y deploy continuo.
+# Daniel Silva · Engineering portfolio
 
-[![Ver sitio](https://img.shields.io/badge/Ver_sitio-danisilva.dev-C6F432?style=for-the-badge&logo=githubpages&logoColor=black)](https://danisilva.dev/)
-[![Deploy](https://github.com/ndsg24/portfolio/actions/workflows/pages.yml/badge.svg)](https://github.com/ndsg24/portfolio/actions/workflows/pages.yml)
+I’m a full stack engineer based in Chile. This site tells the story of my work across retail, logistics and loyalty platforms. Follow the road through my career, or pick a layer of the stack to see the tools I use.
 
-<img src="https://skillicons.dev/icons?i=react,ts,vite,githubactions" alt="React, TypeScript, Vite, GitHub Actions" />
+<p align="center">
+  <a href="https://danisilva.dev/en/#work"><img src="docs/previews/work.jpg" width="49%" alt="Career timeline in light mode, with a rally car climbing past company milestones" /></a>
+  <a href="https://danisilva.dev/en/#stack"><img src="docs/previews/stack.jpg" width="49%" alt="Technology stack in dark mode, with the interfaces layer selected" /></a>
+</p>
 
-</div>
+<p align="center">
+  <a href="https://danisilva.dev/en/#work"><strong>Track record ↗</strong></a>
+  &nbsp; · &nbsp; <a href="https://danisilva.dev/en/#principles">How I work</a>
+  &nbsp; · &nbsp; <a href="https://danisilva.dev/en/#stack"><strong>Explore the stack ↗</strong></a>
+</p>
 
----
+## How it works
 
-## ✨ Características
+- **Readable from the first response.** Vite builds a complete HTML profile for each language. React adds the interactive sections. If a lazy module fails, the browser can restore the original document.
+- **A shareable career timeline.** Each stop has its own URL fragment. Switching languages preserves the current stop, so you can share [a specific role in Spanish](https://danisilva.dev/es/#kti-apps) or [the same role in English](https://danisilva.dev/en/#kti-apps).
+- **Motion you control.** The SVG timeline and stack support keyboard navigation. The stack tour pauses offscreen and respects reduced motion. WebGL backgrounds adapt effects from [React Bits](public/react-bits-LICENSE.txt).
 
-- 🌎 **Multilenguaje (ES · EN · PT)** con i18next; el idioma se refleja en la URL y en los metadatos SEO.
-- 🌗 **Tema claro y oscuro** persistente, que también actualiza el favicon y el `theme-color`.
-- 🎞️ **Animaciones** con Framer Motion, con soporte para movimiento reducido.
-- 🔎 **SEO multilingüe:** cada idioma tiene HTML estático, URL canónica, enlaces alternativos, metadatos sociales y datos estructurados del perfil.
-- ⚡ **Rendimiento:** imágenes responsive en WebP y fuente local optimizada.
-- 🚀 **Deploy continuo** a GitHub Pages con GitHub Actions en cada push a `main`.
+## Run locally
 
-## 🧱 Stack
-
-| Área      | Tecnologías                               |
-| --------- | ----------------------------------------- |
-| UI        | React, TypeScript, CSS por feature        |
-| Build     | Vite                                      |
-| i18n      | i18next, react-i18next                    |
-| Animación | Framer Motion                             |
-| Íconos    | Lucide, Simple Icons                      |
-| Calidad   | ESLint, typescript-eslint, `tsc --noEmit` |
-| CI/CD     | GitHub Actions → GitHub Pages             |
-
-## 🗂️ Estructura
-
-Organizado **por features**, separando composición, dominio y piezas compartidas:
-
-```text
-src/
-├── app/          # Composición raíz, providers (tema, idioma, contenido) y hooks globales
-├── features/     # Secciones autocontenidas: hero, experience, stack, principles, contact, navigation
-├── i18n/         # Configuración, idiomas, traducciones y metadatos SEO por idioma
-└── shared/       # Componentes, utilidades y estilos reutilizables
-```
-
-## 🚀 Desarrollo local
+Use **Node.js 22** and npm. From a fresh clone, install dependencies, enable the Git hooks and start Vite.
 
 ```bash
+git clone https://github.com/ndsg24/portfolio.git
+cd portfolio
 npm ci --ignore-scripts
-npm run prepare     # Install the local Git hooks
-npm run dev         # Start Vite
-npm run format      # Format source files
-npm run check       # Check formatting, ESLint, Stylelint, types and unit tests
+npm run prepare
+npm run dev
+```
+
+Open the URL printed by Vite. Try `/es/`, `/en/` or `/pt/` to preview a specific translation.
+
+## Where to make changes
+
+| I want to change…                               | Start here                                                                                          |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Roles, project descriptions or translations     | [Language files](src/i18n/locales/)                                                                 |
+| Public URLs, social profiles or search previews | [Profile](src/i18n/profile.ts) · [SEO metadata](src/i18n/seo.ts)                                    |
+| The career animation or technology tour         | [Experience](src/features/experience/) · [Stack](src/features/stack/)                               |
+| Navigation, keyboard controls or gestures       | [Navigation](src/features/navigation/)                                                              |
+| Colors, typography or backgrounds               | [Styles](src/shared/styles/) · [React Bits backgrounds](src/shared/components/ReactBitsBackground/) |
+| Static HTML, structured data or crawler files   | [Profile document](scripts/ProfileDocument.tsx) · [Vite plugin](scripts/portfolioPages.tsx)         |
+
+## Verify a change
+
+```bash
+npm run check
 npm run test:coverage
 npm run build
 npx --no-install playwright install chromium --only-shell
-npm run test:e2e    # Test the built site in Chromium
-npm run check:site  # Check the public domain and Cloudflare headers
-npm run preview
+npm run test:e2e
 ```
 
-Unit tests use Jest and React Testing Library. Mirror each source path under `tests/`, for example
-`src/features/hero/Hero.tsx` maps to `tests/features/hero/Hero.test.tsx`. Keep Playwright specs in `tests/e2e/`
-and shared test utilities in `tests/helpers/`. Start each test title with `Should` and a verb in English.
-Run `npm run test:unit` for Jest or `npm run test:coverage` to check the coverage thresholds.
+`npm run check` runs Prettier, ESLint, Stylelint, TypeScript and Jest. Use `npm run format` to apply formatting. Playwright runs Chromium against the build in `dist/`. To inspect it yourself, run `npm run preview`.
 
-Write commit messages in English using Conventional Commits, for example `test(navigation): cover keyboard focus`.
-Husky runs `npm run check` before each commit and validates the message with commitlint.
-CI also checks the commit range, coverage and browser tests. Run `npm test` after building to run both suites.
+<details>
+<summary><strong>Testing conventions and coverage thresholds</strong></summary>
 
-## Páginas por idioma e indexación
+Jest and React Testing Library tests mirror the source tree. For example, [Hero.tsx](src/features/hero/Hero.tsx) pairs with [Hero.test.tsx](tests/features/hero/Hero.test.tsx). Shared utilities live in [tests/helpers](tests/helpers/) and browser specs in [tests/e2e](tests/e2e/).
 
-`npm run build` genera `dist/es/index.html`, `dist/en/index.html`, `dist/pt/index.html` y `dist/sitemap.xml`. Cada página incluye trayectoria, método, herramientas y contacto antes de cargar React. La raíz conserva los enlaces históricos con `?lang=` y los fragmentos de cada parada.
+Start each test title with **Should** and a verb in English. Run a single suite with `npm run test:unit -- tests/features/hero/Hero.test.tsx` or both suites with `npm test` after building and installing Chromium.
 
-El contenido procede de `src/i18n/locales/`. La URL pública y los perfiles oficiales se configuran en `src/i18n/profile.ts`. Los títulos y descripciones por idioma están en `src/i18n/seo.ts`.
+| [Jest minimums](jest.config.mjs) | Statements | Branches | Functions | Lines |
+| -------------------------------- | ---------: | -------: | --------: | ----: |
+| Global coverage                  |        84% |      72% |       87% |   85% |
 
-Tras publicar en GitHub Pages, el sitemap para Search Console es `https://danisilva.dev/sitemap.xml`. Las reglas de rastreo se publican en `https://danisilva.dev/robots.txt`.
+</details>
 
-## 📬 Contacto
+<details>
+<summary><strong>Commits, deployment and production checks</strong></summary>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nelson-daniel-dev/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ndsg24)
+Husky runs `npm run check` before each commit. Write messages in English using [Conventional Commits](commitlint.config.mjs), for example `test(navigation): cover keyboard focus`.
 
-## Descubrimiento y seguridad
+[GitHub Actions](.github/workflows/pages.yml) checks commit messages, dependencies, formatting, linting, coverage, the build and browser tests. Successful pushes to `main` publish `dist/` to GitHub Pages.
 
-La compilación genera `robots.txt`, `sitemap.xml` y `llms.txt` desde el mismo perfil. El sitemap enumera las tres URL canónicas y sus alternativas. La raíz comparte la canónica española para evitar duplicados. El archivo `llms.txt` es un índice complementario para lectores automáticos. La fuente principal es el HTML visible y sus datos estructurados.
+The [daily monitor](.github/workflows/monitor.yml) checks the public site and audits dependencies. Run `npm run check:site` to check the live domain against the [expected Cloudflare headers](scripts/securityHeaders.json). See [SECURITY.md](SECURITY.md) for the controls and their limits.
 
-Consulta los [controles de seguridad](SECURITY.md) y las [cabeceras de producción](scripts/securityHeaders.json).
+The build generates a [sitemap](https://danisilva.dev/sitemap.xml), [crawler rules](https://danisilva.dev/robots.txt) and a [plain-text profile index](https://danisilva.dev/llms.txt). Each language page includes its own canonical URL, alternate links and JSON-LD profile.
+
+</details>
+
+---
+
+<p align="center">
+  <strong>Nelson Daniel Silva Gutiérrez</strong><br />
+  <a href="mailto:hola@danisilva.dev">hola@danisilva.dev</a>
+  &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/nelson-daniel-dev/">LinkedIn</a>
+  &nbsp; · &nbsp; <a href="https://github.com/ndsg24">GitHub</a>
+</p>
