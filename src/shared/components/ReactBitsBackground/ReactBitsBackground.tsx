@@ -9,6 +9,7 @@ const fragments = {
   iridescence,
   grainient,
   andes: grainient.replace('#version 300 es', '#version 300 es\n#define ANDES'),
+  orbit: grainient.replace('#version 300 es', '#version 300 es\n#define ORBIT'),
   filaments: grainient.replace('#version 300 es', '#version 300 es\n#define FILAMENTS'),
   bruma,
   chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),

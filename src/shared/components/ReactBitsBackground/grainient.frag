@@ -165,6 +165,73 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
 }
 #endif
 
+#ifdef ORBIT
+// Project the moving noise field onto a sphere. Compress the texture at the limb.
+float clouds(vec2 p) {
+  float value = 0.0;
+  float weight = 0.5;
+  for (int i = 0; i < 6; ++i) {
+    value += weight * noise(p);
+    p = mat2(1.62, -1.30, 1.30, 1.62) * p;
+    weight *= 0.53;
+  }
+  return value;
+}
+
+vec3 orbit(vec2 uv, vec3 sky, float flow) {
+  float aspect = uResolution.x / uResolution.y;
+  float portrait = 1.0 - step(1.0, aspect);
+  float t = uTime - 8.0;
+  vec3 base = mix(vec3(0.022, 0.035, 0.079), vec3(0.966, 0.975, 0.991), uLight);
+  vec3 color = mix(base, sky, 0.34 * flow);
+  color = mix(color, vec3(0.51, 0.74, 0.97), uLight * smoothstep(0.20, 1.0, uv.x));
+  vec2 stars = gl_FragCoord.xy / 29.0;
+  float seed = hash(floor(stars));
+  vec2 point = fract(stars) - 0.15 - 0.70 * fract(seed * vec2(19.0, 41.0));
+  color += smoothstep(0.54, 1.0, seed) * exp(-length(point) * 32.0)
+           * (0.72 + 0.26 * sin(seed * 500.0 + t * 3.0)) * (1.0 - uLight);
+
+  // Lower the horizon into the gap above the footer on narrow screens.
+  vec2 scale = vec2(mix(clamp(aspect, 1.55, 1.85), 0.62, portrait), 1.0);
+  float radius = mix(1.55, 0.83, portrait);
+  vec2 center = vec2(1.14, mix(0.69, 0.37, portrait) - radius);
+  vec2 pos = (uv - center) * scale;
+  float d = length(pos) - radius;
+  float angle = atan(-pos.x, pos.y);
+  float sunrise = mix(0.38, 0.31, portrait) + 0.045 * sin(t * 0.65);
+  float offset = (angle - sunrise) * radius;
+  float flare = exp(-abs(offset) * 4.4);
+  vec3 violet = vec3(0.63, 0.33, 0.77);
+  vec3 blue = vec3(0.12, 0.50, 1.0);
+  vec3 air = mix(blue, violet, smoothstep(0.0, 0.66, offset + 0.18 * flow));
+  if (d < 0.0) {
+    float depth = sqrt(max(0.0, -d * (2.0 * radius + d)));
+    vec2 map = vec2(angle * radius - t * 0.012, depth);
+    vec2 wind = vec2(noise(map * 6.0 + t * 0.03), noise(map * 8.0 + 7.1));
+    float mist = clouds(16.0 * map + wind * 3.0);
+    vec3 ocean = mix(vec3(0.014, 0.024, 0.058), vec3(0.13, 0.42, 0.73), uLight);
+    vec3 cloud = mix(vec3(0.22, 0.33, 0.58), vec3(0.99, 0.99, 1.0), uLight);
+    color = mix(ocean, cloud, smoothstep(0.32, 0.83, mist) * mix(0.36, 1.0, uLight));
+    if (uLight < 0.5) {
+      // Concentrate warm pinpoints in small clusters under the cloud layer.
+      float cities = smoothstep(0.59, 0.79, clouds(23.0 * map + 5.1));
+      float lights = pow(hash(floor(map * 510.0)), 6.0);
+      color += vec3(1.0, 0.63, 0.28) * cities * (0.14 + lights * 1.6) * (1.0 - mist);
+    }
+    color += air * exp(10.0 * d) * (0.34 + 0.48 * mist);
+  } else {
+    color = mix(color, air, mix(0.58, 0.34, uLight) * exp(-9.0 * d));
+  }
+  float rim = exp(-abs(d) * 85.0);
+  color += vec3(0.55, 0.8, 1.0) * (0.48 * rim + 0.36 * exp(-abs(d) * 440.0));
+  color += vec3(1.0, 0.59, 0.37) * flare * exp(-abs(d) * 9.0) * mix(0.88, 0.42, uLight);
+  color += vec3(1.0, 0.87, 0.60) * exp(-length(vec2(offset, d)) * 68.0) * 1.8;
+  float exposure = mix(smoothstep(0.31, 0.69, uv.x), 1.0 - smoothstep(0.35, 0.5, uv.y), portrait);
+  float fade = smoothstep(mix(0.09, 0.23, portrait), mix(0.37, 0.31, portrait), uv.y);
+  return mix(base, min(color, vec3(1.0)), exposure * fade);
+}
+#endif
+
 void main() {
   vec2 uv = gl_FragCoord.xy / uResolution;
   vec2 p = (uv - 0.5) * uResolution / max(uResolution.x, uResolution.y);
@@ -179,6 +246,9 @@ void main() {
   color = mix(color, violet, smoothstep(-0.06, 0.55, band));
 #ifdef ANDES
   color = landscape(uv, color, flow);
+#endif
+#ifdef ORBIT
+  color = orbit(uv, color, flow);
 #endif
 #ifdef FILAMENTS
   // Let Grainient's flow bend fine lines at the margins, leaving the reading area quiet.

@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ResumeLink } from '../profile/ProfileSections'
 import { Copy, Check, ArrowUpRight, Languages } from 'lucide-react'
-import { GitHubLogo } from '../../shared/components/BrandIcons/BrandIcons'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import { profile } from '../../i18n/profile'
@@ -10,6 +9,13 @@ import './Contact.css'
 export default function Contact() {
   const { t, currentLanguage } = usePortfolio()
   const [status, setStatus] = useState<'copy' | 'copied' | 'manual'>('copy')
+
+  useEffect(() => {
+    if (status === 'copy') return
+    const timer = window.setTimeout(() => setStatus('copy'), 4000)
+    return () => window.clearTimeout(timer)
+  }, [status])
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email)
@@ -21,20 +27,17 @@ export default function Contact() {
 
   return (
     <>
-      <div className="contact-watermark" aria-hidden="true">
-        <ReactBitsBackground effect="bruma" speed={0.28} />
-        <img src={`${import.meta.env.BASE_URL}dani-isotipo-carbon.svg`} alt="" width="369" height="336" />
-      </div>
+      <ReactBitsBackground effect="orbit" speed={0.55} />
       <div className="contact-reveal">
         <div className="contact-invitation">
-          <header className="bento-heading contact-heading">
+          <header className="contact-heading">
             <p>{t('nav.contact')}</p>
             <h2>{t('contact.title')}</h2>
           </header>
           <p className="contact-copy">{t('contact.pitch')}</p>
           <div className="contact-email">
             <a href={'mailto:' + profile.email} data-event="contact_email">
-              {profile.email}
+              {profile.email} <ArrowUpRight aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -51,19 +54,20 @@ export default function Contact() {
             <span role="status">{status === 'copy' ? '' : t('contact.' + status)}</span>
           </div>
           <div className="contact-actions">
-            <ResumeLink language={currentLanguage} />
             <a
               className="contact-primary"
+              aria-label={t('contact.cta')}
               data-event="contact_linkedin"
               href={profile.linkedIn}
               target="_blank"
               rel="noreferrer"
             >
-              {t('contact.cta')} <ArrowUpRight size={18} aria-hidden="true" />
+              LinkedIn <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
-              <GitHubLogo /> GitHub <ArrowUpRight size={16} aria-hidden="true" />
+              GitHub <ArrowUpRight size={17} aria-hidden="true" />
             </a>
+            <ResumeLink language={currentLanguage} />
           </div>
         </div>
         <div className="contact-languages">
