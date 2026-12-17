@@ -394,6 +394,36 @@ test('Should repeat the original trace and underline only while the cover is act
   await expect(underline).toHaveCSS('opacity', '1')
 })
 
+test('Should fit the active menu highlight around the label on tablets and small phones', async ({
+  page,
+}) => {
+  for (const [width, height, path] of [
+    [1195, 1000, '/es/#contact'],
+    [320, 568, '/pt/#principles'],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto(path)
+    await page.locator('.menu-toggle').click()
+    const current = page.locator('.mobile-menu-nav a[aria-current="location"]')
+    await expect(current).toHaveAttribute('href', new URL(page.url()).hash)
+    await page.evaluate(() => document.fonts.ready)
+    const bounds = await current.evaluate((link) => {
+      const label = link.querySelector('span')
+      const arrow = link.querySelector('svg')
+      if (!label || !arrow) throw new Error('Missing highlighted menu item')
+      const box = label.getBoundingClientRect()
+      return {
+        heightInEm: box.height / parseFloat(getComputedStyle(label).fontSize),
+        space: link.clientHeight - box.height,
+        gap: arrow.getBoundingClientRect().left - box.right,
+      }
+    })
+    expect(bounds.heightInEm).toBeGreaterThanOrEqual(1.2)
+    expect(bounds.space).toBeGreaterThan(0)
+    expect(bounds.gap).toBeGreaterThan(0)
+  }
+})
+
 test('Should keep navigation clear of the name and actions in portrait mode', async ({ page }) => {
   for (const [width, height, code] of [
     [320, 568, 'pt'],
