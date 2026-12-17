@@ -116,48 +116,58 @@
   margin: 0 auto clamp(16px, 4.8dvh, 46px);
   width: clamp(37px, 6.4dvh, 72px);
   color: var(--ink);
+
+  --trace-cycle: 6s;
 }
 
 .hero-underline {
   color: var(--accent-text);
 }
 
+/* Trace for 820ms, hold the complete mark, then soften the reset over 180ms. */
 @keyframes trace-monogram {
   0% {
     fill-opacity: 0.22;
     stroke-dashoffset: 1;
+    stroke-opacity: 1;
   }
 
-  60% {
+  8.2% {
     fill-opacity: 0.35;
     stroke-dashoffset: 0;
     stroke-opacity: 1;
   }
 
-  100% {
+  13.67%,
+  97% {
     fill-opacity: 1;
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+  }
+
+  100% {
+    fill-opacity: 0.22;
+    stroke-dashoffset: 0;
     stroke-opacity: 0;
   }
 }
 
 @keyframes slide-underline {
-  from {
+  0%,
+  7% {
     opacity: 0;
     transform: translateX(-60%);
   }
-}
 
-.hero-glint {
-  display: none;
-}
+  12.67%,
+  97% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 
-[data-theme='light'] .hero-glint {
-  opacity: 0.55;
-}
-
-@keyframes sweep-monogram {
-  to {
-    transform: translateX(560px);
+  100% {
+    opacity: 0;
+    transform: translateX(0);
   }
 }
 
@@ -167,19 +177,15 @@
     stroke-width: 8;
     stroke-linejoin: round;
     stroke-dasharray: 1;
-    animation: trace-monogram 820ms ease-out both;
+    animation: trace-monogram var(--trace-cycle) ease-out infinite;
   }
 
   .hero-copy .hero-underline {
-    animation: slide-underline 340ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: slide-underline var(--trace-cycle) cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
-  .hero-copy .hero-glint {
-    display: block;
-    animation: sweep-monogram 2.6s 820ms linear infinite;
-  }
-
-  .hero-copy:is([data-seen='false'], [data-active='false']) .hero-watermark :is(path, rect) {
+  .hero-copy:is([data-seen='false'], [data-active='false']) .hero-watermark path,
+  #brand-loader ~ div .hero-watermark path {
     animation-play-state: paused;
   }
 }

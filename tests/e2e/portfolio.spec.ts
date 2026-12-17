@@ -232,28 +232,47 @@ test('Should preserve historical mobile language and section links', async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
-test('Should loop the light across the hero mark only while the cover is active', async ({ page }) => {
+test('Should repeat the original trace and underline only while the cover is active', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/es/')
   const mark = page.locator('.hero-watermark')
   const monogram = mark.locator('.hero-monogram')
   const underline = mark.locator('.hero-underline')
-  const glint = mark.locator('.hero-glint')
   await expect(page.locator('.hero-copy')).toHaveAttribute('data-seen', 'true')
+  await expect(page.locator('#brand-loader')).toHaveCount(0)
   await expect(monogram).toHaveCSS('animation-name', 'trace-monogram')
   await expect(underline).toHaveCSS('animation-name', 'slide-underline')
-  await expect(monogram).toHaveCSS('animation-iteration-count', '1')
-  await expect(monogram).toHaveCSS('fill-opacity', '1')
-  await expect(underline).toHaveCSS('opacity', '1')
-  await expect(glint).toHaveCSS('animation-iteration-count', 'infinite')
-  await expect(glint).toHaveCSS('animation-play-state', 'running')
+  for (const path of [monogram, underline]) {
+    await expect(path).toHaveCSS('animation-duration', '6s')
+    await expect(path).toHaveCSS('animation-iteration-count', 'infinite')
+    await expect(path).toHaveCSS('animation-play-state', 'running')
+  }
+  const samples = await mark.evaluate((svg) => {
+    const [shape, bar] = svg.querySelectorAll('path')
+    if (!shape || !bar) throw new Error('Missing brand paths')
+    const animations = svg.getAnimations({ subtree: true })
+    return [240, 900, 5700, 6240, 6900].map((time) => {
+      for (const animation of animations) animation.currentTime = time
+      const style = getComputedStyle(shape)
+      return [
+        parseFloat(style.strokeDashoffset),
+        Number(style.fillOpacity),
+        Number(getComputedStyle(bar).opacity),
+      ]
+    })
+  })
+  expect(samples[0]?.[0]).toBeGreaterThan(0)
+  expect(samples[0]?.[2]).toBe(0)
+  expect(samples[1]).toEqual([0, 1, 1])
+  expect(samples[2]).toEqual(samples[1])
+  expect(samples.slice(3)).toEqual(samples.slice(0, 2))
+
   await page.locator('.hero-work').click()
-  await expect(glint).toHaveCSS('animation-play-state', 'paused')
+  await expect(monogram).toHaveCSS('animation-play-state', 'paused')
   await page.locator('.brand').click()
-  await expect(glint).toHaveCSS('animation-play-state', 'running')
+  await expect(monogram).toHaveCSS('animation-play-state', 'running')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(glint).toHaveCSS('display', 'none')
   await expect(monogram).toHaveCSS('animation-name', 'none')
   await expect(underline).toHaveCSS('animation-name', 'none')
   await expect(monogram).toHaveCSS('fill-opacity', '1')
