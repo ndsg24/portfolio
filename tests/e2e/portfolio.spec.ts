@@ -200,6 +200,27 @@ test('Should open through the brand mark and cut between sections in both direct
   expect(motion).toEqual(['entrance', 'cut-back', 'cut-forward'])
 })
 
+test('Should ignore extra wheel and keyboard input during a section cut in either direction', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/es/#home')
+  await expect(page.locator('#brand-loader')).toHaveCount(0)
+  await expect(page.locator('#home')).toBeInViewport()
+  await page.mouse.move(320, 300)
+  for (const [direction, target] of [
+    [1, 'projects'],
+    [-1, 'home'],
+  ] as const) {
+    await page.mouse.wheel(0, direction * 100)
+    await expect(page).toHaveURL(new RegExp('#' + target + '$'))
+    await page.mouse.wheel(0, direction * 100)
+    await page.keyboard.press(direction > 0 ? 'PageDown' : 'PageUp')
+    await expect(page.locator('html')).not.toHaveAttribute('data-cut')
+    await expect(page.locator('#' + target)).toBeInViewport({ ratio: 1 })
+  }
+})
+
 test('Should skip the loader and section cuts when reduced motion is preferred', async ({ page }) => {
   await page.goto('/es/')
   await expect(page.locator('#brand-loader')).toHaveCount(0)

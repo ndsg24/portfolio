@@ -1,5 +1,9 @@
 let current: ViewTransition | undefined
 
+export function isSectionCutActive() {
+  return current !== undefined
+}
+
 // Only snapshot a change of section. Leave nested scroll areas and timeline stops alone.
 export function startSectionCut(destination: HTMLElement, move: () => void): boolean {
   if (

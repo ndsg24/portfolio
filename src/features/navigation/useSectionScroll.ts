@@ -1,39 +1,34 @@
 import { useEffect } from 'react'
+import { isSectionCutActive } from './sectionCut'
 import { createSectionNavigator } from './sectionNavigator'
+
+const wheelIdleMs = 180
 
 export function useSectionScroll() {
   useEffect(() => {
     const { findDestination, navigate, settle } = createSectionNavigator()
     let lastWheel = -Infinity
-    let lastJump = -Infinity
-    let lastDelta = 0
-    let jumpDelta = 0
+    let wheelDirection = 0
     let touch: { x: number; y: number; native: boolean; jumped: boolean } | null = null
 
     function onWheel(event: WheelEvent) {
       if (event.defaultPrevented || event.ctrlKey || (!event.deltaX && !event.deltaY)) return
       const now = performance.now()
       const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      const delta = horizontal ? event.deltaX : event.deltaY
-      const continuing = now - lastWheel < 150 && Math.sign(delta) === Math.sign(lastDelta)
-      const accelerating = Math.abs(delta) > Math.abs(lastDelta) * 1.5
+      const direction = Math.sign(horizontal ? event.deltaX : event.deltaY)
+      const continuing = now - lastWheel < wheelIdleMs && direction === wheelDirection
       lastWheel = now
-      lastDelta = delta
 
-      // Ignore fading momentum, but let a held wheel or a renewed push take the next step.
-      const fading = !accelerating && Math.abs(delta) < Math.abs(jumpDelta) * 0.75
-      if (jumpDelta && continuing && (now - lastJump < 260 || fading)) {
+      // A single trackpad gesture can outlast the cut, even at full speed.
+      if (isSectionCutActive() || continuing) {
+        wheelDirection = direction
         event.preventDefault()
         return
       }
-      const next = findDestination(event.target, Math.sign(delta), horizontal)
-      if (!next) {
-        jumpDelta = 0
-        return
-      }
+      const next = findDestination(event.target, direction, horizontal)
+      wheelDirection = next ? direction : 0
+      if (!next) return
       event.preventDefault()
-      lastJump = now
-      jumpDelta = delta
       navigate(next)
     }
 
@@ -45,9 +40,14 @@ export function useSectionScroll() {
         event.target.closest('input, textarea, select, [contenteditable], [role="menu"]')
       )
         return
+      if (isSectionCutActive()) {
+        event.preventDefault()
+        return
+      }
       const next = findDestination(event.target, event.key === 'PageDown' ? 1 : -1, false)
       if (!next) return
       event.preventDefault()
+      if (event.repeat) return
       navigate(next)
       const section = next.closest('section')
       section?.focus({ preventScroll: true })
@@ -57,13 +57,14 @@ export function useSectionScroll() {
       const finger = event.touches[0]
       touch =
         finger && event.touches.length === 1
-          ? { x: finger.clientX, y: finger.clientY, native: false, jumped: false }
+          ? { x: finger.clientX, y: finger.clientY, native: false, jumped: isSectionCutActive() }
           : null
     }
 
     function move(event: TouchEvent) {
       if (!touch || touch.native || event.touches.length !== 1 || !event.cancelable) return
-      if (touch.jumped) {
+      if (touch.jumped || isSectionCutActive()) {
+        touch.jumped = true
         event.preventDefault()
         return
       }

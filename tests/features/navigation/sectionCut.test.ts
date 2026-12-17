@@ -4,6 +4,7 @@ import { stubGlobal } from '../../helpers/browser'
 import { section } from '../../helpers/sections'
 import { startSectionCut } from '../../../src/features/navigation/sectionCut'
 import { useInitialHashNavigation } from '../../../src/features/navigation/useInitialHashNavigation'
+import { useSectionScroll } from '../../../src/features/navigation/useSectionScroll'
 
 function enableTransitions() {
   stubGlobal('matchMedia', () => ({ matches: true }))
@@ -41,6 +42,23 @@ it('Should interrupt an unfinished cut and keep the latest direction until it se
   expect(move).toHaveBeenCalledTimes(2)
   await Promise.resolve()
   expect(document.documentElement).not.toHaveAttribute('data-cut')
+})
+
+it('Should absorb gestures during a cut without queuing another section', async () => {
+  const { start } = enableTransitions()
+  const home = section('home')
+  const projects = section('projects', innerHeight)
+  renderHook(useSectionScroll)
+  fireEvent.wheel(home, { deltaY: 100 })
+  expect(fireEvent.keyDown(projects, { key: 'PageUp' })).toBe(false)
+  expect(fireEvent.wheel(projects, { deltaY: -100 })).toBe(false)
+  const swipe = (clientY: number) => ({ touches: [{ clientX: 0, clientY }], cancelable: true })
+  fireEvent.touchStart(projects, swipe(50))
+  expect(fireEvent.touchMove(projects, swipe(120))).toBe(false)
+  await Promise.resolve()
+  expect(fireEvent.touchMove(projects, swipe(180))).toBe(false)
+  expect(start).toHaveBeenCalledTimes(1)
+  expect(location.hash).toBe('#projects')
 })
 
 it('Should cut directly to a linked role, preserve its hash and focus the work section', async () => {
