@@ -602,13 +602,17 @@ test('Should preserve project selection across translated case pages', async ({ 
   await expect(page.locator('#projects')).toBeInViewport()
 })
 
-test('Should bring a newly opened answer into view on a small screen', async ({ page }) => {
+test('Should keep all answers readable and contact reachable on a small screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/es/#faq')
-  const last = page.locator('#faq details').last()
-  await last.locator('summary').click()
-  await expect(last.locator('p')).toBeInViewport({ ratio: 0.99 })
-  await expect(page.locator('#faq')).toBeInViewport({ ratio: 0.99 })
+  const faq = page.locator('#faq')
+  const last = faq.locator('article p').last()
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport({ ratio: 0.99 })
+  expect(await faq.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await expect(faq).toBeInViewport({ ratio: 0.99 })
+  await faq.locator('a[href="#contact"]').click()
+  await expect(page.locator('#contact')).toBeInViewport()
 })
 
 test('Should switch services by keyboard and preserve the selection after reading the FAQ', async ({
@@ -626,10 +630,9 @@ test('Should switch services by keyboard and preserve the selection after readin
   const faq = page.locator('#faq')
   await expect(faq).toBeInViewport()
   await expect(faq.locator('canvas')).toHaveAttribute('data-effect', 'ribbons')
-  await expect(faq.locator('details').first()).toHaveAttribute('open', '')
-  await faq.locator('summary').nth(1).click()
-  await expect(faq.locator('details').first()).not.toHaveAttribute('open', '')
-  await expect(faq.locator('details[open] p')).toBeVisible()
+  const answers = faq.locator('article p')
+  await expect(answers).toHaveCount(3)
+  for (const answer of await answers.all()) await expect(answer).toBeInViewport({ ratio: 0.99 })
   await page.locator('.nav-links a[href="#services"]').click()
   await expect(integrations).toBeChecked()
   await section.locator('.services-contact').click()

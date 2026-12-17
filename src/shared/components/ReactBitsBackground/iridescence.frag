@@ -26,17 +26,15 @@ void main() {
   // Sweep the Iridescence field across a fan of thin, reflective ribbons.
   float t = uTime - 8.0;
   bool portrait = uResolution.x < uResolution.y;
-  vec2 p = portrait ? vec2(1.0 - st.y, st.x) : st;
-  float x = p.x;
-  float bend = 0.065 * sin(5.0 * x - t) + 0.045 * (film.g - film.r);
-  float axis = 0.24 - 0.83 * x + 1.82 * x * x + bend;
-  if (portrait) axis = 0.53 + 1.4 * x + bend;
+  float x = st.x;
+  float bend = 0.032 * sin(5.0 * x - t) + 0.025 * (film.g - film.r);
+  float axis = 0.07 + 0.28 * pow(abs(x - 0.45), 2.0) + bend;
+  if (portrait) axis = 0.04 + 0.06 * x + bend;
   float twist = sin(5.8 * x + t * 0.6 - 1.8);
   float spread = 0.07 + 0.19 * sqrt(twist * twist + 0.006);
-  float v = (p.y - axis) / spread;
+  float v = (st.y - axis) / (spread * (portrait ? 0.52 : 0.85));
   float edge = smoothstep(0.0, 0.9, abs(v));
-  float visible = portrait ? 1.0 - smoothstep(0.16, 0.41, x)
-                           : 1.0 - smoothstep(0.32, 0.58, x) + smoothstep(0.79, 1.0, x);
+  float visible = 1.0 - smoothstep(0.09, portrait ? 0.19 : 0.32, st.y);
   float band = (v + 0.17 * v * v + 0.13 * film.r) * 9.0;
   float fresnel = fract(band);
   float aa = clamp(fwidth(band), 0.008, 0.48);
