@@ -60,9 +60,9 @@ const es = {
   about: {
     brands: 'Mi trabajo en',
     lead: 'Soy Daniel',
-    bio: 'Llevo más de siete años desarrollando software. En Cencosud conecté las cajas del supermercado y la tienda en línea para que aplicaran las mismas ofertas.',
+    bio: 'Cuando algo me llama la atención, quiero saber cómo lo hicieron. Y apenas lo entiendo, ya estoy pensando en cómo lo haría yo.',
     approach:
-      'Me gusta seguir programando cuando lidero un equipo. Estoy disponible como Senior Full Stack Engineer, Tech Lead o consultor en arquitectura e integración de sistemas.',
+      'Vivo en Chile y quería traer un pedacito de casa a esta página. De ahí salió la idea de dibujar la cordillera con código.',
   },
   cases: {
     read: 'Ver caso',

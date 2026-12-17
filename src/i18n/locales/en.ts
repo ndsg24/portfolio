@@ -60,9 +60,9 @@ const en = {
   about: {
     brands: 'My work at',
     lead: 'I’m Daniel',
-    bio: 'I’ve been building software for over seven years. At Cencosud, I connected supermarket checkouts and the online store so shoppers got the same deals in both places.',
+    bio: 'When something catches my eye, I want to know how it was made. By the time I figure it out, I’m already thinking about how I’d do it.',
     approach:
-      'I like to stay hands-on when I lead a team. I’m open to Senior Full Stack Engineer and Tech Lead roles, as well as consulting on architecture and systems integration.',
+      'I live in Chile and wanted to bring a little bit of home to this page. That’s what gave me the idea to draw the Andes in code.',
   },
   cases: {
     read: 'View case',
