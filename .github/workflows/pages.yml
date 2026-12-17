@@ -34,7 +34,21 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: npm run commitlint -- --from "$BASE_SHA" --to "$HEAD_SHA" --strict
+        shell: bash
+        run: |
+          base="$BASE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && ! git merge-base "$base" "$HEAD_SHA" >/dev/null 2>&1; then
+            # A rewritten or newly created branch may have no reachable previous tip.
+            # Include the first commit that added the policy, leaving older messages intact.
+            base=$(git log --first-parent --reverse --diff-filter=A --format=%P "$HEAD_SHA" -- commitlint.config.mjs |
+              awk 'NR == 1 { print $1 }')
+            echo "::notice::No shared history. Checking commits since Commitlint was introduced."
+          fi
+          range=(--to "$HEAD_SHA")
+          if [[ -n "$base" ]]; then
+            range+=(--from "$base")
+          fi
+          npm run commitlint -- "${range[@]}" --strict
       - run: npm run format:check
       - run: npm run lint
       - run: npm run test:coverage
