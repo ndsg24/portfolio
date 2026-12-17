@@ -147,6 +147,29 @@ test('Should reload contact without flashing the static page, another theme or o
   expect(flashes).toEqual([])
 })
 
+for (const colorScheme of ['dark', 'light'] as const) {
+  test(`Should keep the ${colorScheme} contact background while the entry script loads`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    let initialBackground = ''
+    await page.route('**/assets/index-*.js', async (route) => {
+      // Inspect the document before React replaces the static profile.
+      await page.waitForFunction(
+        () => document.readyState === 'interactive' && document.styleSheets.length > 0,
+        null,
+        {
+          polling: 20,
+        },
+      )
+      initialBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundImage)
+      await route.continue()
+    })
+    await page.goto('/es/#contact')
+    expect(initialBackground).toContain('gradient(')
+    await expect(page.locator('.contact-section')).toHaveCSS('background-image', initialBackground)
+    await expect(page.locator('body')).toHaveCSS('background-image', 'none')
+  })
+}
+
 test('Should reveal the static profile if the entry script cannot load', async ({ page }) => {
   await page.route('**/assets/index-*.js', (route) => route.abort())
   await page.goto('/es/#contact')

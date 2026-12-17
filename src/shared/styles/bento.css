@@ -26,16 +26,6 @@
   z-index: auto;
   height: 100vh;
   height: 100dvh;
-
-  --effect-poster:
-    radial-gradient(ellipse at 98% 88%, #53395e, transparent 65%),
-    radial-gradient(ellipse at 0% 19%, #28475a, #0f1117 70%);
-}
-
-[data-theme='light'] .bruma-backdrop .react-bits-background {
-  --effect-poster:
-    radial-gradient(ellipse at 98% 88%, #cfbcdd, transparent 65%),
-    radial-gradient(ellipse at 0% 19%, #b5ccd8, #f3f3f1 70%);
 }
 
 .bento-section {

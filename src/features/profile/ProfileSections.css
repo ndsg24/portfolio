@@ -2,12 +2,6 @@
   position: relative;
   isolation: isolate;
   background: var(--effect-poster);
-
-  --effect-poster: radial-gradient(ellipse at 88% 42%, #573f65, #182039 34%, #090d1a 68%);
-}
-
-[data-theme='light'] .profile-landscape {
-  --effect-poster: radial-gradient(ellipse at 90% 38%, #ffdec1, #bbd4f3 30%, #f8f9fc 68%);
 }
 
 .site-shell .profile-inner {

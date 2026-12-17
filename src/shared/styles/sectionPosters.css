@@ -1,0 +1,87 @@
+:root {
+  --home-poster: linear-gradient(125deg, #2b4f75, #111728 49%, #664a7a);
+  --projects-poster:
+    linear-gradient(
+      150deg,
+      transparent 30%,
+      #354773 38%,
+      transparent 39%,
+      #4b4277 50%,
+      transparent 51%,
+      #42355e 62%,
+      transparent 63%
+    ),
+    linear-gradient(125deg, #080a10 30%, #15162e 74%, #080a10);
+  --work-poster: radial-gradient(ellipse at 0% 18%, #1a1a1a, #090909 70%);
+  --services-poster: linear-gradient(110deg, #244368, #111728 45%, #202039 65%, #513b62);
+  --bruma-poster:
+    radial-gradient(ellipse at 98% 88%, #53395e, transparent 65%),
+    radial-gradient(ellipse at 0% 19%, #28475a, #0f1117 70%);
+  --about-poster: radial-gradient(ellipse at 88% 42%, #573f65, #182039 34%, #090d1a 68%);
+  --contact-poster: radial-gradient(ellipse at 85% 45%, #383461, #070b19 54%);
+}
+
+:root[data-theme='light'] {
+  --home-poster: linear-gradient(125deg, #b8d1e8, #f2f3fa 49%, #d4bfe0);
+  --projects-poster:
+    linear-gradient(
+      150deg,
+      transparent 30%,
+      #c3cfea 38%,
+      transparent 39%,
+      #ccbee4 50%,
+      transparent 51%,
+      #d1c3e6 62%,
+      transparent 63%
+    ),
+    linear-gradient(125deg, #f7f7f3 30%, #eeeaf7 74%, #f7f7f3);
+  --work-poster: radial-gradient(ellipse at 0% 18%, #dbe9ec, #f7f7f3 70%);
+  --services-poster: linear-gradient(110deg, #bfd4ea, #f2f3fa 46%, #d6c4e3);
+  --bruma-poster:
+    radial-gradient(ellipse at 98% 88%, #cfbcdd, transparent 65%),
+    radial-gradient(ellipse at 0% 19%, #b5ccd8, #f3f3f1 70%);
+  --about-poster: radial-gradient(ellipse at 90% 38%, #ffdec1, #bbd4f3 30%, #f8f9fc 68%);
+  --contact-poster: radial-gradient(ellipse at 90% 44%, #9dcdfb, #f6f9fc 62%);
+}
+
+[data-starting] body,
+.hero-scene {
+  --effect-poster: var(--home-poster);
+}
+
+[data-starting='projects'] body,
+.projects-section {
+  --effect-poster: var(--projects-poster);
+}
+
+[data-starting='work'] body {
+  --effect-poster: var(--work-poster);
+}
+
+[data-starting='services'] body,
+.services-section {
+  --effect-poster: var(--services-poster);
+}
+
+[data-starting='principles'] body,
+[data-starting='stack'] body,
+.bruma-backdrop {
+  --effect-poster: var(--bruma-poster);
+}
+
+[data-starting='about'] body,
+.profile-landscape {
+  --effect-poster: var(--about-poster);
+}
+
+[data-starting='contact'] body,
+.contact-section {
+  --effect-poster: var(--contact-poster);
+}
+
+/* Keep the same layer behind the document and the canvas until WebGL draws. */
+html[data-starting] body {
+  background-image: var(--effect-poster);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
+}

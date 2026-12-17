@@ -14,12 +14,6 @@
   place-items: center;
   padding: clamp(82px, 10dvh, 114px) var(--page-gutter) clamp(64px, 12dvh, 132px);
   background: var(--effect-poster);
-
-  --effect-poster: linear-gradient(125deg, #2b4f75, #111728 49%, #664a7a);
-}
-
-[data-theme='light'] .hero-scene {
-  --effect-poster: linear-gradient(125deg, #b8d1e8, #f2f3fa 49%, #d4bfe0);
 }
 
 [data-theme='light'] .hero {

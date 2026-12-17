@@ -1,16 +1,10 @@
 .contact-section {
-  --effect-poster: radial-gradient(ellipse at 85% 45%, #383461, #070b19 54%);
-
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template: 1fr auto / minmax(0, 1fr);
   padding: clamp(84px, 10dvh, 120px) var(--page-gutter) 0;
   background: var(--effect-poster);
-}
-
-[data-theme='light'] .contact-section {
-  --effect-poster: radial-gradient(ellipse at 90% 44%, #9dcdfb, #f6f9fc 62%);
 }
 
 .contact-reveal {

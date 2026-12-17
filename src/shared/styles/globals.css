@@ -96,7 +96,7 @@ a {
   transform: translateY(0);
 }
 
-.ambient-background {
+[data-wave] .ambient-background {
   position: fixed;
   inset: 0;
   z-index: -1;

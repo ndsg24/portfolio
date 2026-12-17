@@ -7,13 +7,7 @@
 }
 
 .projects-section .react-bits-background {
-  --effect-poster: radial-gradient(ellipse at 70% 28%, #39384b, #08090b 72%);
-
   mask-image: linear-gradient(0deg, transparent, #000 28%, #000 90%, #0008);
-}
-
-[data-theme='light'] .projects-section .react-bits-background {
-  --effect-poster: radial-gradient(ellipse at 70% 28%, #d5cde5, #f7f7f3 72%);
 }
 
 .projects-layout {
