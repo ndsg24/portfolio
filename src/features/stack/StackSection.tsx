@@ -18,6 +18,14 @@ import { stackLayerOrder } from './stack.types'
 import { useStackTour } from './useStackTour'
 import './StackSection.css'
 
+const examples: Record<string, [string, string]> = {
+  Kafka: ['cencosud-unify', 'Cencosud'],
+  'Azure Service Bus': ['esmax-benefits', 'Esmax'],
+  TypeScript: ['falabella-atlas', 'Logística Falabella'],
+  React: ['itx-store-operations', 'Cencosud ITX'],
+  NestJS: ['esmax-benefits', 'Esmax'],
+  CQRS: ['esmax-benefits', 'Esmax'],
+}
 const conceptIcons: Record<string, typeof Workflow> = {
   DDD: Layers,
   CQRS: GitBranch,
@@ -105,6 +113,7 @@ export default function StackSection({
           <h3>{selected.label}</h3>
           <ul aria-label={t('stack.toolsLabel')}>
             {selected.items.map((name) => {
+              const example = examples[name]
               const logo = techLogos[name]
               const Icon = conceptIcons[name] ?? areaIcons[selected.id]
               return (
@@ -116,7 +125,19 @@ export default function StackSection({
                   ) : (
                     <Icon aria-hidden="true" />
                   )}
-                  <span>{name}</span>
+                  {example ? (
+                    <a
+                      className="stack-example"
+                      data-event="view_experience"
+                      href={'#' + example[0]}
+                      title={example[1]}
+                    >
+                      {name}
+                      <small>{example[1]} ↗</small>
+                    </a>
+                  ) : (
+                    <span>{name}</span>
+                  )}
                 </li>
               )
             })}

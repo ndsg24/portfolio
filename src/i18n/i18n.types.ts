@@ -1,9 +1,19 @@
 import type { Role } from '../features/experience/experience.types'
 import type { WorkflowStep } from '../features/principles/principles.types'
 import type { StackGroup, StackGroupId } from '../features/stack/stack.types'
+import type { Project } from '../features/projects/catalog'
 
 export type TranslationResource = {
+  services: { title: string; faq: string; offers: [string, string][]; questions: [string, string][] }
+  about: { brands: string; lead: string; bio: string; approach: string }
+  cases: Record<Project['id'], [string, string]> & { read: string; challenge: string; solution: string }
+  projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>
   contact: {
+    cv: string
+    copy: string
+    copied: string
+    manual: string
+    pitch: string
     cta: string
     languages: string
     languagesLabel: string
@@ -15,13 +25,10 @@ export type TranslationResource = {
     copyright: string
     meta: string
   }
-  hero: {
-    ctaPrimary: string
-    ctaSecondary: string
-    title: string
-    statement: string
-  }
+  hero: { years: string; ctaPrimary: string; ctaSecondary: string; title: string; statement: string }
   nav: {
+    services: string
+    about: string
     contact: string
     home: string
     menuClose: string
@@ -38,6 +45,7 @@ export type TranslationResource = {
     sectionNavigation: string
     stack: string
     work: string
+    projects: string
   }
   principles: {
     cta: string

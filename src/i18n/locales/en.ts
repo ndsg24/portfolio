@@ -1,9 +1,68 @@
 import type { TranslationResource } from '../i18n.types'
 
 const en = {
+  services: {
+    title: 'What we can build together',
+    faq: 'Common questions',
+    offers: [
+      [
+        'Web development',
+        'Websites and stores where customers can explore your products and place an order from their phone.',
+      ],
+      [
+        'Custom software',
+        'Internal tools for orders, catalogs and operations that currently depend on spreadsheets.',
+      ],
+      [
+        'Integrations',
+        'I connect storefronts, inventory and sales systems so your team can stop entering the same data twice.',
+      ],
+      [
+        'Technical consulting',
+        'I review the architecture with your team and map out changes to modernize your systems while keeping operations running.',
+      ],
+    ],
+    questions: [
+      [
+        'Where do I start?',
+        'Tell me how you work today and what you want to change. One concrete example is enough to get started.',
+      ],
+      [
+        'What will it cost and how long will it take?',
+        'That depends on the features, integrations and existing system. We define the first release together to estimate cost and timing.',
+      ],
+      [
+        'What happens after launch?',
+        'Before launch, we agree on who will maintain the software and what documentation, training or support they need.',
+      ],
+    ],
+  },
+  about: {
+    brands: 'Projects I contributed to',
+    lead: 'I work where commerce meets technology.',
+    bio: 'I’m Daniel, a software engineer based in Chile. I’ve connected supermarket checkouts to online stores and worked on logistics and loyalty systems.',
+    approach:
+      'When I lead a team, I like to start with a real scenario, agree on how to test it and explain the decisions we make.',
+  },
+  cases: {
+    read: 'View case',
+    challenge: 'The challenge',
+    solution: 'The approach',
+    legado: [
+      'How can someone choose a catering option and request a quote without losing track of the menu?',
+      'I organized the menu by table selection. Event planners can review the options, choose a table and request a quote in one place.',
+    ],
+    conceoutlet: [
+      'A wholesale clothing and footwear store needs a brand catalog while keeping orders on WhatsApp.',
+      'In this design proposal, shoppers start by choosing a brand. The demo follows the journey from browsing the catalog to contacting the store on WhatsApp.',
+    ],
+  },
   nav: {
+    services: 'Services',
+    about: 'About',
     home: 'Home',
     work: 'Track record',
+    projects: 'Projects',
     workflow: 'How I work',
     principles: 'Judgment',
     sectionNavigation: 'Section navigation',
@@ -19,11 +78,23 @@ const en = {
     themeDark: 'Use dark theme',
     themeLight: 'Use light theme',
   },
+  projects: {
+    legado:
+      'Browse a family caterer’s menu in Concepción, choose a table setting and request a quote for your event.',
+    conceoutlet:
+      'Wholesale clothing and footwear storefront concept with a catalog organized by brand and orders via WhatsApp.',
+    site: 'Visit site',
+    pause: 'Pause slideshow',
+    play: 'Play slideshow',
+    demo: 'View demo',
+  },
   hero: {
     title: 'Daniel Silva',
-    statement: '<focus>I build custom software</focus> for your business, from the first idea to launch.',
+    statement:
+      '<focus>I turn complex workflows</focus> into simple software for storefronts and the teams behind them.',
+    years: '7+ years of experience',
     ctaPrimary: 'Let’s talk',
-    ctaSecondary: 'View experience',
+    ctaSecondary: 'View projects',
   },
   work: {
     title: 'Professional experience',
@@ -43,7 +114,7 @@ const en = {
         {
           id: 'esmax-benefits',
           contributions: [
-            'Built NestJS microservices to process loyalty benefits. Integrated external systems through Azure Service Bus events and separated reads from writes with CQRS.',
+            'Built the loyalty benefits processing system with NestJS microservices. Integrated external systems through Azure Service Bus and separated reads from writes with CQRS.',
           ],
           assignment: {
             client: 'esmax',
@@ -76,7 +147,7 @@ const en = {
         {
           id: 'cencosud-unify',
           contributions: [
-            'Led regional backend development for pricing and promotions. Connected checkout and e-commerce systems using Kafka, NCR Regional POS and VTEX.',
+            'Connected in-store checkouts and online sales to a shared regional pricing and promotions system. Led backend development using Kafka, NCR Regional POS and VTEX.',
           ],
           assignment: {
             client: 'cencosud',
@@ -224,6 +295,11 @@ const en = {
     ],
   },
   contact: {
+    cv: 'Download CV',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    manual: 'Select the email to copy it',
+    pitch: 'Have a project in mind or a role on your team? Tell me what you want to solve.',
     title: 'Let’s talk',
     text: 'Open to Senior Full Stack Engineer and Tech Lead roles, and to consulting on software architecture and systems integration.',
     cta: 'Message me on LinkedIn',

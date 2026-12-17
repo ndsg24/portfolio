@@ -29,7 +29,7 @@ export default function MobileNavigation({ activeSection, isOpen, menuRef, onClo
           <a
             aria-current={activeSection === item.href ? 'location' : undefined}
             className={activeSection === item.href ? 'active' : undefined}
-            href={item.href}
+            href={item.href === '#work' ? '#esmax-benefits' : item.href}
             key={item.href}
             onClick={onClose}
           >

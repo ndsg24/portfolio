@@ -1,0 +1,241 @@
+.profile-section {
+  display: grid;
+  padding: clamp(92px, 14dvh, 160px) max(56px, var(--page-gutter)) clamp(36px, 7dvh, 90px) var(--page-gutter);
+  background: var(--bg);
+}
+
+.profile-inner {
+  margin: auto;
+  width: min(100%, 1480px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(38px, 8dvh, 118px) 7vw;
+}
+
+.profile-section .bento-heading {
+  margin: 0;
+}
+
+.profile-section .bento-heading h2 {
+  font-size: clamp(3rem, 5.7vw, 7.5rem);
+  line-height: 1.01;
+  letter-spacing: -0.067em;
+  text-wrap: balance;
+}
+
+.profile-link,
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent-text);
+}
+
+.profile-link:hover,
+.resume-link:hover {
+  border-color: var(--ink);
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 18px;
+  padding: clamp(14px, 2.5dvh, 34px) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.service-item h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.65vw, 2rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+
+.service-list p,
+.about-story p {
+  margin: 0;
+  color: var(--soft);
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.service-faq,
+.about-brands p {
+  font: var(--type-label);
+  color: var(--muted);
+  margin: 1.8em 0 1em;
+}
+
+.service-list details {
+  border-top: 1px solid var(--line);
+}
+
+.service-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-weight: 550;
+  min-height: 48px;
+  padding: 9px 0;
+  font-size: clamp(1rem, 1.16vw, 1.35rem);
+}
+
+.service-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.service-list summary svg {
+  flex-shrink: 0;
+}
+
+.service-list details[open] svg {
+  transform: rotate(45deg);
+  color: var(--accent-text);
+}
+
+#about {
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      color-mix(in srgb, var(--name-tint) 26%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+
+  --name-tint: #6d5c91;
+}
+
+[data-theme='light'] #about {
+  --name-tint: #ae9bde;
+}
+
+.about-story {
+  align-self: center;
+  max-width: 52ch;
+}
+
+.about-story p {
+  font-size: clamp(1rem, 1.45vw, 1.6rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.service-list details p {
+  padding: 0 24px 20px 0;
+}
+
+.about-story p + p {
+  margin-top: 1em;
+}
+
+.about-brands {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line-strong);
+}
+
+.about-brands div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-brands a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  max-width: 17%;
+  opacity: 0.8;
+}
+
+.about-brands a:hover {
+  opacity: 1;
+}
+
+.about-brands img {
+  max-width: 100%;
+  width: min(11vw, 152px);
+  height: clamp(32px, 4.6vw, 70px);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+[data-theme='light'] .about-brands img {
+  filter: brightness(0);
+}
+
+@media (width <= 940px) {
+  .profile-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .profile-section .bento-heading h2 {
+    max-width: 18ch;
+    font-size: clamp(2.3rem, 8.6vw, 4.5rem);
+  }
+
+  .profile-link,
+  .resume-link {
+    margin-top: 12px;
+  }
+
+  .profile-section {
+    padding-right: 42px;
+  }
+
+  .about-brands img {
+    width: 100%;
+  }
+}
+
+@media (width <= 600px) {
+  .service-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .service-item h3 {
+    font-size: 1.35rem;
+  }
+
+  .service-list p,
+  .about-story p {
+    font-size: 1rem;
+  }
+
+  .about-brands div {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 6%;
+  }
+
+  .about-brands a {
+    width: 29%;
+    max-width: 29%;
+  }
+
+  #about .profile-inner {
+    gap: 22px;
+  }
+
+  .about-story p + p {
+    margin-top: 0.7em;
+  }
+
+  #about {
+    padding-block: 88px 24px;
+  }
+
+  #about .about-brands p {
+    margin: 16px 0 10px;
+  }
+}

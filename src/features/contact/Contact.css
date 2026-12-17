@@ -79,6 +79,24 @@
   text-wrap: pretty;
 }
 
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.contact-email a {
+  color: var(--ink);
+  font-size: clamp(1.17rem, 5.75vw, 3.3rem);
+  letter-spacing: -0.05em;
+  font-weight: 580;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent-text);
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
@@ -108,13 +126,6 @@
 .contact-actions a svg {
   width: 18px;
   height: 18px;
-}
-
-.contact-primary {
-  padding: 8px 16px;
-  border-radius: 6px;
-  background: var(--brand-lime);
-  color: var(--carbon);
 }
 
 .contact-languages {
@@ -185,5 +196,48 @@
 
   .contact-languages strong {
     flex-basis: 100%;
+  }
+}
+
+.contact-email a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.contact-email button {
+  background: var(--brand-lime);
+  color: var(--carbon);
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.contact-email span {
+  font: var(--type-label);
+}
+
+.contact-actions .resume-link {
+  margin: 0;
+  border: 0;
+}
+
+@media (width<=680px) {
+  .contact-actions {
+    gap: 0 16px;
+  }
+
+  .contact-actions a {
+    font-size: 0.92rem;
+  }
+
+  .contact-email a {
+    font-size: clamp(1.1rem, 6.1vw, 2rem);
+  }
+
+  .contact-email span:empty {
+    display: none;
   }
 }

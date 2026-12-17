@@ -320,3 +320,39 @@
     margin-bottom: 6px;
   }
 }
+
+.hero-proof {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: clamp(8px, 2dvh, 24px);
+  min-height: 38px;
+  color: var(--soft);
+  font: var(--type-label);
+  font-size: 0.8125rem;
+}
+
+.hero-proof:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width <= 370px) and (orientation: portrait) {
+  .hero-statement {
+    font-size: 1rem;
+    margin: 12px auto 18px;
+  }
+
+  .hero-actions a {
+    font-size: 0.875rem;
+    gap: 4px;
+  }
+
+  .hero-work {
+    padding-inline: 10px;
+  }
+
+  .hero-watermark {
+    margin-bottom: 12px;
+  }
+}

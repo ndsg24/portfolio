@@ -27,6 +27,8 @@ export default function Hero() {
             <div className="hero-copy" ref={copyRef} data-seen={seen}>
               <HeroIntro
                 title={t('hero.title')}
+                years={t('hero.years')}
+                latest={t('work.latest')}
                 statement={t('hero.statement')}
                 work={t('hero.ctaSecondary')}
                 contact={t('hero.ctaPrimary')}

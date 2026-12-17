@@ -16,7 +16,7 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
     if (!isOpen) return
 
     const previousOverflow = document.body.style.overflow
-    const desktop = window.matchMedia('(min-width: 861px)')
+    const desktop = window.matchMedia('(min-width: 1211px)')
     const closeOnDesktop = () => {
       if (desktop.matches) close()
     }

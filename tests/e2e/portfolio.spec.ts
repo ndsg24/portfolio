@@ -17,10 +17,16 @@ test('Should list only canonical translations with reciprocal links', async ({ p
       }),
     ),
   )
-  const translations = languages.map(({ code }) => [code, languageUrl(code).href])
-  expect(records.map((record) => record.url)).toEqual(translations.map(([, url]) => url))
-  for (const record of records)
-    expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
+  expect(records).toHaveLength(9)
+  for (const suffix of ['', 'projects/legado/', 'projects/conceoutlet/']) {
+    const translations = languages.map(({ code }) => [code, languageUrl(code).href + suffix])
+    for (const [, url] of translations) {
+      expect(records.find((record) => record.url === url)?.links).toEqual([
+        ...translations,
+        ['x-default', languageUrl('es').href + suffix],
+      ])
+    }
+  }
 })
 
 test.describe('initial HTML without JavaScript', () => {
@@ -50,6 +56,13 @@ test.describe('initial HTML without JavaScript', () => {
         mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] },
       })
       await expect(page.locator('#work')).toContainText('NestJS')
+      const links = page.locator('#projects article h3 a')
+      await expect(links).toHaveCount(2)
+      await expect(links.first()).toHaveAttribute('href', 'https://ndsg24.github.io/legado-banqueteria/')
+      await expect(links.last()).toHaveAttribute(
+        'href',
+        'https://ndsg24.github.io/conceoutlet/designs/modern/',
+      )
       await expect(page.locator('#stack')).toContainText('React')
       await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
     })
@@ -132,4 +145,100 @@ test('Should keep navigation clear of the name and actions in portrait mode', as
   }
   await page.locator('.section-rail a[href="#work"]').click()
   await expect(page.locator('.section-rail a[href="#work"]')).toHaveAttribute('aria-current', 'location')
+})
+
+test('Should select project destinations by keyboard', async ({ page }) => {
+  await page.goto('/es/#projects')
+  const section = page.locator('#projects')
+  await expect(section).toBeInViewport()
+  const first = section.getByRole('radio', { name: 'Legado Banquetería' })
+  const destination = section.getByRole('link', { name: /Legado Banquetería|ConceOutlet/ })
+  await expect(first).toBeChecked()
+  await expect(destination).toHaveAttribute('href', 'https://ndsg24.github.io/legado-banqueteria/')
+  await first.press('ArrowRight')
+  await expect(destination).toHaveAttribute('href', 'https://ndsg24.github.io/conceoutlet/designs/modern/')
+  await expect(section.getByRole('radio')).toHaveCount(2)
+  await page.keyboard.press('ArrowRight')
+  await expect(first).toBeChecked()
+  await expect(destination).toHaveAttribute('rel', /noopener/)
+})
+
+test.describe('touch gallery', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
+  test('Should open the gallery and select a project on mobile', async ({ page }) => {
+    await page.goto('/pt/')
+    await page.locator('.menu-toggle').tap()
+    await page.locator('.mobile-menu a[href="#projects"]').tap()
+    const section = page.locator('#projects')
+    await expect(section).toBeInViewport()
+    await section.getByRole('radio', { name: 'ConceOutlet' }).tap()
+    await expect(section.getByRole('link', { name: /Legado Banquetería|ConceOutlet/ })).toHaveAccessibleName(
+      'ConceOutlet · Ver demo',
+    )
+    await expect(section.locator('.project-phone')).toHaveAttribute('src', /conceoutlet-mobile\.jpg$/)
+    await expect(section.locator('.project-action')).toBeInViewport({ ratio: 1 })
+  })
+})
+
+test('Should rotate, pause and resume projects while respecting reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.clock.install()
+  await page.goto('/en/')
+  await page.locator('.section-rail a[href="#projects"]').click()
+  const gallery = page.locator('#projects')
+  await expect(gallery).toBeInViewport({ ratio: 0.55 })
+  const title = gallery.locator('h3')
+  const play = gallery.getByRole('button', { name: 'Play slideshow' })
+  await expect(gallery.locator('article')).toHaveAttribute('aria-live', 'off')
+  await expect(title).toHaveText('Legado Banquetería')
+  await page.clock.fastForward(8100)
+  await expect(title).toHaveText('ConceOutlet')
+  await gallery.getByRole('button', { name: 'Pause slideshow' }).click()
+  await page.clock.fastForward(8100)
+  await expect(title).toHaveText('ConceOutlet')
+  await play.click()
+  await page.clock.fastForward(8100)
+  await expect(title).toHaveText('Legado Banquetería')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(play).toBeVisible()
+  await page.clock.fastForward(8100)
+  await expect(title).toHaveText('Legado Banquetería')
+})
+
+test('Should reach the latest role and serve localized PDF resumes', async ({ page }) => {
+  await page.goto('/es/')
+  await page.locator('.hero-proof').click()
+  await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
+  for (const { code } of languages) {
+    await page.goto('/' + code + '/#contact')
+    const link = page.locator('#contact .resume-link')
+    const path = '/cv/daniel-silva-' + code + '.pdf'
+    await expect(link).toHaveAttribute('href', path)
+    const pdf = await page.request.get(path)
+    expect(pdf.headers()['content-type']).toContain('application/pdf')
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-')
+    await expect(page.locator('.contact-email a')).toHaveAttribute('href', 'mailto:' + profile.email)
+  }
+})
+
+test('Should preserve project selection across translated case pages', async ({ page }) => {
+  await page.goto('/es/#projects')
+  await page.getByRole('radio', { name: 'ConceOutlet' }).click()
+  await page.locator('.case-link').click()
+  await expect(page.locator('h1')).toHaveText('ConceOutlet')
+  await page.locator('.case-page nav a[lang=en]').click()
+  await expect(page).toHaveURL(/\/en\/projects\/conceoutlet\/$/)
+  await expect(page.locator('h2').first()).toHaveText('The challenge')
+  await page.locator('.case-page header > a').click()
+  await expect(page.locator('#projects h3')).toHaveText('ConceOutlet')
+  await expect(page.locator('#projects')).toBeInViewport()
+})
+
+test('Should bring a newly opened answer into view on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/es/#services')
+  const last = page.locator('#services details').last()
+  await last.locator('summary').click()
+  await expect(last.locator('p')).toBeInViewport({ ratio: 0.99 })
+  await expect(page.locator('#services')).toBeInViewport({ ratio: 0.99 })
 })

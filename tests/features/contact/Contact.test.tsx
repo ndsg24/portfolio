@@ -1,5 +1,5 @@
-import { expect, it } from '@jest/globals'
-import { screen } from '@testing-library/react'
+import { expect, it, jest } from '@jest/globals'
+import { screen, fireEvent } from '@testing-library/react'
 import { mount, copy } from '../../helpers/portfolio'
 import Contact from '../../../src/features/contact/Contact'
 
@@ -10,5 +10,30 @@ it('Should keep external links isolated', () => {
     expect(link.getAttribute('href')).toMatch(/^https:\/\//)
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toContain('noreferrer')
+  }
+})
+
+it('Should copy the professional email and offer a manual fallback', async () => {
+  const writeText = jest
+    .fn<(address: string) => Promise<void>>()
+    .mockResolvedValueOnce(undefined)
+    .mockRejectedValueOnce(new Error('Denied'))
+  const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  try {
+    mount(<Contact />)
+    expect(screen.getByRole('link', { name: 'hola@danisilva.dev' })).toHaveAttribute(
+      'href',
+      'mailto:hola@danisilva.dev',
+    )
+    const button = screen.getByRole('button', { name: copy.contact.copy })
+    fireEvent.click(button)
+    expect(await screen.findByText(copy.contact.copied)).toBeVisible()
+    expect(writeText).toHaveBeenCalledWith('hola@danisilva.dev')
+    fireEvent.click(button)
+    expect(await screen.findByText(copy.contact.manual)).toBeVisible()
+  } finally {
+    if (original) Object.defineProperty(navigator, 'clipboard', original)
+    else Reflect.deleteProperty(navigator, 'clipboard')
   }
 })

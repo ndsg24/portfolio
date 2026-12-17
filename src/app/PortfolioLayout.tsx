@@ -1,7 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
+import { Services, About } from '../features/profile/ProfileSections'
+import '../features/profile/ProfileSections.css'
 import Hero from '../features/hero/Hero'
 import Experience from '../features/experience/Experience'
+import Projects from '../features/projects/Projects'
 import Principles from '../features/principles/Principles'
 import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
 import ScrollProgress from '../features/navigation/ScrollProgress'
@@ -14,7 +17,7 @@ const Contact = lazy(() => import('../features/contact/Contact'))
 const Footer = lazy(() => import('../shared/components/Footer/Footer'))
 
 export default function PortfolioLayout() {
-  const { t } = usePortfolio()
+  const { t, currentLanguage } = usePortfolio()
   const [backdropPaused, setBackdropPaused] = useState(false)
 
   const stackRef = useRef<HTMLElement>(null)
@@ -44,7 +47,9 @@ export default function PortfolioLayout() {
         <Header />
         <main id="main-content" tabIndex={-1}>
           <Hero />
+          <Projects />
           <Experience />
+          <Services language={currentLanguage} />
           <div className="bruma-sections">
             <div className="bruma-backdrop" aria-hidden="true">
               <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />
@@ -67,6 +72,7 @@ export default function PortfolioLayout() {
               </Suspense>
             </section>
           </div>
+          <About language={currentLanguage} />
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
             <Suspense fallback={<LazySectionFallback />}>
               <Contact />

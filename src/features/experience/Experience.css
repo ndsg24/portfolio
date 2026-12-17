@@ -749,3 +749,9 @@
   background: var(--brand-lime);
   box-shadow: 0 0 0 1px var(--carbon);
 }
+
+@media (width<=680px) {
+  .timeline-slide {
+    padding-right: 16px;
+  }
+}

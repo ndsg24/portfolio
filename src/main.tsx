@@ -5,6 +5,13 @@ import './shared/styles/index.css'
 import './shared/styles/wavePalettes.css'
 import App from './app/App'
 
+// Expose local interaction marks to the browser performance panel without sending visitor data.
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return
+  const action = event.target.closest<HTMLElement>('[data-event]')?.dataset.event
+  if (action) performance.mark('portfolio:' + action)
+})
+
 const palette = new URLSearchParams(window.location.search).get('paleta')
 if (palette && ['grafito', 'indigo', 'cobre'].includes(palette)) {
   document.documentElement.dataset.wave = palette

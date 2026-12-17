@@ -165,3 +165,19 @@
     transition: none;
   }
 }
+
+@media (width<=680px) and (orientation: portrait) {
+  .section-rail:has([href='#home'].active) .section-rail-link {
+    width: min(11.5vw, 44px);
+  }
+
+  .section-rail:not(:has([href='#home'].active)) {
+    right: -9px;
+  }
+}
+
+@media (height<=465px) and (orientation: landscape) {
+  .section-rail {
+    display: none;
+  }
+}

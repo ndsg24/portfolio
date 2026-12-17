@@ -3,9 +3,16 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../../i18n/profile.ts'
 import HeroWatermark from './HeroWatermark.tsx'
 
-type Props = { title: string; statement: string; contact: string; work: string }
+type Props = {
+  title: string
+  statement: string
+  contact: string
+  years: string
+  latest: string
+  work: string
+}
 
-export default function HeroIntro({ title, statement, contact, work }: Props) {
+export default function HeroIntro({ title, statement, contact, work, years, latest }: Props) {
   function followPointer(event: PointerEvent<HTMLHeadingElement>) {
     if (event.pointerType === 'touch') return
     const heading = event.currentTarget
@@ -34,13 +41,21 @@ export default function HeroIntro({ title, statement, contact, work }: Props) {
           .map((part, index) => (index % 2 ? <mark key={index}>{part}</mark> : part))}
       </p>
       <div className="hero-actions">
-        <a className="hero-work" href="#work">
+        <a className="hero-work" href="#projects" data-event="view_project">
           {work} <ArrowDown size={18} aria-hidden="true" />
         </a>
         <a className="hero-contact" href="#contact">
           {contact} <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
+      <a
+        className="hero-proof"
+        data-event="view_experience"
+        href="#esmax-benefits"
+        aria-label={years + ' · Chile · ' + latest}
+      >
+        {years} · Chile <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
     </>
   )
 }

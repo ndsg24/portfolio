@@ -1,9 +1,68 @@
 import type { TranslationResource } from '../i18n.types'
 
 const es = {
+  services: {
+    title: 'Qué puedo construir contigo',
+    faq: 'Preguntas frecuentes',
+    offers: [
+      [
+        'Desarrollo web',
+        'Sitios y tiendas que ayudan a tus clientes a explorar tu oferta y hacer un pedido desde el teléfono.',
+      ],
+      [
+        'Software a medida',
+        'Herramientas internas para gestionar pedidos, catálogos y operaciones que hoy dependen de planillas.',
+      ],
+      [
+        'Integraciones',
+        'Conecto tu tienda, inventario y sistemas de venta para que tu equipo no tenga que ingresar los mismos datos dos veces.',
+      ],
+      [
+        'Consultoría técnica',
+        'Reviso la arquitectura con tu equipo y propongo una secuencia de cambios para modernizar el sistema sin detener la operación.',
+      ],
+    ],
+    questions: [
+      [
+        '¿Por dónde empiezo?',
+        'Cuéntame cómo trabajas hoy y qué te gustaría cambiar. Un ejemplo concreto es suficiente para empezar.',
+      ],
+      [
+        '¿Cuánto cuesta y cuánto tarda?',
+        'Depende de las funciones, las integraciones y el estado del sistema. Primero delimitamos una versión inicial para estimar costo y plazo.',
+      ],
+      [
+        '¿Qué pasa después del lanzamiento?',
+        'Antes de publicar, acordamos quién mantendrá el sistema y qué documentación, capacitación o soporte necesitará.',
+      ],
+    ],
+  },
+  about: {
+    brands: 'Proyectos en los que participé',
+    lead: 'Trabajo donde se cruzan el comercio y la tecnología.',
+    bio: 'Soy Daniel, ingeniero de software en Chile. He conectado las cajas de supermercados con sus tiendas en línea y he trabajado en sistemas de logística y fidelización.',
+    approach:
+      'Cuando lidero un equipo, me gusta partir de un caso real, acordar cómo vamos a probarlo y dejar claras las decisiones que tomamos.',
+  },
+  cases: {
+    read: 'Ver caso',
+    challenge: 'El desafío',
+    solution: 'La solución',
+    legado: [
+      '¿Cómo elegir una propuesta de banquetería y pedir un presupuesto sin perder de vista el menú?',
+      'Organicé la oferta por mesas. Quien planifica un evento puede revisar la carta, elegir una mesa y solicitar una cotización desde el mismo sitio.',
+    ],
+    conceoutlet: [
+      'Una tienda mayorista necesita mostrar un catálogo de ropa y calzado por marca y conservar WhatsApp como canal de pedidos.',
+      'En esta propuesta de diseño, la selección comienza por la marca y termina en WhatsApp. La demo muestra el recorrido desde el catálogo hasta la conversación con la tienda.',
+    ],
+  },
   nav: {
+    services: 'Servicios',
+    about: 'Sobre mí',
     home: 'Inicio',
     work: 'Trayectoria',
+    projects: 'Proyectos',
     workflow: 'Cómo trabajo',
     principles: 'Criterio',
     sectionNavigation: 'Navegación de secciones',
@@ -19,12 +78,23 @@ const es = {
     themeDark: 'Usar tema oscuro',
     themeLight: 'Usar tema claro',
   },
+  projects: {
+    legado:
+      'Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.',
+    conceoutlet:
+      'Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.',
+    site: 'Visitar sitio',
+    pause: 'Pausar presentación',
+    play: 'Reproducir presentación',
+    demo: 'Ver demo',
+  },
   hero: {
     title: 'Daniel Silva',
     statement:
-      '<focus>Creo software</focus> a medida para tu negocio, desde la idea hasta la puesta en marcha.',
+      '<focus>Convierto procesos complejos</focus> en software fácil de usar, desde la tienda hasta la operación interna.',
+    years: '7+ años de experiencia',
     ctaPrimary: 'Hablemos',
-    ctaSecondary: 'Ver trayectoria',
+    ctaSecondary: 'Ver proyectos',
   },
   work: {
     title: 'Experiencia profesional',
@@ -44,7 +114,7 @@ const es = {
         {
           id: 'esmax-benefits',
           contributions: [
-            'Desarrollé microservicios en NestJS para procesar beneficios de fidelización. Integré sistemas externos por eventos con Azure Service Bus y separé las consultas de las escrituras con CQRS.',
+            'Desarrollé el sistema que procesa beneficios de fidelización con microservicios en NestJS. Integré los sistemas externos con Azure Service Bus y separé consultas y escrituras con CQRS.',
           ],
           assignment: {
             client: 'esmax',
@@ -77,7 +147,7 @@ const es = {
         {
           id: 'cencosud-unify',
           contributions: [
-            'Dirigí el desarrollo del backend regional de precios y promociones. Conecté las cajas y el comercio electrónico mediante Kafka, NCR Regional POS y VTEX.',
+            'Conecté las cajas de supermercado y la tienda en línea al mismo sistema regional de precios y promociones. Lideré el desarrollo del backend con Kafka, NCR Regional POS y VTEX.',
           ],
           assignment: {
             client: 'cencosud',
@@ -226,6 +296,11 @@ const es = {
     ],
   },
   contact: {
+    cv: 'Descargar CV',
+    copy: 'Copiar correo',
+    copied: 'Correo copiado',
+    manual: 'Selecciona el correo para copiarlo',
+    pitch: '¿Tienes un proyecto en mente o buscas a alguien para tu equipo? Cuéntame qué quieres resolver.',
     title: 'Hablemos',
     text: 'Disponible para roles de Senior Full Stack Engineer y Tech Lead, y para consultoría en arquitectura de software e integración de sistemas.',
     cta: 'Escríbeme en LinkedIn',
