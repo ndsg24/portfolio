@@ -1,7 +1,7 @@
 import type { LanguageCode } from '../shared/types'
 import { isLanguageCode } from './languages'
 
-export const siteUrl = new URL('https://ndsg24.github.io/portfolio/')
+export const siteUrl = new URL('https://danisilva.dev/')
 export const profile = {
   fullName: 'Nelson Daniel Silva Gutiérrez',
   name: 'Daniel Silva',

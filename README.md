@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://ndsg24.github.io/portfolio/"><img src="public/daniel-silva-social.jpg" alt="Daniel Silva · Senior Full Stack Engineer" width="100%" /></a>
+<a href="https://danisilva.dev/"><img src="public/daniel-silva-social.jpg" alt="Daniel Silva · Senior Full Stack Engineer" width="100%" /></a>
 
 # Portafolio · Nelson Daniel Silva Gutiérrez
 
 Portafolio personal multilenguaje, rápido y accesible, con tema claro/oscuro y deploy continuo.
 
-[![Ver sitio](https://img.shields.io/badge/Ver_sitio-ndsg24.github.io%2Fportfolio-C6F432?style=for-the-badge&logo=githubpages&logoColor=black)](https://ndsg24.github.io/portfolio/)
+[![Ver sitio](https://img.shields.io/badge/Ver_sitio-danisilva.dev-C6F432?style=for-the-badge&logo=githubpages&logoColor=black)](https://danisilva.dev/)
 [![Deploy](https://github.com/ndsg24/portfolio/actions/workflows/pages.yml/badge.svg)](https://github.com/ndsg24/portfolio/actions/workflows/pages.yml)
 
 <img src="https://skillicons.dev/icons?i=react,ts,vite,githubactions" alt="React, TypeScript, Vite, GitHub Actions" />
@@ -65,7 +65,7 @@ npm run preview    # previsualizar el build
 
 El contenido procede de `src/i18n/locales/`. La URL pública y los perfiles oficiales se configuran en `src/i18n/profile.ts`. Los títulos y descripciones por idioma están en `src/i18n/seo.ts`.
 
-Tras publicar en GitHub Pages, el sitemap para Search Console es `https://ndsg24.github.io/portfolio/sitemap.xml`. El archivo que controla el rastreo de todo el dominio corresponde a `https://ndsg24.github.io/robots.txt`, fuera del alcance del sitio de proyecto.
+Tras publicar en GitHub Pages, el sitemap para Search Console es `https://danisilva.dev/sitemap.xml`. Las reglas de rastreo se publican en `https://danisilva.dev/robots.txt`.
 
 ## 📬 Contacto
 
