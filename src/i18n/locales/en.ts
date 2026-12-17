@@ -114,7 +114,7 @@ const en = {
   hero: {
     title: 'Daniel Silva',
     statement:
-      '<focus>I turn complex workflows</focus> into simple software for storefronts and the teams behind them.',
+      '<focus>I turn complex workflows</focus> into software your customers and your team can use with ease.',
     years: '8 years of experience',
     ctaPrimary: 'Let’s talk',
     ctaSecondary: 'View projects',

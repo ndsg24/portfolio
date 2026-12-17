@@ -114,7 +114,7 @@ const pt = {
   hero: {
     title: 'Daniel Silva',
     statement:
-      '<focus>Transformo processos complexos</focus> em software fácil de usar, da loja à operação interna.',
+      '<focus>Transformo processos complexos</focus> em software fácil de usar para seus clientes e sua equipe.',
     years: '8 anos de experiência',
     ctaPrimary: 'Conversar',
     ctaSecondary: 'Ver projetos',
