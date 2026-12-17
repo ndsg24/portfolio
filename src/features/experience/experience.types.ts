@@ -1,11 +1,5 @@
 export type CompanyId =
-  | 'amaris'
-  | 'esmax'
-  | 'cencosud-itx'
-  | 'cencosud'
-  | 'ripley'
-  | 'falabella-logistics'
-  | 'kti'
+  'amaris' | 'esmax' | 'cencosud-itx' | 'cencosud' | 'ripley' | 'falabella-logistics' | 'kti'
 
 type ProjectId =
   | 'esmax-benefits'

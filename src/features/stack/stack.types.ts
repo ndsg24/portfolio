@@ -1,4 +1,11 @@
-export const stackLayerOrder = ['infrastructure', 'architecture', 'data', 'backend', 'frontend', 'quality'] as const
+export const stackLayerOrder = [
+  'infrastructure',
+  'architecture',
+  'data',
+  'backend',
+  'frontend',
+  'quality',
+] as const
 export type StackGroupId = (typeof stackLayerOrder)[number]
 
 export type StackGroup = {

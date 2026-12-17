@@ -18,7 +18,7 @@ export default function MobileNavigation({ activeSection, isOpen, menuRef, onClo
     <div
       aria-hidden={!isOpen}
       aria-label={t('nav.mobileNavigation')}
-      data-surface={activeSection === "#work" ? "journey" : undefined}
+      data-surface={activeSection === '#work' ? 'journey' : undefined}
       className={`mobile-menu ${isOpen ? 'open' : ''}`}
       id="mobile-navigation"
       ref={menuRef}

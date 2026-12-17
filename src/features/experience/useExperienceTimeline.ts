@@ -32,7 +32,10 @@ export function useExperienceTimeline(count: number) {
       frame = 0
       if (!section || !stage || !track) return
       const index = getTimelineIndex(section, count)
-      track.toggleAttribute('data-adjacent', previousIndex !== undefined && Math.abs(index - previousIndex) === 1)
+      track.toggleAttribute(
+        'data-adjacent',
+        previousIndex !== undefined && Math.abs(index - previousIndex) === 1,
+      )
       track.style.transform = `translate3d(${-index * 100}%, 0, 0)`
       route?.seek(index / Math.max(1, count - 1), reduced.matches || previousIndex === undefined)
       previousIndex = index

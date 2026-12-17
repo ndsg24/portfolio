@@ -1,10 +1,10 @@
 :root {
-  --wave-poster: url("/wave-dark.webp");
+  --wave-poster: url('/wave-dark.webp');
   --glass-accent: var(--brand-lime);
 }
 
-:root[data-theme="light"] {
-  --wave-poster: url("/wave-light.webp");
+:root[data-theme='light'] {
+  --wave-poster: url('/wave-light.webp');
 }
 
 .bruma-sections {
@@ -26,12 +26,15 @@
   z-index: auto;
   height: 100vh;
   height: 100dvh;
-  --effect-poster: radial-gradient(ellipse at 98% 88%, #53395e, transparent 65%),
+
+  --effect-poster:
+    radial-gradient(ellipse at 98% 88%, #53395e, transparent 65%),
     radial-gradient(ellipse at 0% 19%, #28475a, #0f1117 70%);
 }
 
-[data-theme="light"] .bruma-backdrop .react-bits-background {
-  --effect-poster: radial-gradient(ellipse at 98% 88%, #cfbcdd, transparent 65%),
+[data-theme='light'] .bruma-backdrop .react-bits-background {
+  --effect-poster:
+    radial-gradient(ellipse at 98% 88%, #cfbcdd, transparent 65%),
     radial-gradient(ellipse at 0% 19%, #b5ccd8, #f3f3f1 70%);
 }
 
@@ -54,7 +57,7 @@
 }
 
 .bento-heading > p::before {
-  content: "";
+  content: '';
   width: 18px;
   height: 6px;
   transform: skewX(-24deg);
@@ -65,14 +68,18 @@
   margin: 0;
   font-size: clamp(2.1rem, 5.15vw, 5.5rem);
   font-weight: 600;
-  letter-spacing: -.055em;
+  letter-spacing: -0.055em;
   line-height: 1.04;
 }
 
-@media (max-width: 860px) {
-  .bento-section { padding-right: max(36px, var(--page-gutter)); }
+@media (width <= 860px) {
+  .bento-section {
+    padding-right: max(36px, var(--page-gutter));
+  }
 }
 
-@media (max-width: 520px) {
-  .bento-heading h2 { font-size: clamp(2rem, 10.5vw, 2.7rem); }
+@media (width <= 520px) {
+  .bento-heading h2 {
+    font-size: clamp(2rem, 10.5vw, 2.7rem);
+  }
 }

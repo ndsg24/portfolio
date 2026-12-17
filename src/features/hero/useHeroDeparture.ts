@@ -22,8 +22,8 @@ export function useHeroDeparture() {
       observer.disconnect()
       window.removeEventListener('resize', sizeCover)
     }
-    if (CSS.supports('animation-timeline: scroll(root block)') &&
-      CSS.supports('animation-range: 0px 100dvh')) return release
+    if (CSS.supports('animation-timeline: scroll(root block)') && CSS.supports('animation-range: 0px 100dvh'))
+      return release
 
     // Sticky handles positioning even on browsers without scroll-driven animations.
     let lastProgress = -1

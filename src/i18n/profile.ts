@@ -16,7 +16,7 @@ export function languageUrl(language: LanguageCode) {
 
 export function pathLanguage(pathname: string) {
   if (!pathname.startsWith(siteUrl.pathname)) return null
-  const segment = pathname.slice(siteUrl.pathname.length).replace(/\/?(?:index\.html)?$/, '')
+  const segment = pathname.slice(siteUrl.pathname.length).replace(/\/(?:index\.html)?$/, '')
   return isLanguageCode(segment) ? segment : null
 }
 

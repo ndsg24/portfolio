@@ -19,11 +19,17 @@ function ExperienceCard({ stop, active, clientLabel }: ExperienceCardProps) {
           <h3 id={`title-${stage.id}`}>{title}</h3>
           <p className="career-context">
             <strong>{role.company}</strong>
-            {assignment && <span>{clientLabel} · {companyMarks[assignment.client].label}</span>}
+            {assignment && (
+              <span>
+                {clientLabel} · {companyMarks[assignment.client].label}
+              </span>
+            )}
           </p>
         </header>
         <div className="project-contributions">
-          {stage.contributions.map(action => <p key={action}>{action}</p>)}
+          {stage.contributions.map((action) => (
+            <p key={action}>{action}</p>
+          ))}
         </div>
       </div>
     </article>

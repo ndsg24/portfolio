@@ -26,15 +26,15 @@ Portafolio personal multilenguaje, rápido y accesible, con tema claro/oscuro y 
 
 ## 🧱 Stack
 
-| Área | Tecnologías |
-|---|---|
-| UI | React, TypeScript, CSS por feature |
-| Build | Vite |
-| i18n | i18next, react-i18next |
-| Animación | Framer Motion |
-| Íconos | Lucide, Simple Icons |
-| Calidad | ESLint, typescript-eslint, `tsc --noEmit` |
-| CI/CD | GitHub Actions → GitHub Pages |
+| Área      | Tecnologías                               |
+| --------- | ----------------------------------------- |
+| UI        | React, TypeScript, CSS por feature        |
+| Build     | Vite                                      |
+| i18n      | i18next, react-i18next                    |
+| Animación | Framer Motion                             |
+| Íconos    | Lucide, Simple Icons                      |
+| Calidad   | ESLint, typescript-eslint, `tsc --noEmit` |
+| CI/CD     | GitHub Actions → GitHub Pages             |
 
 ## 🗂️ Estructura
 
@@ -52,15 +52,21 @@ src/
 
 ```bash
 npm ci --ignore-scripts
-npm run dev        # servidor de desarrollo
-npm run lint       # ESLint
-npm run typecheck  # verificación de tipos
-npm run build      # build de producción
-npx playwright install chromium --only-shell
-npm test           # Chromium sobre dist
-npm run check:site # dominio público y cabeceras de Cloudflare
-npm run preview    # previsualizar el build
+npm run prepare     # Install the local Git hooks
+npm run dev         # Start Vite
+npm run format      # Format source files
+npm run check       # Check formatting, ESLint, Stylelint, types and unit tests
+npm run test:coverage
+npm run build
+npx --no-install playwright install chromium --only-shell
+npm run test:e2e    # Test the built site in Chromium
+npm run check:site  # Check the public domain and Cloudflare headers
+npm run preview
 ```
+
+Write commit messages in English using Conventional Commits, for example `test(navigation): cover keyboard focus`.
+Husky runs `npm run check` before each commit and validates the message with commitlint.
+CI also checks the commit range, coverage and browser tests. Run `npm test` after building to run both suites.
 
 ## Páginas por idioma e indexación
 

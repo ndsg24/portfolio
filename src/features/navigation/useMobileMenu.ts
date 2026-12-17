@@ -5,8 +5,7 @@ type MobileMenuOptions = {
   triggerRef: RefObject<HTMLButtonElement | null>
 }
 
-const focusableSelector =
-  'a[href], button:not([disabled]), input:checked, [tabindex]:not([tabindex="-1"])'
+const focusableSelector = 'a[href], button:not([disabled]), input:checked, [tabindex]:not([tabindex="-1"])'
 
 export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
   const [isOpen, setIsOpen] = useState(false)
@@ -18,25 +17,26 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
 
     const previousOverflow = document.body.style.overflow
     const desktop = window.matchMedia('(min-width: 861px)')
-    const closeOnDesktop = () => { if (desktop.matches) close() }
+    const closeOnDesktop = () => {
+      if (desktop.matches) close()
+    }
     const menu = menuRef.current
     const trigger = triggerRef.current
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        trigger?.focus({ preventScroll: true })
         close()
         return
       }
 
       if (event.key !== 'Tab' || !menuRef.current) return
 
-      const menuFocusable = Array.from(
-        menuRef.current.querySelectorAll<HTMLElement>(focusableSelector),
-      )
+      const menuFocusable = Array.from(menuRef.current.querySelectorAll<HTMLElement>(focusableSelector))
       const focusable = trigger ? [trigger, ...menuFocusable] : menuFocusable
-      if (focusable.length === 0) return
 
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
+      if (!first || !last) return
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
@@ -49,7 +49,9 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
     const background = document.querySelectorAll<HTMLElement>(
       '.skip-link:not([inert]), .section-rail:not([inert]), .brand:not([inert]), main:not([inert])',
     )
-    background.forEach(element => { element.inert = true })
+    background.forEach((element) => {
+      element.inert = true
+    })
     document.body.style.overflow = 'hidden'
     desktop.addEventListener('change', closeOnDesktop)
     window.addEventListener('popstate', close)
@@ -59,13 +61,18 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
     })
 
     return () => {
-      background.forEach(element => { element.inert = false })
+      background.forEach((element) => {
+        element.inert = false
+      })
       window.cancelAnimationFrame(focusFrame)
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
       desktop.removeEventListener('change', closeOnDesktop)
       window.removeEventListener('popstate', close)
-      if (!desktop.matches && (menu?.contains(document.activeElement) || document.activeElement === document.body)) {
+      if (
+        !desktop.matches &&
+        (menu?.contains(document.activeElement) || document.activeElement === document.body)
+      ) {
         trigger?.focus({ preventScroll: true })
       }
     }

@@ -15,14 +15,22 @@ export default function ThemeSwitcher({ onToggle, theme }: ThemeSwitcherProps) {
 
   return (
     <fieldset className="theme-switcher" aria-label={t('nav.themeSelector')}>
-      {(['light', 'dark'] as const).map(value => {
+      {(['light', 'dark'] as const).map((value) => {
         const Icon = value === 'light' ? Sun : Moon
         const label = t(value === 'light' ? 'nav.themeLight' : 'nav.themeDark')
         return (
           <label key={value} title={label}>
-            <input type="radio" name={group} value={value} aria-label={label}
-              checked={theme === value} onChange={onToggle} />
-            <span><Icon size={16} aria-hidden="true" /></span>
+            <input
+              type="radio"
+              name={group}
+              value={value}
+              aria-label={label}
+              checked={theme === value}
+              onChange={onToggle}
+            />
+            <span>
+              <Icon size={16} aria-hidden="true" />
+            </span>
           </label>
         )
       })}

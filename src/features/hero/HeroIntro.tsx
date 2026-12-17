@@ -14,18 +14,33 @@ export default function HeroIntro({ title, statement, contact, work }: Props) {
     heading.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
   }
 
-  return <>
-    <HeroWatermark />
-    <p className="hero-byline">{profile.role}</p>
-    <h1 id="hero-title" onPointerMove={followPointer} onPointerLeave={({ currentTarget }) => {
-      currentTarget.style.removeProperty('--pointer-x')
-      currentTarget.style.removeProperty('--pointer-y')
-    }}>{title}</h1>
-    <p className="hero-statement">{statement.split(/<focus>(.*?)<\/focus>/g).map((part, index) =>
-      index % 2 ? <mark key={index}>{part}</mark> : part)}</p>
-    <div className="hero-actions">
-      <a className="hero-work" href="#work">{work} <ArrowDown size={18} aria-hidden="true" /></a>
-      <a className="hero-contact" href="#contact">{contact} <ArrowUpRight size={18} aria-hidden="true" /></a>
-    </div>
-  </>
+  return (
+    <>
+      <HeroWatermark />
+      <p className="hero-byline">{profile.role}</p>
+      <h1
+        id="hero-title"
+        onPointerMove={followPointer}
+        onPointerLeave={({ currentTarget }) => {
+          currentTarget.style.removeProperty('--pointer-x')
+          currentTarget.style.removeProperty('--pointer-y')
+        }}
+      >
+        {title}
+      </h1>
+      <p className="hero-statement">
+        {statement
+          .split(/<focus>(.*?)<\/focus>/g)
+          .map((part, index) => (index % 2 ? <mark key={index}>{part}</mark> : part))}
+      </p>
+      <div className="hero-actions">
+        <a className="hero-work" href="#work">
+          {work} <ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <a className="hero-contact" href="#contact">
+          {contact} <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </>
+  )
 }

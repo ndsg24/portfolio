@@ -18,7 +18,7 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
-  const activeLanguage = languages.find(language => language.code === currentLanguage) ?? languages[0]
+  const activeLanguage = languages.find((language) => language.code === currentLanguage) ?? languages[0]
 
   useEffect(() => {
     if (!isOpen) return
@@ -59,8 +59,13 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
   }
 
   return (
-    <div className="language-switcher" ref={rootRef}
-      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false) }}>
+    <div
+      className="language-switcher"
+      ref={rootRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false)
+      }}
+    >
       <button
         className="language-current"
         aria-controls={isOpen ? menuId : undefined}
@@ -69,8 +74,8 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
         aria-haspopup="menu"
         aria-label={`${label} · ${activeLanguage.name}`}
         title={label}
-        onClick={() => setIsOpen(value => !value)}
-        onKeyDown={event => {
+        onClick={() => setIsOpen((value) => !value)}
+        onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault()
             setIsOpen(true)
@@ -83,15 +88,29 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
         <ChevronDown className="language-chevron" size={13} aria-hidden="true" />
       </button>
       {isOpen && (
-        <div className="language-menu" aria-label={label} id={menuId} role="menu" ref={menuRef} onKeyDown={onMenuKey}>
-          {languages.map(language => (
-            <a key={language.code} role="menuitemradio" hrefLang={language.code}
-              href={localLanguageUrl(language.code, new URL(window.location.href)).href} aria-checked={language.code === currentLanguage}
-              tabIndex={-1} lang={language.code} onClick={event => {
+        <div
+          className="language-menu"
+          aria-label={label}
+          id={menuId}
+          role="menu"
+          ref={menuRef}
+          onKeyDown={onMenuKey}
+        >
+          {languages.map((language) => (
+            <a
+              key={language.code}
+              role="menuitemradio"
+              hrefLang={language.code}
+              href={localLanguageUrl(language.code, new URL(window.location.href)).href}
+              aria-checked={language.code === currentLanguage}
+              tabIndex={-1}
+              lang={language.code}
+              onClick={(event) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
                 if (currentLanguage === language.code) event.preventDefault()
                 select(language.code)
-              }}>
+              }}
+            >
               {language.name}
               {language.code === currentLanguage && <Check size={16} aria-hidden="true" />}
             </a>

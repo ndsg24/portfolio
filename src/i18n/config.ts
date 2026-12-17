@@ -8,9 +8,14 @@ import { localLanguageUrl, pathLanguage, siteUrl } from './profile'
 const url = new URL(window.location.href)
 const legacy = url.searchParams.get('lang')
 const explicitLanguage = pathLanguage(url.pathname)
-const language = explicitLanguage ?? (isLanguageCode(legacy) ? legacy : null)
-  ?? getStoredLanguagePreference() ?? (navigator.languages ?? [navigator.language]).map(tag => tag.split('-')[0]).find(isLanguageCode)
-  ?? defaultLanguage
+const language =
+  explicitLanguage ??
+  (isLanguageCode(legacy) ? legacy : null) ??
+  getStoredLanguagePreference() ??
+  (navigator.languages.length ? navigator.languages : [navigator.language])
+    .map((tag) => tag.split('-')[0])
+    .find(isLanguageCode) ??
+  defaultLanguage
 
 // Preserve explicit language URLs and historical ?lang= links.
 const destination = localLanguageUrl(language, url)
@@ -24,5 +29,9 @@ void i18n.use(initReactI18next).init({
   fallbackLng: defaultLanguage,
   interpolation: { escapeValue: false },
   lng: language,
-  resources: { es: { translation: content.es }, en: { translation: content.en }, pt: { translation: content.pt } },
+  resources: {
+    es: { translation: content.es },
+    en: { translation: content.en },
+    pt: { translation: content.pt },
+  },
 })
