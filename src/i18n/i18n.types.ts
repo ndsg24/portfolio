@@ -8,7 +8,16 @@ export type TranslationResource = {
     contact: string
     title: string
     faq: string
-    offers: [string, string][]
+    previous: string
+    next: string
+    back: string
+    offers: {
+      id: 'web' | 'custom' | 'integration' | 'consulting'
+      name: string
+      goal: string
+      description: string
+      example: string
+    }[]
     questions: [string, string][]
   }
   about: { brands: string; lead: string; bio: string; approach: string }

@@ -244,24 +244,38 @@ test('Should bring a newly opened answer into view on a small screen', async ({ 
   await expect(page.locator('#services')).toBeInViewport({ ratio: 0.99 })
 })
 
-test('Should switch service art by keyboard and preserve the selection after reading the FAQ', async ({
+test('Should switch services by keyboard and preserve the selection after reading the FAQ', async ({
   page,
 }) => {
   await page.goto('/es/#services')
   const section = page.locator('#services')
-  const button = section.getByRole('button', { name: 'Integraciones' })
-  await button.press('Enter')
-  await expect(button).toHaveAttribute('aria-expanded', 'true')
-  await expect(section.locator('.service-description:visible p')).toHaveCount(1)
-  const art = section.locator('img[data-current=true]')
-  await expect(art).toHaveAttribute('src', '/services/integration.webp')
-  await expect.poll(() => art.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(1200)
-  const toggle = section.getByRole('button', { name: 'Preguntas frecuentes' })
-  await toggle.click()
+  await expect(section.locator('canvas')).toHaveAttribute('data-effect', 'filaments')
+  await section.getByRole('radio', { name: 'Software a medida' }).press('ArrowRight')
+  const integrations = section.getByRole('radio', { name: 'Integraciones' })
+  await expect(integrations).toBeChecked()
+  await expect(section.locator('h3')).toHaveText('Conecta tus sistemas')
+  await section.getByRole('button', { name: 'Preguntas frecuentes' }).click()
   await section.locator('summary').first().click()
   await expect(section.locator('details[open] p')).toBeVisible()
-  await toggle.click()
-  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await section.getByRole('button', { name: 'Volver a servicios' }).click()
+  await expect(integrations).toBeChecked()
   await section.locator('.services-contact').click()
   await expect(page.locator('#contact')).toBeInViewport()
+})
+
+test('Should link each service to the relevant case or role on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const [name, target] of [
+    ['Desarrollo web', '.case-page h1'],
+    ['Software a medida', '#title-ripley-marketplace'],
+    ['Integraciones', '#title-cencosud-unify'],
+    ['Consultoría técnica', '#title-falabella-atlas'],
+  ] as const) {
+    await page.goto('/es/#services')
+    const option = page.locator('#services').getByRole('radio', { name })
+    await expect(option).toBeInViewport()
+    await option.check()
+    await page.locator('.service-example').click()
+    await expect(page.locator(target)).toBeInViewport()
+  }
 })

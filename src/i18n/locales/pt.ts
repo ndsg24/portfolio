@@ -5,23 +5,42 @@ const pt = {
     contact: 'Falar do meu projeto',
     title: 'O que podemos construir juntos',
     faq: 'Perguntas frequentes',
+    previous: 'Serviço anterior',
+    next: 'Próximo serviço',
+    back: 'Voltar aos serviços',
     offers: [
-      [
-        'Sites e lojas',
-        'Crio sites e lojas onde seus clientes podem explorar, pedir orçamentos e comprar pelo celular.',
-      ],
-      [
-        'Software sob medida',
-        'Transformo planilhas em ferramentas para gerenciar pedidos, catálogos e operações.',
-      ],
-      [
-        'Integrações',
-        'Conecto sua loja às vendas e ao estoque para sua equipe inserir cada dado uma única vez.',
-      ],
-      [
-        'Consultoria técnica',
-        'Reviso a arquitetura com sua equipe e definimos o que modernizar primeiro e como fazer isso.',
-      ],
+      {
+        id: 'web',
+        name: 'Sites e lojas',
+        goal: 'Venda online',
+        description:
+          'Crio sites e lojas para seus clientes explorarem produtos, pedirem orçamentos e comprarem pelo celular.',
+        example: 'Ver Legado Banquetería',
+      },
+      {
+        id: 'custom',
+        name: 'Software sob medida',
+        goal: 'Simplifique a operação',
+        description:
+          'Transformo as planilhas da sua equipe em uma ferramenta para gerenciar pedidos, catálogos e tarefas diárias.',
+        example: 'Meu trabalho na Ripley',
+      },
+      {
+        id: 'integration',
+        name: 'Integrações',
+        goal: 'Conecte seus sistemas',
+        description:
+          'Integro sua loja, os caixas e o estoque para que sua equipe registre cada alteração uma única vez.',
+        example: 'Meu trabalho na Cencosud',
+      },
+      {
+        id: 'consulting',
+        name: 'Consultoria técnica',
+        goal: 'Modernize seu software',
+        description:
+          'Reviso a arquitetura com sua equipe e definimos o que manter, o que mudar e por onde começar.',
+        example: 'Meu trabalho na Falabella',
+      },
     ],
     questions: [
       [

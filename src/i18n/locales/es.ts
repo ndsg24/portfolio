@@ -5,23 +5,42 @@ const es = {
     contact: 'Hablemos de tu proyecto',
     title: 'Qué puedo construir contigo',
     faq: 'Preguntas frecuentes',
+    previous: 'Servicio anterior',
+    next: 'Servicio siguiente',
+    back: 'Volver a servicios',
     offers: [
-      [
-        'Desarrollo web',
-        'Diseño sitios y tiendas donde tus clientes pueden explorar, cotizar y comprar desde el teléfono.',
-      ],
-      [
-        'Software a medida',
-        'Transformo tus planillas en herramientas para gestionar pedidos, catálogos y operaciones.',
-      ],
-      [
-        'Integraciones',
-        'Conecto tu tienda con ventas e inventario para que tu equipo ingrese cada dato una sola vez.',
-      ],
-      [
-        'Consultoría técnica',
-        'Reviso la arquitectura con tu equipo y definimos qué modernizar primero y cómo hacerlo.',
-      ],
+      {
+        id: 'web',
+        name: 'Desarrollo web',
+        goal: 'Vende en línea',
+        description:
+          'Diseño sitios y tiendas donde tus clientes pueden explorar productos, pedir una cotización o comprar desde el teléfono.',
+        example: 'Ver Legado Banquetería',
+      },
+      {
+        id: 'custom',
+        name: 'Software a medida',
+        goal: 'Simplifica tu operación',
+        description:
+          'Convierto las planillas de tu equipo en una herramienta para gestionar pedidos, catálogos y tareas diarias.',
+        example: 'Mi trabajo en Ripley',
+      },
+      {
+        id: 'integration',
+        name: 'Integraciones',
+        goal: 'Conecta tus sistemas',
+        description:
+          'Integro tu tienda con las cajas y el inventario para que tu equipo registre cada cambio una sola vez.',
+        example: 'Mi trabajo en Cencosud',
+      },
+      {
+        id: 'consulting',
+        name: 'Consultoría técnica',
+        goal: 'Moderniza tu software',
+        description:
+          'Reviso la arquitectura con tu equipo y definimos qué conservar, qué cambiar y por dónde empezar.',
+        example: 'Mi trabajo en Falabella',
+      },
     ],
     questions: [
       [

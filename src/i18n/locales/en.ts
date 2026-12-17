@@ -5,23 +5,42 @@ const en = {
     contact: 'Discuss your project',
     title: 'What we can build together',
     faq: 'Common questions',
+    previous: 'Previous service',
+    next: 'Next service',
+    back: 'Back to services',
     offers: [
-      [
-        'Web development',
-        'I build sites and stores where customers can explore, request quotes and buy from their phones.',
-      ],
-      [
-        'Custom software',
-        'I turn spreadsheets into tools for managing orders, catalogs and day-to-day operations.',
-      ],
-      [
-        'Integrations',
-        'I connect your store, sales and inventory so your team only needs to enter data once.',
-      ],
-      [
-        'Technical consulting',
-        'I review your architecture with your team and help decide what to modernize first and how.',
-      ],
+      {
+        id: 'web',
+        name: 'Web development',
+        goal: 'Sell online',
+        description:
+          'I build websites and stores where customers can browse products, request a quote or buy from their phones.',
+        example: 'See Legado Banquetería',
+      },
+      {
+        id: 'custom',
+        name: 'Custom software',
+        goal: 'Simplify operations',
+        description:
+          'I turn your team’s spreadsheets into a tool for managing orders, catalogs and daily tasks.',
+        example: 'My work at Ripley',
+      },
+      {
+        id: 'integration',
+        name: 'Integrations',
+        goal: 'Connect your systems',
+        description:
+          'I connect your online store, checkouts and inventory so your team only needs to record each change once.',
+        example: 'My work at Cencosud',
+      },
+      {
+        id: 'consulting',
+        name: 'Technical consulting',
+        goal: 'Modernize your software',
+        description:
+          'I review the architecture with your team to decide what to keep, what to change and where to start.',
+        example: 'My work at Falabella',
+      },
     ],
     questions: [
       [

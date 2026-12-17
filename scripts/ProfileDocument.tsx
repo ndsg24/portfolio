@@ -1,4 +1,4 @@
-import { ServiceDocument } from '../src/features/services/Services.tsx'
+import { ServiceDocument } from '../src/features/services/ServiceDocument.tsx'
 import { About, ResumeLink } from '../src/features/profile/ProfileSections.tsx'
 import { projects, caseUrl } from '../src/features/projects/catalog.ts'
 import { content } from '../src/i18n/content.ts'
