@@ -4,6 +4,7 @@ const pt = {
   nav: {
     home: 'Início',
     work: 'Trajetória',
+    projects: 'Projetos',
     workflow: 'Como trabalho',
     principles: 'Critério',
     sectionNavigation: 'Navegação por seções',
@@ -18,6 +19,16 @@ const pt = {
     themeSelector: 'Tema de cor',
     themeDark: 'Usar tema escuro',
     themeLight: 'Usar tema claro',
+  },
+  projects: {
+    legado:
+      'Confira o cardápio de um buffet familiar em Concepción, escolha uma mesa e peça um orçamento para seu evento.',
+    conceoutlet:
+      'Proposta de loja de roupas e calçados no atacado com catálogo por marca e pedidos pelo WhatsApp.',
+    site: 'Visitar site',
+    pause: 'Pausar apresentação',
+    play: 'Reproduzir apresentação',
+    demo: 'Ver demo',
   },
   hero: {
     title: 'Daniel Silva',

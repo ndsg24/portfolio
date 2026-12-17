@@ -1,8 +1,10 @@
 import type { Role } from '../features/experience/experience.types'
 import type { WorkflowStep } from '../features/principles/principles.types'
 import type { StackGroup, StackGroupId } from '../features/stack/stack.types'
+import type { Project } from '../features/projects/catalog'
 
 export type TranslationResource = {
+  projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>
   contact: {
     cta: string
     languages: string
@@ -38,6 +40,7 @@ export type TranslationResource = {
     sectionNavigation: string
     stack: string
     work: string
+    projects: string
   }
   principles: {
     cta: string

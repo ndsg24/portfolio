@@ -1,50 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
-
-const dwellTime = 8_000
-const visibilityThreshold = 0.55
+import { useEffect, useState } from 'react'
+import { dwellTime, useSectionPlayback } from '../../shared/lib/useSectionPlayback'
 
 export function useStackTour(layerCount: number, onBackdropPauseChange: (paused: boolean) => void) {
   // A fresh selection also renews the dwell time when the current plate is clicked again.
   const [selection, setSelection] = useState({ index: 0, disassembling: false })
   const index = selection.index
   const isLastLayer = index === layerCount - 1
-  const layoutRef = useRef<HTMLDivElement>(null)
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [visible, setVisible] = useState(false)
-  const running = playing && visible
+  const { layoutRef, visible, playing, running, setPlaying } = useSectionPlayback(() => {
+    setSelection((current) => (current.disassembling ? { index: 0, disassembling: false } : current))
+  })
 
   useEffect(() => {
     onBackdropPauseChange(visible && !playing)
   }, [visible, playing, onBackdropPauseChange])
-
-  useEffect(() => {
-    const section = layoutRef.current?.closest('section') ?? layoutRef.current
-    if (!section) return
-    let inView = false
-    const updateVisibility = () => setVisible(inView && !document.hidden)
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = (entry?.intersectionRatio ?? 0) >= visibilityThreshold
-        updateVisibility()
-      },
-      { threshold: visibilityThreshold },
-    )
-    observer.observe(section)
-    document.addEventListener('visibilitychange', updateVisibility)
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const respectPreference = () => {
-      if (motion.matches) {
-        setPlaying(false)
-        setSelection((current) => (current.disassembling ? { index: 0, disassembling: false } : current))
-      }
-    }
-    motion.addEventListener('change', respectPreference)
-    return () => {
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', updateVisibility)
-      motion.removeEventListener('change', respectPreference)
-    }
-  }, [])
 
   useEffect(() => {
     if (!running || selection.disassembling) return

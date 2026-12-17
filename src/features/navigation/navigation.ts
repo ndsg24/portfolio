@@ -1,6 +1,7 @@
 export const navigationItems = [
   { href: '#home', labelKey: 'nav.home' },
   { href: '#work', labelKey: 'nav.work' },
+  { href: '#projects', labelKey: 'nav.projects' },
   { href: '#principles', labelKey: 'nav.workflow' },
   { href: '#stack', labelKey: 'nav.stack' },
   { href: '#contact', labelKey: 'nav.contact' },

@@ -1,3 +1,4 @@
+import { projects } from '../src/features/projects/catalog.ts'
 import { content } from '../src/i18n/content.ts'
 import { companyMarks } from '../src/features/experience/companyMarks.ts'
 import type { LanguageCode } from '../src/shared/types.ts'
@@ -73,6 +74,17 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
                 </article>
               ))}
             </section>
+          ))}
+        </section>
+        <section id="projects">
+          <h2>{copy.nav.projects}</h2>
+          {projects.map((project) => (
+            <article key={project.id}>
+              <h3>
+                <a href={project.url}>{project.name}</a>
+              </h3>
+              <p>{copy.projects[project.id]}</p>
+            </article>
           ))}
         </section>
         <section id="principles">

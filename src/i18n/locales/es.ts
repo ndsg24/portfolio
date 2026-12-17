@@ -4,6 +4,7 @@ const es = {
   nav: {
     home: 'Inicio',
     work: 'Trayectoria',
+    projects: 'Proyectos',
     workflow: 'Cómo trabajo',
     principles: 'Criterio',
     sectionNavigation: 'Navegación de secciones',
@@ -18,6 +19,16 @@ const es = {
     themeSelector: 'Tema de color',
     themeDark: 'Usar tema oscuro',
     themeLight: 'Usar tema claro',
+  },
+  projects: {
+    legado:
+      'Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.',
+    conceoutlet:
+      'Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.',
+    site: 'Visitar sitio',
+    pause: 'Pausar presentación',
+    play: 'Reproducir presentación',
+    demo: 'Ver demo',
   },
   hero: {
     title: 'Daniel Silva',
