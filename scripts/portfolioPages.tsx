@@ -14,17 +14,17 @@ import { brandMark } from '../src/shared/brand/mark.ts'
 const loader = renderToStaticMarkup(
   <div id="brand-loader" aria-hidden="true">
     <svg focusable="false" viewBox="-500 -500 1000 1000">
-      <defs>
-        <mask id="brand-window" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000">
-          <rect x="-4000" y="-4000" width="8000" height="8000" fill="white" />
-          <g className="brand-zoom">
-            <path className="brand-shape" d={brandMark} fill="black" />
-          </g>
-        </mask>
-      </defs>
-      <rect x="-4000" y="-4000" width="8000" height="8000" fill="currentColor" mask="url(#brand-window)" />
       <g className="brand-zoom">
-        <path className="brand-shape brand-flash" d={brandMark} />
+        <g className="brand-shape">
+          {/* The cutout and its fill share one transform and never need a full-screen SVG mask. */}
+          <path
+            className="brand-window"
+            d={`M-4000 -4000H4000V4000H-4000Z ${brandMark}`}
+            fill="currentColor"
+            fillRule="evenodd"
+          />
+          <path className="brand-flash" d={brandMark} />
+        </g>
       </g>
     </svg>
   </div>,
@@ -268,7 +268,20 @@ export function portfolioPages(): Plugin {
         const entry = bundle['index.html']
         if (entry?.type !== 'asset' || typeof entry.source !== 'string')
           throw new Error('Missing portfolio HTML template')
-        const template = entry.source
+        // Fetch the interactive bundle during the arrival, without evaluating it mid-animation.
+        const mount = Object.values(bundle).find(
+          (item) => item.type === 'chunk' && item.facadeModuleId?.endsWith('/app/mount.tsx'),
+        )
+        if (mount?.type !== 'chunk') throw new Error('Missing portfolio mount bundle')
+        // The server-rendered profile shares styles with the interactive components.
+        const styles = Array.from(
+          mount.viteMetadata?.importedCss ?? [],
+          (file) => `<link rel="stylesheet" href="${siteUrl.pathname}${file}">`,
+        )
+        const template = entry.source.replace(
+          '</head>',
+          `${styles.join('')}<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
+        )
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')
         }

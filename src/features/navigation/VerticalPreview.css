@@ -1,0 +1,91 @@
+/* Local motion study. The moving edge stays attached to the incoming section. */
+:root[data-cut] {
+  --cut-time: 600ms;
+  --cut-ease: cubic-bezier(0.65, 0, 0.16, 1);
+}
+
+:root[data-cut]::view-transition-group(blade) {
+  display: none;
+}
+
+:root[data-cut='forward']::view-transition-old(root),
+:root[data-cut='back']::view-transition-new(root) {
+  animation-name: vertical-recede;
+}
+
+:root[data-cut='forward']::view-transition-new(root),
+:root[data-cut='back']::view-transition-old(root) {
+  animation-name: vertical-lift;
+}
+
+@keyframes vertical-recede {
+  to {
+    transform: translateY(-18%) scale(0.94);
+    opacity: 0.42;
+  }
+}
+
+@keyframes vertical-lift {
+  0% {
+    transform: translateY(101%);
+    box-shadow:
+      0 -3px var(--brand-lime),
+      0 -28px 60px rgb(0 0 0 / 24%);
+  }
+
+  88% {
+    box-shadow:
+      0 -3px var(--brand-lime),
+      0 -28px 60px rgb(0 0 0 / 24%);
+  }
+
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 0 transparent;
+  }
+}
+
+@media (width > 860px) {
+  .section-rail {
+    counter-reset: chapter;
+    gap: 0;
+  }
+
+  .section-rail-line {
+    display: none;
+  }
+
+  .section-rail-link {
+    counter-increment: chapter;
+    justify-content: flex-end;
+  }
+
+  .section-rail-link .section-rail-marker {
+    width: 13px;
+    height: 2px;
+    border: 0;
+    background: var(--muted);
+    opacity: 0.68;
+    transform: skewX(-32deg);
+  }
+
+  .section-rail-link.active .section-rail-marker {
+    width: 24px;
+    height: 6px;
+    opacity: 1;
+    background: var(--accent-text);
+    box-shadow: none;
+  }
+
+  .section-rail-link.active::before {
+    content: counter(chapter, decimal-leading-zero);
+    font: 500 0.8rem/1 var(--mono);
+    color: var(--accent-text);
+    position: absolute;
+    right: 32px;
+  }
+
+  .section-rail-link.active .section-rail-label {
+    right: 56px;
+  }
+}

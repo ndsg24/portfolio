@@ -33,12 +33,12 @@
     height: 100%;
   }
 
-  /* Composite the whole mark while React mounts. Only paint the mask for the reveal. */
+  /* Composite the mark as one layer until the window opens. */
   #brand-loader:not([data-phase='revealing']) {
     background-color: currentcolor;
   }
 
-  #brand-loader:not([data-phase='revealing']) svg > rect {
+  #brand-loader:not([data-phase='revealing']) .brand-window {
     display: none;
   }
 
@@ -59,7 +59,6 @@
   #brand-loader[data-phase='revealing'] {
     --zoom-delay: 360ms;
     --zoom-time: 720ms;
-    --aim: brand-aim 500ms var(--zoom-delay) cubic-bezier(0.48, 0, 0.32, 1) forwards;
 
     animation: brand-exit var(--zoom-time) var(--zoom-delay) both;
   }
@@ -69,13 +68,11 @@
   }
 
   #brand-loader[data-phase='revealing'] .brand-shape {
-    animation: var(--aim);
+    animation: brand-aim 500ms var(--zoom-delay) cubic-bezier(0.48, 0, 0.32, 1) forwards;
   }
 
   #brand-loader[data-phase='revealing'] .brand-flash {
-    animation:
-      var(--aim),
-      brand-open 320ms 240ms ease-in-out both;
+    animation: brand-open 320ms 240ms ease-in-out both;
   }
 }
 

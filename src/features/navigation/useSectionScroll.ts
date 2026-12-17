@@ -1,50 +1,42 @@
 import { useEffect } from 'react'
 import { isSectionCutActive } from './sectionCut'
 import { createSectionNavigator } from './sectionNavigator'
-
-const wheelIdleMs = 180
+import { createWheelGesture } from './wheelGesture'
 
 export function useSectionScroll() {
   useEffect(() => {
     const { findDestination, navigate, settle } = createSectionNavigator()
-    let lastWheel = -Infinity
-    let wheelDirection = 0
+    const wheel = createWheelGesture()
     let touch: { x: number; y: number; native: boolean; jumped: boolean } | null = null
 
     function onWheel(event: WheelEvent) {
       if (event.defaultPrevented || event.ctrlKey || (!event.deltaX && !event.deltaY)) return
-      const now = performance.now()
       const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY)
       const direction = Math.sign(horizontal ? event.deltaX : event.deltaY)
-      const continuing = now - lastWheel < wheelIdleMs && direction === wheelDirection
-      lastWheel = now
-
-      // A single trackpad gesture can outlast the cut, even at full speed.
-      if (isSectionCutActive() || continuing) {
-        wheelDirection = direction
-        event.preventDefault()
-        return
-      }
-      const next = findDestination(event.target, direction, horizontal)
-      wheelDirection = next ? direction : 0
-      if (!next) return
+      const blocked = isSectionCutActive()
+      const next = blocked ? undefined : findDestination(event.target, direction, horizontal)
+      const action = wheel(event, horizontal, blocked, !!next)
+      if (action === 'native') return
       event.preventDefault()
-      navigate(next)
+      if (action === 'step' && next) navigate(next)
     }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.key !== 'PageUp' && event.key !== 'PageDown') return
+      const down = event.key === 'PageDown' || event.key === 'ArrowDown'
+      if (!down && event.key !== 'PageUp' && event.key !== 'ArrowUp') return
       if (
         !(event.target instanceof HTMLElement) ||
-        event.target.closest('input, textarea, select, [contenteditable], [role="menu"]')
+        event.target.closest(
+          'input, textarea, select, [contenteditable], [role="menu"], [role="radiogroup"], [role="slider"]',
+        )
       )
         return
       if (isSectionCutActive()) {
         event.preventDefault()
         return
       }
-      const next = findDestination(event.target, event.key === 'PageDown' ? 1 : -1, false)
+      const next = findDestination(event.target, down ? 1 : -1, false)
       if (!next) return
       event.preventDefault()
       if (event.repeat) return
@@ -75,6 +67,8 @@ export function useSectionScroll() {
       const horizontal = Math.abs(dx) > Math.abs(dy)
       const delta = horizontal ? dx : dy
       if (!delta) return
+      // Ignore the first few diagonal pixels until the swipe has a clear axis.
+      if (Math.abs(delta) < 6) return
       const next = findDestination(event.target, Math.sign(delta), horizontal)
       if (!next) {
         touch.native = true

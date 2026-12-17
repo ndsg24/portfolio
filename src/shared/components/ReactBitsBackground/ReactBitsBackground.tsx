@@ -49,6 +49,26 @@ function createProgram(gl: WebGL2RenderingContext, fragment: string) {
   return null
 }
 
+function createScene(canvas: HTMLCanvasElement, effect: keyof typeof fragments) {
+  const gl = canvas.getContext('webgl2', {
+    alpha: true,
+    antialias: false,
+    depth: false,
+    powerPreference: 'low-power',
+  })
+  if (!gl) return null
+  const program = createProgram(gl, fragments[effect])
+  if (!program) return null
+  const locations = {
+    time: gl.getUniformLocation(program, 'uTime'),
+    size: gl.getUniformLocation(program, 'uResolution'),
+    viewport: gl.getUniformLocation(program, 'uViewport'),
+    light: gl.getUniformLocation(program, 'uLight'),
+    nightTime: effect === 'andes' ? gl.getUniformLocation(program, 'uNightTime') : null,
+  }
+  return { gl, program, locations }
+}
+
 export default function ReactBitsBackground({
   effect,
   paused = false,
@@ -74,23 +94,8 @@ export default function ReactBitsBackground({
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const gl = canvas.getContext('webgl2', {
-      alpha: true,
-      antialias: false,
-      depth: false,
-      powerPreference: 'low-power',
-    })
-    if (!gl) return
-    let program = createProgram(gl, fragments[effect])
-    if (!program) return
-    const uniforms = (linked: WebGLProgram) => ({
-      time: gl.getUniformLocation(linked, 'uTime'),
-      size: gl.getUniformLocation(linked, 'uResolution'),
-      viewport: gl.getUniformLocation(linked, 'uViewport'),
-      light: gl.getUniformLocation(linked, 'uLight'),
-      nightTime: effect === 'andes' ? gl.getUniformLocation(linked, 'uNightTime') : null,
-    })
-    let locations = uniforms(program)
+    const entrance = document.getElementById('brand-loader')
+    let scene: ReturnType<typeof createScene> | undefined
     let phase = 8.0
     let nightTime = 0
     let previous = 0
@@ -113,7 +118,15 @@ export default function ReactBitsBackground({
 
     function draw(now: number) {
       frame = 0
-      if (!canvas || !gl || !program || !visible || document.hidden || gl.isContextLost()) return
+      if (!canvas || !scene || !visible || document.hidden || scene.gl.isContextLost()) return
+      // Paint the first frame behind the mark, then leave the GPU free for the zoom.
+      if (previous && entrance?.isConnected) {
+        previous = now
+        sampleStart = now
+        frame = requestAnimationFrame(draw)
+        return
+      }
+      const { gl, program, locations } = scene
       const moving = !controls.current.paused && !reduced.matches
       if (!previous || now - previous >= 1000 / 32) {
         if (!previous) {
@@ -152,10 +165,13 @@ export default function ReactBitsBackground({
       if (moving) frame = requestAnimationFrame(draw)
     }
 
-    function restart() {
+    const restart = () => {
       cancelAnimationFrame(frame)
       previous = 0
-      if (visible && !document.hidden) frame = requestAnimationFrame(draw)
+      if (!visible || document.hidden) return
+      // Wait for a real intersection before allocating a context or compiling shaders.
+      if (scene === undefined) scene = createScene(canvas, effect)
+      if (scene) frame = requestAnimationFrame(draw)
     }
 
     const resize = new ResizeObserver(([entry]) => {
@@ -183,9 +199,7 @@ export default function ReactBitsBackground({
       delete canvas.dataset.ready
     }
     const onRestored = () => {
-      program = createProgram(gl, fragments[effect])
-      if (!program) return
-      locations = uniforms(program)
+      scene = undefined
       restart()
     }
     refresh.current = restart
@@ -206,7 +220,7 @@ export default function ReactBitsBackground({
       reduced.removeEventListener('change', restart)
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)
-      gl.deleteProgram(program)
+      scene?.gl.deleteProgram(scene.program)
       delete canvas.dataset.ready
     }
   }, [effect, visibilityRef])

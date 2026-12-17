@@ -48,7 +48,7 @@ export function createSectionNavigator() {
       if (node === section && section.id === 'work') {
         const stops = getTimelineStops(section)
         const next = stops[getTimelineIndex(section, stops.length) + direction]
-        if (next) return next
+        if (next || horizontal) return next
         break
       }
       if (!horizontal && remaining > 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)) return

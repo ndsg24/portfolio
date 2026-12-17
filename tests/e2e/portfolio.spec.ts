@@ -188,23 +188,21 @@ test('Should hold the full mark before opening a synchronized window onto the pa
   const frames = await loader.evaluate((element) => {
     const animations = element.getAnimations({ subtree: true })
     const flash = element.querySelector('.brand-flash')
-    const mask = element.querySelector('mask .brand-zoom')
-    if (!flash?.parentElement || !mask) throw new Error('Missing brand window')
-    const mark = flash.parentElement
+    const cutout = element.querySelector('.brand-window')
+    if (!flash || !cutout) throw new Error('Missing brand window')
     return [0, 230, 540, 800].map((time) => {
       for (const animation of animations) animation.currentTime = time
-      const transform = getComputedStyle(mark).transform
       return {
         solid: getComputedStyle(flash).fillOpacity === '1',
-        scale: new DOMMatrix(transform).a,
-        aligned: transform === getComputedStyle(mask).transform,
+        width: flash.getBoundingClientRect().width,
+        aligned: flash.parentElement === cutout.parentElement && getComputedStyle(cutout).display !== 'none',
       }
     })
   })
   expect(frames[1]).toEqual(frames[0])
   expect(frames.map(({ solid }) => solid)).toEqual([true, true, false, false])
   expect(frames.every(({ aligned }) => aligned)).toBe(true)
-  expect(frames[3]?.scale).toBeGreaterThan(frames[2]?.scale ?? Infinity)
+  expect(frames[3]?.width).toBeGreaterThan(frames[2]?.width ?? Infinity)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(loader).toHaveCount(0)
 })
@@ -237,6 +235,25 @@ test('Should open through the brand mark and cut between sections in both direct
       .filter((name) => name === 'entrance' || name.startsWith('cut-')),
   )
   expect(motion).toEqual(['entrance', 'cut-back', 'cut-forward'])
+})
+
+test('Should filter accidental trackpad input and keep the arrow keys aligned with the section rail', async ({
+  page,
+}) => {
+  await page.goto('/es/#home')
+  await expect(page.locator('.hero-copy')).toBeVisible()
+  const active = page.locator('.section-rail [aria-current="location"]')
+  await page.mouse.move(320, 300)
+  await page.mouse.wheel(0, 1)
+  await page.mouse.wheel(0, 6)
+  await page.evaluate(() => new Promise(requestAnimationFrame))
+  await expect(page).toHaveURL(/#home$/)
+  await page.mouse.wheel(0, 80)
+  await expect(active).toHaveAttribute('href', '#projects')
+  await page.keyboard.press('ArrowDown')
+  await expect(active).toHaveAttribute('href', '#work')
+  await page.keyboard.press('ArrowUp')
+  await expect(active).toHaveAttribute('href', '#projects')
 })
 
 test('Should ignore extra wheel and keyboard input during a section cut in either direction', async ({

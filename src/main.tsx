@@ -1,9 +1,5 @@
-import { StrictMode } from 'react'
-import { flushSync } from 'react-dom'
-import { createRoot } from 'react-dom/client'
 import './i18n/config'
 import './shared/styles/wavePalettes.css'
-import App from './app/App'
 
 // Expose local interaction marks to the browser performance panel without sending visitor data.
 document.addEventListener('click', (event) => {
@@ -17,42 +13,35 @@ if (palette && ['grafito', 'indigo', 'cobre'].includes(palette)) {
   document.documentElement.dataset.wave = palette
 }
 
-const rootElement = document.getElementById('root')
-
-if (!rootElement) {
-  throw new Error('Root element #root was not found.')
+function waitForMotion(loader: HTMLElement) {
+  return Promise.allSettled(loader.getAnimations({ subtree: true }).map((animation) => animation.finished))
 }
 
-// Keep the original, localized document available if React or a lazy chunk fails.
-const fallback = rootElement.cloneNode(true) as HTMLElement
-const root = createRoot(rootElement, {
-  onUncaughtError() {
-    console.error('Portfolio rendering failed. Restoring the static page.')
-    document.documentElement.removeAttribute('data-starting')
-    rootElement.replaceWith(fallback)
-  },
-})
+async function startPage() {
+  const rootElement = document.getElementById('root')
+  if (!rootElement) throw new Error('Root element #root was not found.')
+  const loader = document.getElementById('brand-loader')
+  try {
+    if (loader) {
+      loader.dataset.phase = 'arriving'
+      await waitForMotion(loader)
+    }
 
-// Commit the real section positions before the browser resolves the initial fragment.
-flushSync(() => {
-  root.render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  )
-})
-
-async function revealPage(loader: HTMLElement) {
-  // The mark starts before React mounts. Finish its arrival even on a cached reload.
-  loader.dataset.phase = 'arriving'
-  const waitForMotion = () =>
-    Promise.allSettled(loader.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  await waitForMotion()
-  if (!loader.isConnected) return
-  loader.dataset.phase = 'revealing'
-  await waitForMotion()
-  loader.remove()
+    // Mount during the still frame, so layout cannot interrupt either zoom.
+    const { mount } = await import('./app/mount')
+    if (import.meta.env.DEV && new URLSearchParams(location.search).get('scroll') === 'vertical') {
+      await import('./features/navigation/VerticalPreview.css')
+    }
+    mount(rootElement)
+    if (loader?.isConnected && rootElement.isConnected) {
+      loader.dataset.phase = 'revealing'
+      await waitForMotion(loader)
+    }
+  } catch (error) {
+    console.error('Unable to start the interactive portfolio.', error)
+  } finally {
+    loader?.remove()
+  }
 }
 
-const loader = document.getElementById('brand-loader')
-if (loader && rootElement.isConnected) void revealPage(loader)
+void startPage()

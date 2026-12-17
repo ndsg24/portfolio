@@ -1,6 +1,6 @@
 /* Capture only the viewport. Keep navigation independent from the moving scenes. */
 :root[data-cut] {
-  --cut-time: 680ms;
+  --cut-time: 540ms;
   --cut-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --cut-lean: 23.5%;
 }

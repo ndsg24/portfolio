@@ -8,6 +8,7 @@ html {
 }
 
 /* The static profile has different anchor positions from the interactive sections. */
+[data-phase='arriving'] ~ #root > main,
 html[data-starting] #root > main {
   display: none;
 }
