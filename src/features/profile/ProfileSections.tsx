@@ -38,7 +38,7 @@ type AboutProps = Props & {
 export function About({ language, children, theme = 'dark', Paragraph = 'p' }: AboutProps) {
   const { about, nav, hero } = content[language]
   return (
-    <section id="about" className="profile-section" aria-labelledby="about-title" tabIndex={-1}>
+    <section id="about" aria-labelledby="about-title" tabIndex={-1}>
       <div className="profile-landscape">
         {children}
         <div className="profile-inner">
