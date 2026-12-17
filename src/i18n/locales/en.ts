@@ -15,7 +15,7 @@ const en = {
         goal: 'Sell online',
         description:
           'I build websites and stores where customers can browse products, request a quote or buy from their phones.',
-        example: 'See Legado Banquetería',
+        example: 'View case study',
       },
       {
         id: 'custom',
@@ -67,7 +67,24 @@ const en = {
       dark: 'I also love drawing with code. I live in Chile, so I brought <focus>a little bit of home</focus> to this page with the Andes and a sky where each star twinkles at its own pace.',
     },
   },
+  caseDetails: {
+    legado: {
+      kind: 'Catering website',
+      decision:
+        'The desktop layout pairs the table photo with the text. On phones, the photo comes first and the description sits below it.',
+      steps: ['Browse the menu', 'Choose a table', 'Request a quote'],
+    },
+    conceoutlet: {
+      kind: 'Design concept',
+      decision:
+        'The six-unit minimum per style appears above the catalog button so shoppers see the wholesale requirement before browsing.',
+      steps: ['Choose a brand', 'Browse products', 'Open WhatsApp'],
+    },
+  },
   cases: {
+    decision: 'Design decision',
+    journey: 'User journey',
+    next: 'Next case',
     read: 'View case',
     challenge: 'The challenge',
     solution: 'The approach',

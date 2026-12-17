@@ -1,12 +1,14 @@
 export const stopSpacing = 530
 
-// The linear rise exceeds the two curves' combined slope everywhere.
+export const signOffset = -90
+
+// SVG y increases downhill. Ease into the descent from a rounded summit.
 export function roadElevation(x: number) {
-  return -0.38 * x - 10 * Math.sin(x / 155) - 3 * Math.sin(x / 67)
+  return 0.32 * (Math.hypot(x, 155) - 155) + 6 * (1 - Math.cos(x / 110))
 }
 
 export function lineHeightAt(progress: number) {
-  return 24 - 16 * progress - 0.8 * Math.sin(progress * Math.PI * 4)
+  return 8 + 16 * progress - 0.8 * Math.sin(progress * Math.PI * 4)
 }
 
 export function createCareerRoute(svg: SVGSVGElement, count: number) {
@@ -21,6 +23,7 @@ export function createCareerRoute(svg: SVGSVGElement, count: number) {
   const signs = Array.from(svg.querySelectorAll<SVGGElement>('.road-sign'), (group) => ({
     group,
     face: group.querySelector('.sign-face'),
+    post: group.querySelector('.sign-face > path'),
     label: group.querySelector('.sign-label'),
     halfWidth: Number(group.querySelector('rect')?.getAttribute('width')) / 2,
     top: Number(group.querySelector('rect')?.getAttribute('y')),
@@ -43,7 +46,8 @@ export function createCareerRoute(svg: SVGSVGElement, count: number) {
     const angle = Math.atan2(roadElevation(distance + 33) - roadElevation(distance - 32), 65)
     rail?.style.setProperty('--journey-position', `${progress * 100}%`)
     rail?.style.setProperty('--journey-height', `${lineHeightAt(progress)}px`)
-    world?.setAttribute('transform', `translate(${offset} ${-elevation - progress * height * 0.19})`)
+    const descent = (progress - 1) * height * 0.17
+    world?.setAttribute('transform', `translate(${offset} ${descent - elevation})`)
     far?.setAttribute('transform', `translate(${offset * 0.07} ${progress * 18})`)
     near?.setAttribute('transform', `translate(${offset * 0.2} ${progress * 27})`)
     car?.setAttribute(
@@ -51,16 +55,17 @@ export function createCareerRoute(svg: SVGSVGElement, count: number) {
       `translate(${distance} ${elevation - 1}) rotate(${(angle * 180) / Math.PI})`,
     )
     const index = Math.round(position)
-    signs.forEach(({ group, label, halfWidth, top }, i) => {
+    signs.forEach(({ group, label, post, halfWidth, top }, i) => {
       const state = i === index ? 'current' : i === index + 1 ? 'next' : 'other'
       if (group.dataset.state !== state) group.dataset.state = state
-      const x = offset + i * stopSpacing + 65
+      const x = offset + i * stopSpacing + signOffset
       const margin = (halfWidth + 3) * faceScale
       const center = Math.abs(index - i) <= 1 ? Math.max(margin, Math.min(width - margin, x)) : x
-      const signBase = height * (0.71 - progress * 0.19) + roadElevation(i * stopSpacing + 65) - elevation - 8
-      const lift = i === index ? -16 : 0
+      const signBase = height * 0.71 + descent + roadElevation(i * stopSpacing + signOffset) - elevation - 8
+      const lift = i === index ? -36 : 0
       const labelY =
         Math.abs(index - i) <= 1 ? Math.max(lift, -top + (0.055 * height - signBase) / faceScale) : lift
+      post?.setAttribute('d', `M0 0V${labelY - 15}`)
       label?.setAttribute('transform', `translate(${(center - x) / faceScale} ${labelY})`)
     })
     wheels.forEach((wheel) => wheel.setAttribute('transform', `rotate(${(distance * 180) / (10 * Math.PI)})`))
@@ -69,7 +74,7 @@ export function createCareerRoute(svg: SVGSVGElement, count: number) {
   function resizeScene() {
     const bounds = svg.getBoundingClientRect()
     if (!bounds.height || !bounds.width) return
-    // Fit both neighboring stops horizontally and leave room above the uphill sign.
+    // Fit both neighboring stops horizontally and leave room above the summit.
     const scale = Math.min(bounds.width / (stopSpacing * 3.25), (bounds.height - 24) / 650)
     if (scale <= 0) return
     height = bounds.height / scale

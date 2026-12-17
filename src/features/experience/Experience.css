@@ -128,7 +128,7 @@
   pointer-events: none;
 
   --journey-position: 0%;
-  --journey-height: 24px;
+  --journey-height: 8px;
 }
 
 .journey-line svg {
@@ -359,10 +359,6 @@
   filter: brightness(0) invert(1);
 }
 
-.road-sign[data-state='current'] .sign-face > path {
-  transform: scaleY(2);
-}
-
 .road-sign[data-state='current'] rect {
   fill: #171a13;
   stroke: var(--lime);
@@ -525,12 +521,12 @@
   transform: none;
 }
 
-.timeline-map button:focus-visible::after {
+.timeline-map button:not([aria-current]):focus-visible::after {
   opacity: 1;
 }
 
 @media (hover: hover) {
-  .timeline-map button:hover::after {
+  .timeline-map button:not([aria-current]):hover::after {
     opacity: 1;
   }
 }
@@ -575,6 +571,11 @@
   .timeline-heading > div:first-child {
     display: grid;
     gap: 3px;
+  }
+
+  .timeline-shortcut {
+    font-size: 0.8125rem;
+    text-align: left;
   }
 
   .timeline-range {
@@ -761,5 +762,43 @@
 @media (width<=680px) {
   .timeline-slide {
     padding-right: 16px;
+  }
+}
+
+@media (width <= 680px) {
+  .road-sign[data-state='other'] {
+    visibility: hidden;
+  }
+}
+
+@media (height <= 680px) {
+  .road-sign:not([data-state='current']) {
+    visibility: hidden;
+  }
+}
+
+@media (width <= 680px) and (height <= 700px) {
+  .timeline-stage {
+    padding-block: 76px 10px;
+    gap: 5px;
+    grid-template-rows: auto 20dvh minmax(0, 1fr) auto;
+  }
+
+  .timeline-shortcut:disabled,
+  .timeline-employer {
+    display: none;
+  }
+
+  .project-reading h3 {
+    font-size: clamp(1.25rem, 6.4vw, 1.55rem);
+  }
+
+  .timeline-slide {
+    padding-block: 4px;
+  }
+
+  .project-contributions p {
+    font-size: 0.9375rem;
+    line-height: 1.38;
   }
 }

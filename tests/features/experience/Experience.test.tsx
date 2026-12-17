@@ -27,7 +27,8 @@ it('Should advance the timeline, update the accessible slide and ignore modified
   expect(work.querySelector('article:not([inert])')?.getAttribute('aria-labelledby')).toBe('title-' + next.id)
   expect(work.querySelector('.road-sign[data-state=current]')).not.toBeNull()
   fireEvent.click(screen.getByRole('button', { name: copy.work.latest }))
-  expect(location.hash.slice(1)).toBe(Array.from(stops).at(-1)?.id)
+  expect(stops[0]?.id).toBe('esmax-benefits')
+  expect(location.hash).toBe('#esmax-benefits')
 })
 
 it('Should link map markers and next controls to the same career stop', () => {

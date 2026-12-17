@@ -22,7 +22,12 @@ export type TranslationResource = {
     questions: [string, string][]
   }
   about: { brands: string; lead: string; bio: string; approach: Record<ThemeCode, string> }
-  cases: Record<Project['id'], [string, string]> & { read: string; challenge: string; solution: string }
+  caseDetails: Record<Project['id'], { kind: string; decision: string; steps: [string, string, string] }>
+  cases: { decision: string; journey: string; next: string } & Record<Project['id'], [string, string]> & {
+      read: string
+      challenge: string
+      solution: string
+    }
   projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>
   contact: {
     cv: string

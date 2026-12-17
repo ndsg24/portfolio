@@ -15,7 +15,7 @@ const pt = {
         goal: 'Venda online',
         description:
           'Crio sites e lojas para seus clientes explorarem produtos, pedirem orçamentos e comprarem pelo celular.',
-        example: 'Ver Legado Banquetería',
+        example: 'Ver estudo de caso',
       },
       {
         id: 'custom',
@@ -67,7 +67,24 @@ const pt = {
       dark: 'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com a Cordilheira dos Andes e um céu onde cada estrela pisca no seu ritmo.',
     },
   },
+  caseDetails: {
+    legado: {
+      kind: 'Site de buffet',
+      decision:
+        'No computador, a foto da mesa e o texto aparecem lado a lado. No celular, a foto vem primeiro e a descrição fica logo abaixo.',
+      steps: ['Ver o cardápio', 'Escolher uma mesa', 'Pedir orçamento'],
+    },
+    conceoutlet: {
+      kind: 'Proposta de design',
+      decision:
+        'O pedido mínimo de seis unidades por modelo aparece antes do botão do catálogo. Assim, o visitante conhece a condição de compra antes de explorar os produtos.',
+      steps: ['Escolher uma marca', 'Explorar produtos', 'Abrir o WhatsApp'],
+    },
+  },
   cases: {
+    decision: 'Decisão de design',
+    journey: 'Jornada do usuário',
+    next: 'Próximo caso',
     read: 'Ver caso',
     challenge: 'O desafio',
     solution: 'A solução',

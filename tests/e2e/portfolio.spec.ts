@@ -225,8 +225,8 @@ test('Should open through the brand mark and cut between sections in both direct
   await page.locator('.hero-proof').click()
   await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
   await expect(page.locator('html')).not.toHaveAttribute('data-cut')
-  await page.keyboard.press('PageUp')
-  await expect(page).not.toHaveURL(/#esmax-benefits$/)
+  await page.keyboard.press('PageDown')
+  await expect(page).toHaveURL(/#itx-lead$/)
   await expect(page.locator('#work')).toBeInViewport()
   const motion = await page.evaluate(() =>
     performance
@@ -690,4 +690,25 @@ test('Should stagger the biography and show it immediately with reduced motion',
   await expect(words.last()).toHaveCSS('animation-name', 'none')
   await expect(words.last()).toHaveCSS('opacity', '1')
   await expect(words.last()).toHaveCSS('filter', 'none')
+})
+
+test('Should connect both case studies in the selected language', async ({ page }) => {
+  await page.goto('/pt/projects/legado/')
+  await expect(page.locator('.case-journey li')).toHaveCount(3)
+  await page.locator('.case-page footer a').last().click()
+  await expect(page).toHaveURL(/\/pt\/projects\/conceoutlet\/$/)
+  await expect(page.locator('.case-byline')).toContainText('Proposta de design')
+})
+
+test('Should descend from the latest role and return to the summit', async ({ page }) => {
+  await page.goto('/es/#work')
+  const car = page.locator('.rally-car')
+  const elevation = () => car.evaluate((node) => node.getBoundingClientRect().top)
+  await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
+  const summit = await elevation()
+  await page.locator('.timeline-map button').last().click()
+  await expect(page.locator('#title-kti-apps')).toBeInViewport()
+  await expect.poll(elevation).toBeGreaterThan(summit)
+  await page.getByRole('button', { name: 'Cargo más reciente' }).click()
+  await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
 })

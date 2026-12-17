@@ -15,7 +15,7 @@ const es = {
         goal: 'Vende en línea',
         description:
           'Diseño sitios y tiendas donde tus clientes pueden explorar productos, pedir una cotización o comprar desde el teléfono.',
-        example: 'Ver Legado Banquetería',
+        example: 'Ver caso de estudio',
       },
       {
         id: 'custom',
@@ -67,7 +67,24 @@ const es = {
       dark: 'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con la cordillera y un cielo donde cada estrella titila a su ritmo.',
     },
   },
+  caseDetails: {
+    legado: {
+      kind: 'Sitio de banquetería',
+      decision:
+        'En escritorio, la fotografía y el texto comparten la pantalla. En el teléfono, la foto de la mesa aparece primero y la descripción se lee debajo.',
+      steps: ['Revisar la carta', 'Elegir una mesa', 'Solicitar cotización'],
+    },
+    conceoutlet: {
+      kind: 'Propuesta de diseño',
+      decision:
+        'El mínimo de seis unidades por modelo aparece antes de «Ver catálogo». Así, quien llega desde el teléfono conoce la condición de compra antes de explorar los productos.',
+      steps: ['Elegir una marca', 'Explorar productos', 'Abrir WhatsApp'],
+    },
+  },
   cases: {
+    decision: 'Decisión de diseño',
+    journey: 'Recorrido del usuario',
+    next: 'Siguiente caso',
     read: 'Ver caso',
     challenge: 'El desafío',
     solution: 'La solución',

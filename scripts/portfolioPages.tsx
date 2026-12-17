@@ -154,7 +154,7 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
               url: languageUrl(language).href,
             },
             image: new URL('projects/' + project.image + '.jpg', siteUrl).href,
-            articleBody: copy.cases[project.id].join(' '),
+            articleBody: [...copy.cases[project.id], copy.caseDetails[project.id].decision].join(' '),
           }).replace(/</g, '\\u003c'),
         }}
       />
