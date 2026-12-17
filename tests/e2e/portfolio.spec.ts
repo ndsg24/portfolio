@@ -303,6 +303,9 @@ test('Should stagger the biography and show it immediately with reduced motion',
   await page.goto('/es/#about')
   const paragraphs = page.locator('#about .blur-text')
   await expect(paragraphs).toHaveCount(2)
+  const highlights = paragraphs.locator('mark')
+  await expect(highlights).toHaveText(['Desarrollo aplicaciones web', 'un pedacito de casa'])
+  await expect(highlights.last()).toHaveCSS('animation-name', 'text-marker')
   const words = paragraphs.locator('span')
   await expect(words.last()).toHaveCSS('animation-name', 'word-focus')
   const delays = await words.evaluateAll((nodes) =>
@@ -310,6 +313,7 @@ test('Should stagger the biography and show it immediately with reduced motion',
   )
   expect(delays.at(-1)).toBeGreaterThan(delays[0] ?? 0)
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(highlights.last()).toHaveCSS('animation-name', 'none')
   await expect(words.last()).toHaveCSS('animation-name', 'none')
   await expect(words.last()).toHaveCSS('opacity', '1')
   await expect(words.last()).toHaveCSS('filter', 'none')

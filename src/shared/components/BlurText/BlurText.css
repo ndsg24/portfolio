@@ -1,10 +1,11 @@
+.blur-text span {
+  display: inline-block;
+  max-width: 100%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .blur-text[data-visible='false'] {
     opacity: 0;
-  }
-
-  .blur-text span {
-    display: inline-block;
   }
 
   .blur-text[data-visible='true'] span {

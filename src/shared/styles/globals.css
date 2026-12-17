@@ -124,6 +124,25 @@ h2 {
   text-wrap: balance;
 }
 
+.text-highlight {
+  color: var(--carbon);
+  background: linear-gradient(var(--brand-lime), var(--brand-lime)) left center / 100% 100% no-repeat #dce7b7;
+  padding: 0.02em 0.18em;
+  border-radius: 0.12em;
+  font-weight: 600;
+  box-decoration-break: clone;
+}
+
+@keyframes text-marker {
+  from {
+    background-size: 0% 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
+}
+
 .section {
   padding: 88px 0;
   border-bottom: 1px solid var(--line);

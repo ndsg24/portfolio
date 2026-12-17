@@ -1,3 +1,4 @@
+import { highlightText } from '../../shared/lib/highlightText.tsx'
 import type { PointerEvent } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { profile } from '../../i18n/profile.ts'
@@ -35,11 +36,7 @@ export default function HeroIntro({ title, statement, contact, work, years, late
       >
         {title}
       </h1>
-      <p className="hero-statement">
-        {statement
-          .split(/<focus>(.*?)<\/focus>/g)
-          .map((part, index) => (index % 2 ? <mark key={index}>{part}</mark> : part))}
-      </p>
+      <p className="hero-statement">{highlightText(statement)}</p>
       <div className="hero-actions">
         <a className="hero-work" href="#projects" data-event="view_project">
           {work} <ArrowDown size={18} aria-hidden="true" />

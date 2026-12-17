@@ -22,6 +22,22 @@ float noise(vec2 p) {
 }
 
 #ifdef ANDES
+// Geometric CHILE lettering in sky coordinates. The terrain pass occludes the lower strokes.
+float chile(vec2 p) {
+  float aa = fwidth(p.y);
+  if (abs(p.y) > 0.5 + aa || p.x < -aa || p.x > 3.64 + aa) return 0.0;
+  vec2 c = vec2(p.x - 0.47, p.y * 0.94);
+  float letter = max(abs(length(c) - 0.36) - 0.11, min(c.x, 0.095 - abs(c.y)));
+  float h = abs(p.x - 1.42);
+  float e = abs(p.y);
+  float strokes = min(max(h - 0.42, min(0.19 - h, e - 0.10)), abs(p.x - 2.02) - 0.115);
+  strokes = min(strokes, max(abs(p.x - 2.55) - 0.345, min(p.x - 2.435, p.y + 0.30)));
+  float bars = min(0.305 - e, max(e - 0.09, p.x - 3.57));
+  strokes = min(strokes, max(abs(p.x - 3.30) - 0.34, min(p.x - 3.19, bars)));
+  letter = min(letter, max(strokes, e - 0.5));
+  return 1.0 - smoothstep(-aa * 0.5, aa * 0.5, letter);
+}
+
 // The ridgelines stay still while Grainient moves through the sky above them.
 float ridge(float x) {
   float height = 0.0;
@@ -48,10 +64,26 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   float glow = exp(-abs(y - 0.34 - flow * 0.1) * 4.0) * east;
   vec3 color = mix(base, sky, 0.22 + 0.65 * east);
   color = mix(color, haze, 0.86 * glow);
+  float t = uTime - 8.0;
+  float aspect = uResolution.x / uResolution.y;
+  float width = mix(0.382, min(0.80, 0.48 / aspect), mobile);
+  vec2 size = vec2(width, min(width * aspect / 3.64, mix(0.24, 0.112, mobile)));
+  vec2 center = mix(vec2(0.760, 0.667), vec2(0.523, 0.315), mobile);
+  center.x += 0.011 * sin(t * 1.4);
+  vec2 letters = (uv - center) / size * vec2(3.64, 1.0) + vec2(1.82, 0.0);
+  float watermark = chile(letters) * smoothstep(-0.94, 0.52, letters.y);
+  color = mix(color, mix(vec3(0.93, 0.95, 1.0), vec3(0.12, 0.10, 0.32), uLight), watermark * 0.34);
+
+  // Each star has a fixed home and its own phase, rate and small orbit.
   vec2 stars = gl_FragCoord.xy / 25.0;
   float seed = hash(floor(stars));
-  float speck = length(fract(stars) - 0.15 - 0.7 * vec2(seed, fract(seed * 53.0)));
-  color += (1.0 - uLight) * step(0.82, seed) * (1.0 - smoothstep(0.0, 0.054, speck)) * 0.66;
+  float phase = seed * 241.0 + t * (5.0 + 8.0 * fract(seed * 37.0));
+  vec2 offset = vec2(sin(phase * 0.21), cos(phase * 0.29)) * 0.085;
+  float speck = length(fract(stars) - 0.5 - 0.5 * (fract(seed * vec2(53.0, 71.0)) - 0.5) - offset);
+  float pulse = 0.5 + 0.5 * sin(phase);
+  float spark = 1.0 - smoothstep(0.0, 0.038 + 0.039 * pulse, speck);
+  float halo = 1.0 - smoothstep(0.0, 0.15, speck);
+  color += step(0.82, seed) * (0.18 + 0.76 * pulse) * (spark + halo * 0.15) * mix(1.0, 0.55, uLight);
   float farRidge = 0.20 + 0.12 * east + ridge(23.0 * x + 2.0);
   float peak = 0.12 + 0.13 * east + 0.29 * summit + ridge(x * 17.0 + 8.0);
   float nearRidge = 0.07 + 0.11 * east + ridge(13.0 * x + 53.0);

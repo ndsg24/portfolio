@@ -60,9 +60,9 @@ const en = {
   about: {
     brands: 'My work at',
     lead: 'I’m Daniel',
-    bio: 'When something catches my eye, I want to know how it was made. By the time I figure it out, I’m already thinking about how I’d do it.',
+    bio: '<focus>I build web apps</focus> and connect the systems behind them. When something catches my eye, I want to know how it was made and how I’d do it myself.',
     approach:
-      'I live in Chile and wanted to bring a little bit of home to this page. That’s what gave me the idea to draw the Andes in code.',
+      'I live in Chile and wanted to bring <focus>a little bit of home</focus> to this page. That’s what gave me the idea to draw the Andes in code.',
   },
   cases: {
     read: 'View case',

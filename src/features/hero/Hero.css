@@ -149,15 +149,6 @@
   color: var(--soft);
 }
 
-.hero-statement mark {
-  color: var(--carbon);
-  background: linear-gradient(var(--brand-lime), var(--brand-lime)) left center / 100% 100% no-repeat #dce7b7;
-  padding: 0.02em 0.18em;
-  border-radius: 0.12em;
-  font-weight: 600;
-  box-decoration-break: clone;
-}
-
 @property --hero-light-x {
   syntax: '<percentage>';
   initial-value: 35%;
@@ -186,16 +177,6 @@
   }
 }
 
-@keyframes hero-marker {
-  from {
-    background-size: 0% 100%;
-  }
-
-  to {
-    background-size: 100% 100%;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   @supports (background-clip: text) {
     .hero h1 {
@@ -218,7 +199,7 @@
   }
 
   .hero-copy[data-seen='true'] .hero-statement mark {
-    animation: hero-marker 0.85s 0.28s ease-out both;
+    animation: text-marker 0.85s 0.28s ease-out both;
   }
 }
 

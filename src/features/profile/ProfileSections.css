@@ -22,7 +22,6 @@
 }
 
 .about-meta,
-.about-meta p,
 .about-actions,
 .about-actions a,
 .about-brands div {
@@ -36,15 +35,11 @@
 }
 
 .about-meta {
-  justify-content: space-between;
-}
-
-.about-meta p {
   gap: 12px;
   margin: 0;
 }
 
-.about-meta p::before,
+.about-meta::before,
 .about-story h2::after {
   content: '';
   display: inline-block;
@@ -52,36 +47,6 @@
   height: 7px;
   transform: skewX(-26deg);
   background: var(--brand-lime);
-}
-
-.site-shell .about-location {
-  position: absolute;
-  left: 77%;
-  top: 24%;
-  translate: -50% 0;
-  display: grid;
-  justify-items: center;
-}
-
-.site-shell .about-location::before {
-  content: '';
-  margin-top: 10px;
-  width: 1px;
-  height: 8dvh;
-  order: 1;
-  background: linear-gradient(transparent, var(--ink));
-}
-
-.about-location::after {
-  content: '';
-  width: 9px;
-  height: 9px;
-  order: 2;
-  border-radius: 50%;
-  background: var(--brand-lime);
-  box-shadow:
-    0 0 0 5px rgb(193 255 0 / 20%),
-    0 0 0 1px var(--carbon);
 }
 
 .about-story h2 {
@@ -113,6 +78,12 @@
 
   margin-top: 0.8em;
   color: var(--soft);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .about-story .blur-text[data-visible='true'] mark {
+    animation: text-marker 0.85s calc(var(--blur-delay, 0ms) + 0.28s) ease-out both;
+  }
 }
 
 .about-actions {
@@ -201,7 +172,7 @@
     padding-block: clamp(90px, 12dvh, 150px) clamp(20px, 4dvh, 56px);
     padding-right: max(34px, var(--page-gutter));
     min-height: max(100dvh, 100vw + 1px);
-    gap: max(170px, 20dvh);
+    gap: max(200px, 22dvh);
   }
 
   .about-story {
@@ -214,24 +185,6 @@
 
   .about-story > p {
     font-size: clamp(1rem, 3.4vw, 1.3rem);
-  }
-
-  .site-shell .about-location {
-    position: static;
-    translate: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .site-shell .about-location::before {
-    display: none;
-  }
-
-  .about-location::after {
-    order: -1;
-    width: 7px;
-    height: 7px;
   }
 
   .about-actions {
@@ -256,10 +209,6 @@
 
 .profile-document .about-story {
   max-width: none;
-}
-
-.profile-document .about-location::after {
-  display: none;
 }
 
 .profile-document .about-brands {

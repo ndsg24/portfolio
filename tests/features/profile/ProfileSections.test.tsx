@@ -9,8 +9,12 @@ it.each(['es', 'en', 'pt'] as const)(
     const { about, hero, contact } = content[language]
     render(<About language={language} />)
     const section = within(screen.getByRole('region', { name: about.lead }))
-    expect(section.getByText(about.bio)).toBeVisible()
-    expect(section.getByText(about.approach)).toBeVisible()
+    const highlights = section.getAllByRole('mark')
+    expect(highlights).toHaveLength(2)
+    for (const [index, text] of [about.bio, about.approach].entries()) {
+      expect(highlights[index]).toHaveTextContent(text.split(/<\/?focus>/)[1] ?? '')
+      expect(highlights[index]?.closest('p')?.textContent).toBe(text.replace(/<\/?focus>/g, ''))
+    }
     const resume = section.getByRole('link', { name: contact.cv })
     expect(resume).toHaveAttribute('href', '/cv/daniel-silva-' + language + '.pdf')
     expect(resume).toHaveAttribute('download')

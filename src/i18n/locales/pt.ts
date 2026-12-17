@@ -60,9 +60,9 @@ const pt = {
   about: {
     brands: 'Meu trabalho na',
     lead: 'Sou Daniel',
-    bio: 'Quando algo chama minha atenção, quero saber como fizeram. E assim que entendo, já começo a pensar em como eu faria do meu jeito.',
+    bio: '<focus>Desenvolvo aplicações web</focus> e conecto os sistemas por trás delas. Quando algo chama minha atenção, quero saber como fizeram e como eu faria do meu jeito.',
     approach:
-      'Moro no Chile e queria trazer um pedacinho de casa para esta página. Daí veio a ideia de desenhar a Cordilheira dos Andes com código.',
+      'Moro no Chile e queria trazer <focus>um pedacinho de casa</focus> para esta página. Daí veio a ideia de desenhar a Cordilheira dos Andes com código.',
   },
   cases: {
     read: 'Ver caso',

@@ -1,3 +1,4 @@
+import { highlightText } from '../../shared/lib/highlightText.tsx'
 import type { ComponentType, ReactNode } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { content } from '../../i18n/content.ts'
@@ -30,7 +31,7 @@ export function ResumeLink({ language }: Props) {
 
 type AboutProps = Props & {
   children?: ReactNode
-  Paragraph?: 'p' | ComponentType<{ children: string; className?: string }>
+  Paragraph?: 'p' | ComponentType<{ children: ReactNode; className?: string }>
 }
 
 export function About({ language, children, Paragraph = 'p' }: AboutProps) {
@@ -41,13 +42,10 @@ export function About({ language, children, Paragraph = 'p' }: AboutProps) {
         {children}
         <div className="profile-inner">
           <div className="about-story">
-            <div className="about-meta">
-              <p>{nav.about}</p>
-              <span className="about-location">Chile</span>
-            </div>
+            <div className="about-meta">{nav.about}</div>
             <h2 id="about-title">{about.lead}</h2>
-            <Paragraph>{about.bio}</Paragraph>
-            <Paragraph className="about-approach">{about.approach}</Paragraph>
+            <Paragraph>{highlightText(about.bio)}</Paragraph>
+            <Paragraph className="about-approach">{highlightText(about.approach)}</Paragraph>
             <div className="about-actions">
               <ResumeLink language={language} />
               <a className="about-contact" href="#contact">
