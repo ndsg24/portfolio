@@ -147,3 +147,37 @@
     font-size: 0.95rem;
   }
 }
+
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .faq-layout {
+    max-width: none;
+    padding-block: max(88px, 13dvh) 18dvh;
+    row-gap: clamp(24px, 6dvh, 96px);
+  }
+
+  .faq-layout h2 {
+    font-size: var(--wide-title);
+  }
+
+  .faq-list {
+    column-gap: 4.5%;
+  }
+
+  .faq-list svg {
+    width: clamp(28px, 4.6dvh, 64px);
+  }
+
+  .faq-list h3 {
+    font-size: clamp(1.375rem, 4dvh, 3.5rem);
+  }
+
+  .faq-list p {
+    font-size: var(--wide-body);
+  }
+
+  .faq-layout a {
+    font-size: var(--wide-action);
+    min-height: max(46px, 3em);
+    padding-inline: 1.25em;
+  }
+}

@@ -476,6 +476,7 @@ test('Should align ultrawide sections with the header and keep their controls in
         '.services-header',
         '.principles-layout',
         '.about-story',
+        '.faq-layout h2',
         '.contact-reveal',
       ].map((selector) => {
         const content = document.querySelector(selector)
@@ -495,11 +496,14 @@ test('Should align ultrawide sections with the header and keep their controls in
       expect(offset, selector).toBeLessThan(1)
       expect(overflow, selector).toBeLessThanOrEqual(1)
     }
+    await page.locator('#faq').scrollIntoViewIfNeeded()
+    await expect(page.locator('.faq-layout a')).toBeInViewport({ ratio: 0.99 })
+    await expect(page.locator('.faq-list')).toBeInViewport({ ratio: 0.99 })
     await page.locator('#stack').scrollIntoViewIfNeeded()
     await expect(page.locator('.stack-heading h2')).toBeVisible()
     for (const selectors of [
-      '.hero h1, .project-copy h3, .timeline-heading h2, .service-reveal h3, .workflow-heading h2, .stack-heading h2, .about-story h2, .contact-heading h2',
-      '.hero-statement, .project-copy p, .project-contributions p, .service-reveal p, .workflow-copy p, .about-story > p, .contact-copy',
+      '.hero h1, .project-copy h3, .timeline-heading h2, .service-reveal h3, .workflow-heading h2, .stack-heading h2, .about-story h2, .faq-layout h2, .contact-heading h2',
+      '.hero-statement, .project-copy p, .project-contributions p, .service-reveal p, .workflow-copy p, .about-story > p, .faq-list p, .contact-copy',
     ]) {
       const sizes = await page
         .locator(selectors)
@@ -606,6 +610,7 @@ test('Should keep all answers readable and contact reachable on a small screen',
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/es/#faq')
   const faq = page.locator('#faq')
+  await expect(faq.locator('canvas')).toHaveAttribute('data-effect', 'ribbons')
   const last = faq.locator('article p').last()
   await last.scrollIntoViewIfNeeded()
   await expect(last).toBeInViewport({ ratio: 0.99 })
