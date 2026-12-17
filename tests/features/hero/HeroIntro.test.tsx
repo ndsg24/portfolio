@@ -8,7 +8,7 @@ it('Should track the pointer relative to the heading and reset on exit', () => {
       title="Daniel Silva"
       statement="Build <focus>software</focus>"
       work="Work"
-      years="7+ years"
+      years="8 years"
       latest="Latest role"
       contact="Contact"
     />,

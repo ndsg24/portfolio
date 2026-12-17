@@ -60,7 +60,7 @@ const pt = {
   about: {
     brands: 'Meu trabalho na',
     lead: 'Sou Daniel',
-    bio: 'Sou <focus>engenheiro de software</focus> e desenvolvo aplicações web há mais de sete anos. Ajudo você a lançar seu produto e a automatizar as tarefas que hoje consomem horas da sua equipe.',
+    bio: 'Sou <focus>engenheiro de software</focus> e desenvolvo aplicações web há 8 anos. Ajudo você a lançar seu produto e a automatizar as tarefas que hoje consomem horas da sua equipe.',
     approach: {
       light:
         'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com o sol nascendo entre os picos dos Andes.',
@@ -115,7 +115,7 @@ const pt = {
     title: 'Daniel Silva',
     statement:
       '<focus>Transformo processos complexos</focus> em software fácil de usar, da loja à operação interna.',
-    years: '7+ anos de experiência',
+    years: '8 anos de experiência',
     ctaPrimary: 'Conversar',
     ctaSecondary: 'Ver projetos',
   },
