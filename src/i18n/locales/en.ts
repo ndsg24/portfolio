@@ -4,6 +4,7 @@ const en = {
   nav: {
     home: "Home",
     work: "Track record",
+    projects: "Projects",
     workflow: "How I work",
     principles: "Judgment",
     sectionNavigation: "Section navigation",
@@ -18,6 +19,14 @@ const en = {
     themeSelector: "Color theme",
     themeDark: "Use dark theme",
     themeLight: "Use light theme",
+  },
+  projects: {
+    legado: "Browse a family caterer’s menu in Concepción, choose a table setting and request a quote for your event.",
+    conceoutlet: "Wholesale storefront demo for browsing brands, choosing clothing and shoes in bulk and ordering via WhatsApp.",
+    starters: "Six starter templates for APIs, websites and mobile apps, with project structure and tests in place.",
+    site: "Visit site",
+    demo: "View demo",
+    source: "View on GitHub",
   },
   hero: {
     title: "Daniel Silva",

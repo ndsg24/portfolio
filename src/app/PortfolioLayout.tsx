@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
 import Hero from '../features/hero/Hero'
 import Experience from '../features/experience/Experience'
+import Projects from '../features/projects/Projects'
 import Principles from '../features/principles/Principles'
 import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
 import ScrollProgress from '../features/navigation/ScrollProgress'
@@ -40,6 +41,7 @@ export default function PortfolioLayout() {
         <main id="main-content" tabIndex={-1}>
           <Hero />
           <Experience />
+          <Projects />
           <div className="bruma-sections">
             <div className="bruma-backdrop" aria-hidden="true">
               <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />

@@ -5,6 +5,7 @@ import type { TranslationResource } from '../src/i18n/i18n.types.ts'
 import { stackLayerOrder } from '../src/features/stack/stack.types.ts'
 import { languages } from '../src/i18n/languages.ts'
 import { languageUrl, profile, siteUrl } from '../src/i18n/profile.ts'
+import { projects } from '../src/features/projects/catalog.ts'
 import HeroIntro from '../src/features/hero/HeroIntro.tsx'
 
 // A readable document for the first response, also usable if the interactive bundle never loads.
@@ -35,6 +36,12 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
             {stage.contributions.map(text => <p key={text}>{text}</p>)}
           </article>)}
         </section>)}
+      </section>
+      <section id="projects"><h2>{copy.nav.projects}</h2>
+        {projects.map(project => <article key={project.id}>
+          <h3><a href={project.url}>{project.name}</a></h3>
+          <p>{copy.projects[project.id]}</p>
+        </article>)}
       </section>
       <section id="principles"><h2>{copy.principles.title}</h2>
         <ol>{copy.principles.items.map(step => <li key={step.id}><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol>

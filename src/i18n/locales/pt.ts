@@ -4,6 +4,7 @@ const pt = {
   nav: {
     home: "Início",
     work: "Trajetória",
+    projects: "Projetos",
     workflow: "Como trabalho",
     principles: "Critério",
     sectionNavigation: "Navegação por seções",
@@ -18,6 +19,14 @@ const pt = {
     themeSelector: "Tema de cor",
     themeDark: "Usar tema escuro",
     themeLight: "Usar tema claro",
+  },
+  projects: {
+    legado: "Confira o cardápio de um buffet familiar em Concepción, escolha uma mesa e peça um orçamento para seu evento.",
+    conceoutlet: "Demonstração de uma loja de atacado para explorar marcas, escolher roupas e calçados e fazer pedidos pelo WhatsApp.",
+    starters: "Seis modelos para iniciar uma API, um site ou um aplicativo com estrutura de código e testes prontos.",
+    site: "Visitar site",
+    demo: "Ver demo",
+    source: "Ver no GitHub",
   },
   hero: {
     title: "Daniel Silva",
