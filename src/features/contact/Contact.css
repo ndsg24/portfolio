@@ -169,12 +169,9 @@
     padding-block: 3dvh;
   }
 
-  .contact-heading h2 {
-    font-size: min(17dvh, 14rem);
-  }
-
+  .contact-heading h2,
   .contact-heading:lang(pt) h2 {
-    font-size: min(11dvh, 9rem);
+    font-size: var(--wide-title);
   }
 
   .contact-copy {
@@ -188,6 +185,10 @@
 
   .contact-actions a {
     font-size: var(--wide-action);
+  }
+
+  .contact-email span {
+    font-size: 0.875rem;
   }
 }
 

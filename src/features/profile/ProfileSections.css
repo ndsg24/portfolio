@@ -169,7 +169,7 @@
   }
 
   .about-story h2 {
-    font-size: min(15dvh, 12.5rem);
+    font-size: var(--wide-title);
   }
 
   .about-story > p {
@@ -197,7 +197,6 @@
 
     .about-story > p {
       max-width: 64ch;
-      font-size: 1rem;
     }
 
     .about-actions {

@@ -22,9 +22,16 @@ float noise(vec2 p) {
 }
 
 #if defined(ANDES) || defined(ORBIT)
+uniform vec2 uViewport;
+
+// Use CSS pixels so changes in rendering resolution never reposition the stars.
+vec2 skyPixels() {
+  return gl_FragCoord.xy / uResolution * uViewport;
+}
+
 // Extend the scenery beyond the central composition instead of stretching its landmarks.
 vec2 sceneSize() {
-  return vec2(min(uResolution.x, 1.85 * uResolution.y), uResolution.y);
+  return vec2(min(uViewport.x, 1.85 * uViewport.y), uViewport.y);
 }
 #endif
 
@@ -98,7 +105,7 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   vec3 color = mix(base, sky, 0.22 + 0.65 * east);
   color = mix(color, haze, 0.86 * glow);
 
-  float aspect = sceneSize().x / uResolution.y;
+  float aspect = sceneSize().x / uViewport.y;
   float t = uTime - 8.0;
   float sunlight = 0.0;
   if (uLight > 0.5) {
@@ -127,7 +134,7 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
     color = mix(color, vec3(1.0, 1.0, 0.93), disc);
   } else {
     // Each star has a fixed home and its own phase, rate and small orbit.
-    vec2 stars = gl_FragCoord.xy / 25.0;
+    vec2 stars = skyPixels() / 25.0;
     float seed = hash(floor(stars));
     float phase = seed * 241.0 + t * (5.0 + 8.0 * fract(seed * 37.0));
     vec2 offset = vec2(sin(phase * 0.21), cos(phase * 0.29)) * 0.085;
@@ -192,7 +199,7 @@ vec3 orbit(vec2 uv, vec3 sky, float flow) {
   vec3 base = mix(vec3(0.022, 0.035, 0.079), vec3(0.966, 0.975, 0.991), uLight);
   vec3 color = mix(base, sky, 0.34 * flow);
   color = mix(color, vec3(0.51, 0.74, 0.97), uLight * smoothstep(0.20, 1.0, uv.x));
-  vec2 stars = gl_FragCoord.xy / 29.0;
+  vec2 stars = skyPixels() / 29.0;
   float seed = hash(floor(stars));
   vec2 point = fract(stars) - 0.15 - 0.70 * fract(seed * vec2(19.0, 41.0));
   color += smoothstep(0.54, 1.0, seed) * exp(-length(point) * 32.0)
@@ -252,7 +259,7 @@ void main() {
   vec3 color = mix(blue, ink, smoothstep(-0.55, 0.01, band));
   color = mix(color, violet, smoothstep(-0.06, 0.55, band));
 #if defined(ANDES) || defined(ORBIT)
-  uv.x = 0.5 + (uv.x - 0.5) * uResolution.x / sceneSize().x;
+  uv.x = 0.5 + (uv.x - 0.5) * uViewport.x / sceneSize().x;
 #endif
 #ifdef ANDES
   color = landscape(uv, color, flow);

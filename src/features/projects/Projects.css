@@ -378,7 +378,7 @@
   }
 
   .project-copy h3 {
-    font-size: clamp(5rem, 12.7dvh, 11rem);
+    font-size: var(--wide-title);
   }
 
   .project-copy p {

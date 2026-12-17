@@ -247,7 +247,10 @@
   }
 
   .workflow-heading h2 {
-    font-size: min(10.5dvh, 9rem);
+    font:
+      650 var(--wide-title)/1 'Inter Tight',
+      var(--sans);
+    letter-spacing: -0.055em;
   }
 
   .workflow-thread {
@@ -274,7 +277,7 @@
   }
 
   .workflow-copy p {
-    font-size: clamp(1rem, 2dvh, 1.55rem);
+    font-size: var(--wide-body);
     text-wrap: pretty;
   }
 

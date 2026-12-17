@@ -624,7 +624,7 @@
   }
 }
 
-@media (width >= 100rem) and (aspect-ratio >= 2/1) {
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
   .timeline-stage {
     grid-template:
       'heading heading' auto
@@ -636,6 +636,10 @@
 
   .timeline-heading {
     grid-area: heading;
+  }
+
+  .timeline-heading h2 {
+    font-size: var(--wide-title);
   }
 
   .timeline-window {
@@ -669,6 +673,10 @@
 
   .project-contributions {
     max-width: 54ch;
+  }
+
+  .project-contributions p {
+    font-size: var(--wide-body);
   }
 }
 

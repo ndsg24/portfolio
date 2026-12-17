@@ -33,7 +33,7 @@ function setup() {
   return { gl, view }
 }
 const getContext = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext')
-let visibility: (visible: boolean) => void
+let visibility: (visible: boolean, ratio?: number) => void
 let resize: (width: number, height: number) => void
 beforeEach(() => {
   jest.useFakeTimers()
@@ -41,9 +41,9 @@ beforeEach(() => {
   stubGlobal(
     'IntersectionObserver',
     class {
-      constructor(notify: (entries: { isIntersecting: boolean }[]) => void) {
-        visibility = (isIntersecting) => {
-          notify([{ isIntersecting }])
+      constructor(notify: (entries: { isIntersecting: boolean; intersectionRatio: number }[]) => void) {
+        visibility = (isIntersecting, intersectionRatio = isIntersecting ? 1 : 0) => {
+          notify([{ isIntersecting, intersectionRatio }])
         }
       }
       observe = jest.fn()
@@ -100,20 +100,72 @@ it('Should advance the shooting star clock only on visible nights with motion en
   expect(nightTime()).toBe(0)
 })
 
-it('Should cap rendering resolution and stop drawing offscreen or after unmount', () => {
+it.each([
+  [3440, 1440, 1, 3440, 1440],
+  [5120, 1440, 1, 5120, 1440],
+  [1920, 1080, 2, 3840, 2160],
+  [7680, 4320, 1, 3840, 2160],
+  [3440, 1440, 2, 4451, 1863],
+])('Should fit a %i × %i viewport at %ix within the UHD pixel budget', (width, height, density, w, h) => {
+  const { view, gl } = setup()
+  stubGlobal('devicePixelRatio', density)
+  render(view(true))
+  resize(width, height)
+  visibility(true)
+  jest.advanceTimersByTime(50)
+  expect(gl.viewport).toHaveBeenCalledWith(0, 0, w, h)
+  expect(gl.uniform2f).toHaveBeenCalledWith('uResolution', w, h)
+  expect(gl.uniform2f).toHaveBeenCalledWith('uViewport', width, height)
+})
+
+it.each([
+  [32, 3840, 2160],
+  [100, 2478, 1394],
+  [200, 1920, 1080],
+])(
+  'Should adapt slow animation at %i ms per frame and restore full detail when paused',
+  (delay, width, height) => {
+    const { view, gl } = setup()
+    stubGlobal('devicePixelRatio', 1)
+    stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
+      window.setTimeout(() => callback(performance.now()), delay),
+    )
+    stubGlobal('cancelAnimationFrame', window.clearTimeout.bind(window))
+    const { rerender } = render(view(false))
+    resize(3840, 2160)
+    visibility(true)
+    jest.advanceTimersByTime(1000)
+    expect(gl.viewport).toHaveBeenLastCalledWith(0, 0, 3840, 2160)
+    jest.advanceTimersByTime(1500)
+    expect(gl.viewport).toHaveBeenLastCalledWith(0, 0, width, height)
+    rerender(view(true))
+    jest.advanceTimersByTime(delay)
+    expect(gl.viewport).toHaveBeenLastCalledWith(0, 0, 3840, 2160)
+  },
+)
+
+it('Should release offscreen buffers and redraw at the current display density', () => {
   const { view, gl } = setup()
   const { container, unmount, rerender } = render(view(false))
   const canvas = container.querySelector('canvas')
   if (!canvas) throw new Error('No canvas')
-  resize(4000, 3000)
-  expect(canvas.width * canvas.height).toBeLessThan(1502000)
+  stubGlobal('devicePixelRatio', 1)
+  resize(1920, 1080)
+  visibility(true, 0)
   jest.advanceTimersByTime(100)
   expect(gl.drawArrays).not.toHaveBeenCalled()
   visibility(true)
   jest.advanceTimersByTime(120)
   expect(gl.drawArrays.mock.calls.length).toBeGreaterThan(1)
   expect(canvas.dataset.ready).toBe('true')
+  expect(canvas.width).toBe(1920)
+  stubGlobal('devicePixelRatio', 2)
+  window.dispatchEvent(new Event('resize'))
+  jest.advanceTimersByTime(50)
+  expect(canvas.width).toBe(3840)
   visibility(false)
+  expect(canvas.width * canvas.height).toBe(1)
+  expect(canvas.dataset.ready).toBeUndefined()
   gl.drawArrays.mockClear()
   jest.advanceTimersByTime(100)
   expect(gl.drawArrays).not.toHaveBeenCalled()
@@ -121,6 +173,7 @@ it('Should cap rendering resolution and stop drawing offscreen or after unmount'
   visibility(true)
   jest.advanceTimersByTime(100)
   expect(gl.drawArrays).toHaveBeenCalledTimes(1)
+  expect(canvas.width).toBe(3840)
   unmount()
   expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
   expect(canvas.dataset.ready).toBeUndefined()

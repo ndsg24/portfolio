@@ -409,6 +409,36 @@
   }
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .bento-section.stack-section {
+    padding-block: max(84px, 11dvh) 4dvh;
+  }
+
+  .stack-layout {
+    width: 100%;
+  }
+
+  .stack-heading h2 {
+    font:
+      650 var(--wide-title)/1 'Inter Tight',
+      var(--sans);
+    letter-spacing: -0.055em;
+  }
+
+  .stack-plates {
+    height: min(52dvh, 650px);
+  }
+
+  .stack-tools h3 {
+    font-size: min(6dvh, 4.8rem);
+  }
+
+  .stack-tools li,
+  .stack-step {
+    font-size: var(--wide-action);
+  }
+}
+
 @media (width <= 760px) {
   .bento-section.stack-section {
     padding: 78px max(32px, var(--page-gutter)) 24px var(--page-gutter);

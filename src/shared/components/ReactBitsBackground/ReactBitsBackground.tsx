@@ -5,6 +5,10 @@ import grainient from './grainient.frag?raw'
 import iridescence from './iridescence.frag?raw'
 import './ReactBitsBackground.css'
 
+const maxPixels = 3840 * 2160
+const minMotionPixels = 1920 * 1080
+const visibilityThreshold = 0.001
+
 const fragments = {
   iridescence,
   grainient,
@@ -82,6 +86,7 @@ export default function ReactBitsBackground({
     const uniforms = (linked: WebGLProgram) => ({
       time: gl.getUniformLocation(linked, 'uTime'),
       size: gl.getUniformLocation(linked, 'uResolution'),
+      viewport: gl.getUniformLocation(linked, 'uViewport'),
       light: gl.getUniformLocation(linked, 'uLight'),
       nightTime: effect === 'andes' ? gl.getUniformLocation(linked, 'uNightTime') : null,
     })
@@ -91,20 +96,51 @@ export default function ReactBitsBackground({
     let previous = 0
     let frame = 0
     let visible = false
+    let width = 0
+    let height = 0
+    let sampleStart = 0
+    let samples = 0
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+    function resizeBuffer(target: HTMLCanvasElement, pixelBudget: number) {
+      // Keep the native aspect ratio even when a high-density display exceeds the UHD budget.
+      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(pixelBudget / Math.max(1, width * height)))
+      const w = Math.max(1, Math.floor(width * ratio))
+      const h = Math.max(1, Math.floor(height * ratio))
+      if (target.width !== w) target.width = w
+      if (target.height !== h) target.height = h
+    }
 
     function draw(now: number) {
       frame = 0
       if (!canvas || !gl || !program || !visible || document.hidden || gl.isContextLost()) return
       const moving = !controls.current.paused && !reduced.matches
       if (!previous || now - previous >= 1000 / 32) {
-        const elapsed = moving && previous ? Math.min(now - previous, 100) : 0
+        if (!previous) {
+          resizeBuffer(canvas, maxPixels)
+          sampleStart = now
+          samples = 0
+        } else if (moving && sampleStart && canvas.width * canvas.height > minMotionPixels) {
+          // Sample once per run. Keep full detail for still frames and sustained 20+ fps.
+          samples++
+          const duration = now - sampleStart
+          if (duration >= 1500) {
+            const fps = (1000 * samples) / duration
+            if (fps < 20) {
+              const budget = canvas.width * canvas.height * (fps / 24)
+              resizeBuffer(canvas, Math.max(minMotionPixels, budget))
+            }
+            sampleStart = 0
+          }
+        }
+        const elapsed = moving && previous ? Math.min(now - previous, 250) : 0
         phase += elapsed * 0.00043 * controls.current.speed
         previous = now
         gl.viewport(0, 0, canvas.width, canvas.height)
         gl.useProgram(program)
         gl.uniform1f(locations.time, phase)
         gl.uniform2f(locations.size, canvas.width, canvas.height)
+        gl.uniform2f(locations.viewport, width, height)
         gl.uniform1f(locations.light, controls.current.light ? 1 : 0)
         if (locations.nightTime) {
           nightTime = moving && !controls.current.light ? nightTime + elapsed / 1000 : 0
@@ -124,16 +160,23 @@ export default function ReactBitsBackground({
 
     const resize = new ResizeObserver(([entry]) => {
       if (!entry) return
-      const { width, height } = entry.contentRect
-      const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1_500_000 / Math.max(1, width * height)))
-      canvas.width = Math.max(1, Math.round(width * ratio))
-      canvas.height = Math.max(1, Math.round(height * ratio))
+      width = entry.contentRect.width
+      height = entry.contentRect.height
       restart()
     })
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false
-      restart()
-    })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Adjacent snap sections can intersect at a shared edge with zero visible pixels.
+        visible = (entry?.intersectionRatio ?? 0) >= visibilityThreshold
+        if (!visible && canvas.dataset.ready) {
+          delete canvas.dataset.ready
+          canvas.width = 1
+          canvas.height = 1
+        }
+        restart()
+      },
+      { threshold: visibilityThreshold },
+    )
     const onLost = (event: Event) => {
       event.preventDefault()
       cancelAnimationFrame(frame)
@@ -148,6 +191,7 @@ export default function ReactBitsBackground({
     refresh.current = restart
     observer.observe(visibilityRef?.current ?? canvas)
     resize.observe(canvas)
+    window.addEventListener('resize', restart)
     document.addEventListener('visibilitychange', restart)
     reduced.addEventListener('change', restart)
     canvas.addEventListener('webglcontextlost', onLost)
@@ -158,6 +202,7 @@ export default function ReactBitsBackground({
       resize.disconnect()
       observer.disconnect()
       document.removeEventListener('visibilitychange', restart)
+      window.removeEventListener('resize', restart)
       reduced.removeEventListener('change', restart)
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)

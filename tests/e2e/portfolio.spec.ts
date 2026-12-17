@@ -189,6 +189,17 @@ test('Should align ultrawide sections with the header and keep their controls in
       expect(offset, selector).toBeLessThan(1)
       expect(overflow, selector).toBeLessThanOrEqual(1)
     }
+    await page.locator('#stack').scrollIntoViewIfNeeded()
+    await expect(page.locator('.stack-heading h2')).toBeVisible()
+    for (const selectors of [
+      '.hero h1, .project-copy h3, .timeline-heading h2, .service-reveal h3, .workflow-heading h2, .stack-heading h2, .about-story h2, .contact-heading h2',
+      '.hero-statement, .project-copy p, .project-contributions p, .service-reveal p, .workflow-copy p, .about-story > p, .contact-copy',
+    ]) {
+      const sizes = await page
+        .locator(selectors)
+        .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).fontSize))
+      expect(new Set(sizes).size, selectors).toBe(1)
+    }
     await page.locator('#services').scrollIntoViewIfNeeded()
     await page.locator('.services-picker input').last().check()
     await expect(page.locator('.services-actions')).toBeInViewport({ ratio: 0.99 })

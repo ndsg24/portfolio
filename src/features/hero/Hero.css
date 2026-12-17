@@ -318,6 +318,24 @@
   text-underline-offset: 4px;
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .hero h1 {
+    font-size: var(--wide-title);
+  }
+
+  .hero-statement {
+    font-size: var(--wide-body);
+  }
+
+  .hero-actions a {
+    font-size: var(--wide-action);
+  }
+
+  .hero-proof {
+    font: var(--type-label);
+  }
+}
+
 @media (width <= 370px) and (orientation: portrait) {
   .hero-statement {
     font-size: 1rem;

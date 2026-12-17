@@ -343,7 +343,7 @@
   }
 
   .service-reveal h3 {
-    font-size: min(13dvh, 11rem);
+    font-size: var(--wide-title);
   }
 
   .service-reveal p {

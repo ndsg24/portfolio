@@ -52,8 +52,13 @@
 
 @media (width >= 80rem) and (aspect-ratio >= 2/1) {
   :root {
-    --wide-body: clamp(1.0625rem, 2.35dvh, 1.875rem);
+    --wide-title: clamp(4rem, 12dvh, 10rem);
+    --wide-body: clamp(1rem, 2.15dvh, 1.625rem);
     --wide-action: clamp(1rem, 1.7dvh, 1.25rem);
+  }
+
+  #main-content {
+    --type-label: 500 clamp(0.875rem, 1.4dvh, 1.125rem)/1.4 var(--mono);
   }
 }
 
