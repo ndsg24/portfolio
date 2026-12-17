@@ -12,7 +12,7 @@ import {
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import { content } from '../../i18n/content'
 import Header from '../navigation/Header'
-import { caseUrl, projects as catalog, type Project } from './catalog'
+import { caseUrl, nextProject, type Project } from './catalog'
 import './CaseDialog.css'
 
 export default function CaseDialog({ project, close }: { project: Project; close: () => void }) {
@@ -24,7 +24,7 @@ export default function CaseDialog({ project, close }: { project: Project; close
     { title: cases.overview, text: projects[project.id] },
     { title: cases.challenge, text: challenge },
     { title: cases.solution, text: solution },
-    { title: cases.decision, text: detail.decision },
+    { title: cases.decision, text: detail.decision, phone: true },
     { title: cases.journey, text: null },
   ] as const
   const [index, setIndex] = useState(0)
@@ -35,7 +35,8 @@ export default function CaseDialog({ project, close }: { project: Project; close
     zoom.current?.focus({ preventScroll: true })
   }
   const panel = panels[index] ?? panels[0]
-  const next = catalog[(catalog.indexOf(project) + 1) % catalog.length]
+  const highlightPhone = 'phone' in panel
+  const next = nextProject(project)
   const swiped = useRef(false)
   const start = useRef<{ x: number; y: number } | null>(null)
   const move = (offset: number) => {
@@ -56,6 +57,7 @@ export default function CaseDialog({ project, close }: { project: Project; close
       ref={dialog}
       aria-labelledby="case-title"
       onKeyDown={(event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
         if (
           event.defaultPrevented ||
           event.altKey ||
@@ -65,7 +67,6 @@ export default function CaseDialog({ project, close }: { project: Project; close
           dialog.current?.querySelector('.mobile-menu.open, .language-menu')
         )
           return
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
         event.preventDefault()
         move(event.key === 'ArrowLeft' ? -1 : 1)
       }}
@@ -99,7 +100,7 @@ export default function CaseDialog({ project, close }: { project: Project; close
           }
         }}
       >
-        <div className="case-visual" data-phone={index === 3}>
+        <div className="case-visual" data-phone={highlightPhone}>
           <img className="case-wide" src={base + '.jpg'} width="1280" height="800" alt="" />
           <img className="case-phone" src={base + '-mobile.jpg'} width="585" height="1266" alt="" />
           <button
@@ -115,7 +116,9 @@ export default function CaseDialog({ project, close }: { project: Project; close
               if (preview) exitPreview()
               else
                 setPreview(
-                  index === 3 || window.matchMedia('(orientation: portrait)').matches ? 'mobile' : 'desktop',
+                  highlightPhone || window.matchMedia('(orientation: portrait)').matches
+                    ? 'mobile'
+                    : 'desktop',
                 )
             }}
           >
@@ -171,12 +174,11 @@ export default function CaseDialog({ project, close }: { project: Project; close
               {hero.ctaPrimary}
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            {next && (
-              <a href={caseUrl(currentLanguage, next).pathname} aria-label={cases.next + ' · ' + next.name}>
-                {cases.next}
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            )}
+
+            <a href={caseUrl(currentLanguage, next).pathname} aria-label={cases.next + ' · ' + next.name}>
+              {cases.next}
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
         <div className="case-controls">

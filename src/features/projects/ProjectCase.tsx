@@ -3,13 +3,13 @@ import { content } from '../../i18n/content.ts'
 import { languages } from '../../i18n/languages.ts'
 import { languageUrl, profile } from '../../i18n/profile.ts'
 import type { LanguageCode } from '../../shared/types.ts'
-import { caseUrl, projects as catalog, type Project } from './catalog.ts'
+import { caseUrl, nextProject, type Project } from './catalog.ts'
 
 export default function ProjectCase({ language, project }: { language: LanguageCode; project: Project }) {
   const { cases, caseDetails, projects, nav, principles } = content[language]
   const [challenge, solution] = cases[project.id]
   const detail = caseDetails[project.id]
-  const next = catalog[(catalog.indexOf(project) + 1) % catalog.length]
+  const next = nextProject(project)
   const home = languageUrl(language).pathname
   return (
     <main className="case-page">
@@ -99,15 +99,14 @@ export default function ProjectCase({ language, project }: { language: LanguageC
           {principles.cta}
           <ArrowUpRight aria-hidden="true" size={18} />
         </a>
-        {next && (
-          <a href={caseUrl(language, next).pathname}>
-            <span>
-              <small>{cases.next}</small>
-              {next.name}
-            </span>
-            <ArrowUpRight aria-hidden="true" size={18} />
-          </a>
-        )}
+
+        <a href={caseUrl(language, next).pathname}>
+          <span>
+            <small>{cases.next}</small>
+            {next.name}
+          </span>
+          <ArrowUpRight aria-hidden="true" size={18} />
+        </a>
       </footer>
     </main>
   )

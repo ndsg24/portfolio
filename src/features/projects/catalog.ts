@@ -21,6 +21,11 @@ export const projects = [
 
 export type Project = (typeof projects)[number]
 
+export function nextProject(project: Project) {
+  const index = projects.findIndex(({ id }) => id === project.id)
+  return projects[index + 1] ?? projects[0]
+}
+
 export function caseUrl(code: LanguageCode, project: Project) {
   return new URL('projects/' + project.id + '/', languageUrl(code))
 }
@@ -28,5 +33,6 @@ export const casePages = projects.flatMap((project) =>
   languages.map(({ code }) => ({ project, language: code, path: caseUrl(code, project).pathname })),
 )
 export function findCase(path: string) {
-  return casePages.find((item) => item.path === path.replace(/index\.html$/, ''))
+  const pathname = path.replace(/index\.html$/, '')
+  return casePages.find((item) => item.path === pathname)
 }

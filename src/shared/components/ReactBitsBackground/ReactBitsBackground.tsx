@@ -161,7 +161,7 @@ export default function ReactBitsBackground({
           gl.uniform1f(locations.nightTime, nightTime)
         }
         gl.drawArrays(gl.TRIANGLES, 0, 3)
-        canvas.dataset.ready = 'true'
+        canvas.dataset.ready ??= 'true'
       }
       if (moving) frame = requestAnimationFrame(draw)
     }

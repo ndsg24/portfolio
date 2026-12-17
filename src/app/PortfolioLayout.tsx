@@ -65,7 +65,7 @@ export default function PortfolioLayout() {
           <Hero />
           <Projects caseOpen={!!project} />
           <Experience />
-          <Services language={currentLanguage} />
+          <Services language={currentLanguage} caseOpen={!!project} />
           <div className="bruma-sections">
             <div className="bruma-backdrop" aria-hidden="true">
               <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />

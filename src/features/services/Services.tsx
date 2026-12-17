@@ -5,7 +5,7 @@ import type { LanguageCode } from '../../shared/types'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
 import { caseUrl, projects } from '../projects/catalog'
 
-export function Services({ language }: { language: LanguageCode }) {
+export function Services({ language, caseOpen = false }: { language: LanguageCode; caseOpen?: boolean }) {
   const { services, nav } = content[language]
   const [active, setActive] = useState(0)
   const { offers } = services
@@ -22,7 +22,7 @@ export function Services({ language }: { language: LanguageCode }) {
   return (
     <section id="services" className="services-section" aria-labelledby="services-title" tabIndex={-1}>
       <div className="services-stage">
-        <ReactBitsBackground effect="filaments" speed={0.55} />
+        <ReactBitsBackground effect="filaments" speed={0.55} paused={caseOpen} />
         <header className="services-header">
           <h2 id="services-title">{nav.services}</h2>
         </header>

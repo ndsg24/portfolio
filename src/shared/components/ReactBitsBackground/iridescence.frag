@@ -9,6 +9,17 @@ out vec4 fragColor;
 
 void main() {
   vec2 st = gl_FragCoord.xy / uResolution;
+#ifdef RIBBONS
+  bool portrait = uResolution.x < uResolution.y;
+  float fadeEnd = portrait ? 0.19 : 0.32;
+  vec3 base = mix(vec3(0.025, 0.028, 0.052), vec3(0.963, 0.965, 0.98), uLight);
+  float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) - 0.5;
+  // Above the ribbons only the static grain is visible. Leave a derivative margin for fwidth.
+  if (st.y > fadeEnd + 2.0 / uResolution.y) {
+    fragColor = vec4(base + grain * 0.028, 1.0);
+    return;
+  }
+#endif
   vec2 uv = (st - 0.5) * uResolution / max(uResolution.x, uResolution.y);
   uv = mat2(0.95, -0.31, 0.31, 0.95) * uv * 1.65 + vec2(0.18, -0.32);
   float phase = -0.5 * uTime;
@@ -25,7 +36,6 @@ void main() {
 #ifdef RIBBONS
   // Sweep the Iridescence field across a fan of thin, reflective ribbons.
   float t = uTime - 8.0;
-  bool portrait = uResolution.x < uResolution.y;
   float x = st.x;
   float bend = 0.032 * sin(5.0 * x - t) + 0.025 * (film.g - film.r);
   float axis = 0.07 + 0.28 * pow(abs(x - 0.45), 2.0) + bend;
@@ -34,21 +44,19 @@ void main() {
   float spread = 0.07 + 0.19 * sqrt(twist * twist + 0.006);
   float v = (st.y - axis) / (spread * (portrait ? 0.52 : 0.85));
   float edge = smoothstep(0.0, 0.9, abs(v));
-  float visible = 1.0 - smoothstep(0.09, portrait ? 0.19 : 0.32, st.y);
+  float visible = 1.0 - smoothstep(0.09, fadeEnd, st.y);
   float band = (v + 0.17 * v * v + 0.13 * film.r) * 9.0;
   float fresnel = fract(band);
   float aa = clamp(fwidth(band), 0.008, 0.48);
   float glint = (1.0 - smoothstep(0.02, 0.06 + aa, abs(fresnel - 0.5))) * (1.0 - aa);
   float wave = exp(-abs(v) * 1.65) * (0.48 + 0.52 * fold);
   float glow = exp(-abs(v) * 0.65);
-  vec3 base = mix(vec3(0.025, 0.028, 0.052), vec3(0.963, 0.965, 0.98), uLight);
   vec3 blue = vec3(0.18, 0.23, 0.95);
   vec3 tint = mix(blue, vec3(0.63, 0.31, 0.99), smoothstep(-0.5, 0.65, v + film.r - 0.6));
   vec3 rim = mix(vec3(0.46, 0.88, 1.0), vec3(0.94, 0.84, 1.0), fold);
   vec3 sheen = mix(tint, rim, glint * 0.85 + 0.15 * fresnel);
   float intensity = 0.15 * glow + 0.56 * wave + (1.0 - edge) * (0.4 * glint + 0.19 * fresnel);
   vec3 color = mix(base, sheen, visible * clamp(intensity, 0.0, 1.0));
-  float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) - 0.5;
   fragColor = vec4(color + grain * 0.028, 1.0);
 #elif defined(CHROME)
   // Glancing highlights along the folds, with a subtle grain like the cover.
