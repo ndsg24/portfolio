@@ -14,8 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "commitlint": "commitlint",
-    "test:unit": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:unit": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:unit"
   },
@@ -32,28 +32,37 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
+    "@jest/globals": "30.5.2",
     "@playwright/test": "1.66.0",
+    "@swc/core": "1.16.31",
+    "@swc/jest": "0.2.39",
     "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "22.20.8",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitest/coverage-v8": "4.1.12",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.3",
     "globals": "17.7.0",
     "husky": "9.1.7",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
     "jiti": "2.7.0",
-    "jsdom": "29.1.1",
     "prettier": "3.10.2",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "vite": "8.4.4",
-    "vitest": "4.1.12"
+    "vite": "8.4.4"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "test-exclude": {
+      "minimatch": "11.0.13"
+    }
   }
 }

@@ -1,0 +1,65 @@
+import type { TranslationResource } from '../../src/i18n/i18n.types'
+import { readFileSync } from 'node:fs'
+import { expect, it } from '@jest/globals'
+import { discoveryFiles, renderPage } from '../../scripts/portfolioPages'
+import { content } from '../../src/i18n/content'
+import { languageUrl } from '../../src/i18n/profile'
+import { navigationItems } from '../../src/features/navigation/navigation'
+import { stackLayerOrder } from '../../src/features/stack/stack.types'
+
+const codes = ['es', 'en', 'pt'] as const
+const template = readFileSync('index.html', 'utf8')
+
+it.each(codes)('Should build unique share metadata and structured data in %s', (code) => {
+  const doc = new DOMParser().parseFromString(renderPage(template, code), 'text/html')
+  expect(doc.documentElement.lang).toBe(code)
+  expect(doc.querySelectorAll('meta[property="og:image:alt"]')).toHaveLength(1)
+  expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(languageUrl(code).href)
+  const json: unknown = JSON.parse(
+    doc.querySelector('script[type="application/ld+json"]')?.textContent ?? 'null',
+  )
+  expect(json).toMatchObject({
+    '@type': 'ProfilePage',
+    inLanguage: code,
+    mainEntity: { name: 'Daniel Silva' },
+  })
+  expect(json).toHaveProperty('mainEntity.knowsAbout', expect.arrayContaining(['React', 'NestJS']))
+})
+
+it.each(codes)(
+  'Should keep anchors, roles, principles and stack accessible without scripts in %s',
+  (code) => {
+    const doc = new DOMParser().parseFromString(renderPage(template, code), 'text/html')
+    const ids = Array.from(doc.querySelectorAll('[id]'), (el) => el.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const { href } of navigationItems) expect(doc.querySelector(href)).not.toBeNull()
+    const copy: TranslationResource = content[code]
+    expect(doc.querySelector('#home mark')?.textContent).toBeTruthy()
+    expect(doc.querySelectorAll('#principles li')).toHaveLength(copy.principles.items.length)
+    expect(doc.querySelector('#contact a')?.getAttribute('href')).toMatch(/^https:\/\/www.linkedin.com\//)
+    const stages = copy.roles.flatMap((role) => role.stages)
+    expect(stages.map((stage) => stage.id)).toEqual(
+      content.es.roles.flatMap((role) => role.stages.map((stage) => stage.id)),
+    )
+    for (const stage of stages) {
+      expect(stage.contributions.length).toBeGreaterThan(0)
+      for (const line of stage.contributions)
+        expect(doc.getElementById(stage.id)?.textContent).toContain(line)
+    }
+    expect(copy.stack.groups.map((group) => group.id).sort()).toEqual([...stackLayerOrder].sort())
+    for (const group of copy.stack.groups)
+      for (const item of group.items) expect(doc.querySelector('#stack')?.textContent).toContain(item)
+  },
+)
+
+it('Should publish all translations in crawler discovery files', () => {
+  const files = discoveryFiles()
+  expect(files['robots.txt']).toContain('Sitemap: https://danisilva.dev/sitemap.xml')
+  const xml = new DOMParser().parseFromString(files['sitemap.xml'], 'application/xml')
+  expect(xml.querySelectorAll('url')).toHaveLength(3)
+  for (const code of codes) {
+    const href = languageUrl(code).href
+    expect(files['llms.txt']).toContain('(' + href + ')')
+    expect(xml.querySelectorAll('[hreflang="' + code + '"][href="' + href + '"]')).toHaveLength(3)
+  }
+})
