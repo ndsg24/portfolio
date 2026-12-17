@@ -54,7 +54,8 @@ float ridge(float x) {
 vec3 landscape(vec2 uv, vec3 sky, float flow) {
   float mobile = 1.0 - step(uResolution.y, uResolution.x);
   float x = uv.x;
-  float y = (uv.y - 0.12) / mix(1.0, 0.37, mobile);
+  float foothills = mix(0.12, 0.09, mobile);
+  float y = (uv.y - foothills) / mix(1.0, 0.37, mobile);
   float summit = max(0.0, 1.0 - abs(x - 0.77) * 3.8);
   float east = mix(smoothstep(0.26, 0.86, x), 1.0, mobile);
   vec3 base = mix(vec3(0.034, 0.048, 0.096), vec3(0.975, 0.978, 0.987), uLight);
@@ -64,17 +65,9 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   float glow = exp(-abs(y - 0.34 - flow * 0.1) * 4.0) * east;
   vec3 color = mix(base, sky, 0.22 + 0.65 * east);
   color = mix(color, haze, 0.86 * glow);
-  float t = uTime - 8.0;
-  float aspect = uResolution.x / uResolution.y;
-  float width = mix(0.382, min(0.80, 0.48 / aspect), mobile);
-  vec2 size = vec2(width, min(width * aspect / 3.64, mix(0.24, 0.112, mobile)));
-  vec2 center = mix(vec2(0.760, 0.667), vec2(0.523, 0.315), mobile);
-  center.x += 0.011 * sin(t * 1.4);
-  vec2 letters = (uv - center) / size * vec2(3.64, 1.0) + vec2(1.82, 0.0);
-  float watermark = chile(letters) * smoothstep(-0.94, 0.52, letters.y);
-  color = mix(color, mix(vec3(0.93, 0.95, 1.0), vec3(0.12, 0.10, 0.32), uLight), watermark * 0.34);
 
   // Each star has a fixed home and its own phase, rate and small orbit.
+  float t = uTime - 8.0;
   vec2 stars = gl_FragCoord.xy / 25.0;
   float seed = hash(floor(stars));
   float phase = seed * 241.0 + t * (5.0 + 8.0 * fract(seed * 37.0));
@@ -100,7 +93,19 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   color = mix(color, rock, 1.0 - smoothstep(peak, peak + 0.002, y));
   color = mix(color, mix(base, shade, 0.34), 1.0 - smoothstep(nearRidge, nearRidge + 0.002, y));
   float clearArea = (0.16 + east * 0.84) * smoothstep(0.0, 0.23, y);
-  return mix(base, color, clearArea * (1.0 - mobile * smoothstep(0.47, 0.83, y)));
+  color = mix(base, color, clearArea * (1.0 - mobile * smoothstep(0.47, 0.83, y)));
+
+  // Anchor the baseline just below the summit. Keep the moving sky out of the letters.
+  float aspect = uResolution.x / uResolution.y;
+  float width = mix(0.368, min(0.78, 0.41 / aspect), mobile);
+  vec2 size = vec2(width, min(width * aspect / 3.64, mix(0.21, 0.085, mobile)));
+  vec2 baseline = vec2(mix(0.760, 0.503, mobile), foothills + mix(0.5, 0.178, mobile));
+  vec2 letters = (uv - baseline) / size * vec2(3.64, 1.0) + vec2(1.82, -0.5);
+  float horizon = max(peak, max(farRidge, nearRidge));
+  float watermark = chile(letters) * smoothstep(horizon, horizon + 0.002, y);
+  vec3 ink = mix(vec3(0.49, 0.51, 0.64), vec3(0.49, 0.47, 0.62), uLight);
+  ink += mix(0.10, -0.06, uLight) * letters.y + mobile * mix(0.16, -0.12, uLight);
+  return mix(color, ink, watermark);
 }
 #endif
 
