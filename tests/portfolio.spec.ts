@@ -1,0 +1,82 @@
+import { expect, test } from '@playwright/test'
+import headers from '../scripts/securityHeaders.json' with { type: 'json' }
+import { languages } from '../src/i18n/languages'
+import { languageUrl, profile } from '../src/i18n/profile'
+
+test('sitemap lists only canonical translations with reciprocal links', async ({ page }) => {
+  await page.goto('/sitemap.xml')
+  const records = await page.evaluate(() => Array.from(document.getElementsByTagNameNS(
+    'http://www.sitemaps.org/schemas/sitemap/0.9', 'url',
+  ), entry => ({
+    url: entry.querySelector('loc')?.textContent,
+    links: Array.from(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'),
+      link => [link.getAttribute('hreflang'), link.getAttribute('href')]),
+  })))
+  const translations = languages.map(({ code }) => [code, languageUrl(code).href])
+  expect(records.map(record => record.url)).toEqual(translations.map(([, url]) => url))
+  for (const record of records) expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
+})
+
+test.describe('initial HTML without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+  for (const { code } of languages) {
+    test(code, async ({ page }) => {
+      const url = languageUrl(code)
+      const response = await page.goto(url.pathname)
+      for (const [key, value] of Object.entries(headers)) expect(await response?.headerValue(key)).toBe(value)
+      await expect(page.locator('html')).toHaveAttribute('lang', code)
+      await expect(page.locator('h1')).toHaveText(profile.name)
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url.href)
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url.href)
+      for (const { code: other } of languages) {
+        await expect(page.locator('link[hreflang=' + other + ']')).toHaveAttribute('href', languageUrl(other).href)
+      }
+      const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? 'null')
+      expect(json).toMatchObject({ '@type': 'ProfilePage', inLanguage: code, url: url.href,
+        mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] } })
+      await expect(page.locator('#work')).toContainText('NestJS')
+      await expect(page.locator('#stack')).toContainText('React')
+      await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
+    })
+  }
+})
+
+test('localized navigation, theme and lazy modules under CSP', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  await page.goto('/?lang=es&paleta=invalid')
+  await expect(page.locator('html')).not.toHaveAttribute('data-wave')
+  await page.locator('.language-current:visible').first().click()
+  await page.locator('a[lang=en]:visible').first().click()
+  await expect(page).toHaveURL(/\/en\//)
+  await page.getByRole('radio').first().click()
+  await page.goto('/pt/#stack')
+  await expect(page.locator('.stack-layout')).toBeVisible()
+  await expect(page.locator('.contact-primary')).toHaveAttribute('href', profile.linkedIn)
+  expect(errors).toEqual([])
+})
+
+test('invalid preferences cannot redirect outside the portfolio', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new Error('Unavailable') } })
+  })
+  await page.goto('/?lang=invalid#unknown')
+  await expect(page.locator('.site-shell')).toBeVisible()
+  await expect(page).toHaveURL('http://127.0.0.1:4173/en/#unknown')
+})
+
+test('a failed contact chunk restores the static document', async ({ page }) => {
+  await page.route('**/assets/Contact-*.js', route => route.abort())
+  await page.goto('/es/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
+  await expect(page.locator('.profile-document #contact a').first()).toHaveAttribute('href', profile.linkedIn)
+})
+
+test('mobile entry keeps historical language and section links', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?lang=pt#contact')
+  await expect(page).toHaveURL(/\/pt\/#contact$/)
+  await expect(page.locator('.contact-primary')).toBeInViewport()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})

@@ -1,6 +1,6 @@
-import type { CompanyId } from './experience.types'
+import type { CompanyId } from './experience.types.ts'
 
-import { siteUrl } from '../../i18n/profile'
+import { siteUrl } from '../../i18n/profile.ts'
 
 const logoBasePath = `${siteUrl.pathname}logos/companies/`
 const cleanLogoBasePath = `${logoBasePath}clean/`

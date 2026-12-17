@@ -57,6 +57,10 @@ export function useInitialHashNavigation(
       subtree: true,
     });
 
-    return () => observer.disconnect();
+    const timeout = window.setTimeout(() => observer.disconnect(), 5000);
+    return () => {
+      window.clearTimeout(timeout);
+      observer.disconnect();
+    };
   }, [setActiveSection]);
 }

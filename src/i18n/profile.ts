@@ -1,5 +1,5 @@
-import type { LanguageCode } from '../shared/types'
-import { isLanguageCode } from './languages'
+import type { LanguageCode } from '../shared/types.ts'
+import { isLanguageCode } from './languages.ts'
 
 export const siteUrl = new URL('https://danisilva.dev/')
 export const profile = {

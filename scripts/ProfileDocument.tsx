@@ -1,11 +1,11 @@
-import { content } from '../src/i18n/content'
-import { companyMarks } from '../src/features/experience/companyMarks'
-import type { LanguageCode } from '../src/shared/types'
-import type { TranslationResource } from '../src/i18n/i18n.types'
-import { stackLayerOrder } from '../src/features/stack/stack.types'
-import { languages } from '../src/i18n/languages'
-import { languageUrl, profile, siteUrl } from '../src/i18n/profile'
-import HeroIntro from '../src/features/hero/HeroIntro'
+import { content } from '../src/i18n/content.ts'
+import { companyMarks } from '../src/features/experience/companyMarks.ts'
+import type { LanguageCode } from '../src/shared/types.ts'
+import type { TranslationResource } from '../src/i18n/i18n.types.ts'
+import { stackLayerOrder } from '../src/features/stack/stack.types.ts'
+import { languages } from '../src/i18n/languages.ts'
+import { languageUrl, profile, siteUrl } from '../src/i18n/profile.ts'
+import HeroIntro from '../src/features/hero/HeroIntro.tsx'
 
 // A readable document for the first response, also usable if the interactive bundle never loads.
 export default function ProfileDocument({ language }: { language: LanguageCode }) {
