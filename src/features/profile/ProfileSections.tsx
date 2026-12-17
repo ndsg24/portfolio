@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import { content } from '../../i18n/content.ts'
 import type { LanguageCode } from '../../shared/types.ts'
@@ -28,7 +28,12 @@ export function ResumeLink({ language }: Props) {
   )
 }
 
-export function About({ language, children }: Props & { children?: ReactNode }) {
+type AboutProps = Props & {
+  children?: ReactNode
+  Paragraph?: 'p' | ComponentType<{ children: string; className?: string }>
+}
+
+export function About({ language, children, Paragraph = 'p' }: AboutProps) {
   const { about, nav, hero } = content[language]
   return (
     <section id="about" className="profile-section" aria-labelledby="about-title" tabIndex={-1}>
@@ -41,8 +46,8 @@ export function About({ language, children }: Props & { children?: ReactNode }) 
               <span className="about-location">Chile</span>
             </div>
             <h2 id="about-title">{about.lead}</h2>
-            <p>{about.bio}</p>
-            <p className="about-approach">{about.approach}</p>
+            <Paragraph>{about.bio}</Paragraph>
+            <Paragraph className="about-approach">{about.approach}</Paragraph>
             <div className="about-actions">
               <ResumeLink language={language} />
               <a className="about-contact" href="#contact">

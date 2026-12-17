@@ -9,6 +9,7 @@ import Experience from '../features/experience/Experience'
 import Projects from '../features/projects/Projects'
 import Principles from '../features/principles/Principles'
 import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
+import BlurText from '../shared/components/BlurText/BlurText'
 import ScrollProgress from '../features/navigation/ScrollProgress'
 import LazySectionFallback from '../shared/components/LazySectionFallback/LazySectionFallback'
 import NavigationProvider from '../features/navigation/NavigationProvider'
@@ -74,7 +75,7 @@ export default function PortfolioLayout() {
               </Suspense>
             </section>
           </div>
-          <About language={currentLanguage}>
+          <About language={currentLanguage} Paragraph={BlurText}>
             <ReactBitsBackground effect="andes" speed={0.5} />
           </About>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>

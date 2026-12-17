@@ -1,0 +1,33 @@
+@media (prefers-reduced-motion: no-preference) {
+  .blur-text[data-visible='false'] {
+    opacity: 0;
+  }
+
+  .blur-text span {
+    display: inline-block;
+  }
+
+  .blur-text[data-visible='true'] span {
+    animation: word-focus 420ms ease-out backwards;
+  }
+}
+
+@keyframes word-focus {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.35em);
+  }
+
+  55% {
+    opacity: 0.85;
+    filter: blur(1px);
+    transform: translateY(-0.035em);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}

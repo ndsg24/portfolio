@@ -297,3 +297,20 @@ test('Should offer the CV and link to experience and contact from the mobile bio
   await section.getByRole('link', { name: 'Hablemos' }).click()
   await expect(page.locator('#contact')).toBeInViewport()
 })
+
+test('Should stagger the biography and show it immediately with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/es/#about')
+  const paragraphs = page.locator('#about .blur-text')
+  await expect(paragraphs).toHaveCount(2)
+  const words = paragraphs.locator('span')
+  await expect(words.last()).toHaveCSS('animation-name', 'word-focus')
+  const delays = await words.evaluateAll((nodes) =>
+    nodes.map((node) => parseFloat(getComputedStyle(node).animationDelay)),
+  )
+  expect(delays.at(-1)).toBeGreaterThan(delays[0] ?? 0)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(words.last()).toHaveCSS('animation-name', 'none')
+  await expect(words.last()).toHaveCSS('opacity', '1')
+  await expect(words.last()).toHaveCSS('filter', 'none')
+})

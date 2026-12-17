@@ -109,6 +109,8 @@
 }
 
 .about-story > .about-approach {
+  --blur-delay: 320ms;
+
   margin-top: 0.8em;
   color: var(--soft);
 }
