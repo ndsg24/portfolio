@@ -8,9 +8,9 @@ import { seoContent } from '../src/i18n/seo'
 import type { LanguageCode } from '../src/shared/types'
 
 function profileHead(language: LanguageCode) {
-  const { title, description, locale } = seoContent[language]
+  const { title, description, shareTitle, shareDescription, locale } = seoContent[language]
   const url = languageUrl(language).href
-  const image = new URL('og-image.png', siteUrl).href
+  const image = new URL('daniel-silva-social.jpg', siteUrl).href
   const data = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -35,20 +35,20 @@ function profileHead(language: LanguageCode) {
     <link rel="alternate" hrefLang="x-default" href={languageUrl(defaultLanguage).href} />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={locale} />
     {languages.filter(item => item.code !== language).map(({ code }) =>
       <meta key={code} property="og:locale:alternate" content={seoContent[code].locale} />)}
     <meta property="og:image" content={image} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={profile.name + ' · ' + profile.role} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={profile.name + ' · ' + profile.role} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
