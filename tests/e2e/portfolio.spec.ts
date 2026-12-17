@@ -264,9 +264,15 @@ test('Should keep the section rail clickable between markers and activate focuse
   await page.keyboard.press('Enter')
   await expect(links.last()).toHaveAttribute('aria-current', 'location')
   await expect(page.locator('#contact')).toBeInViewport()
+  const pointer = rail.locator('.section-rail-line')
+  await expect(pointer).toHaveAttribute('data-number', '08')
+  expect(await pointer.evaluate((element) => getComputedStyle(element, '::before').content)).toBe('"08"')
+  expect(await pointer.boundingBox()).toEqual(await links.last().boundingBox())
   await first.hover()
   await first.locator('.section-rail-label').click()
   await expect(first).toHaveAttribute('aria-current', 'location')
+  await expect(pointer).toHaveAttribute('data-number', '01')
+  expect(await pointer.boundingBox()).toEqual(await first.boundingBox())
 })
 
 test('Should filter accidental trackpad input and keep the arrow keys aligned with the section rail', async ({
