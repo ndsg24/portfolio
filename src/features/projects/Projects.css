@@ -305,7 +305,7 @@
   }
 }
 
-@media (orientation: landscape) and (height <= 585px) {
+@media (orientation: landscape) and (height <= 585px) and (width < 80rem) {
   .projects-section {
     padding-block: 78px 10px;
   }
@@ -358,10 +358,47 @@
   min-height: 44px;
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .projects-section {
+    padding-inline: var(--page-gutter);
+    padding-block: max(88px, 13dvh) 6dvh;
+  }
+
+  .projects-layout {
+    width: 100%;
+  }
+
+  .project-detail {
+    padding-block: 4dvh;
+  }
+
+  .project-cover {
+    width: min(96%, 83dvh);
+    perspective: 128dvh;
+  }
+
+  .project-copy h3 {
+    font-size: clamp(5rem, 12.7dvh, 11rem);
+  }
+
+  .project-copy p {
+    font-size: var(--wide-body);
+  }
+
+  .project-links a {
+    font-size: var(--wide-action);
+  }
+
+  .project-controls,
+  .projects-picker {
+    gap: 3dvh;
+  }
+}
+
 .case-page {
   max-width: 1600px;
   margin: auto;
-  padding: 0 var(--page-gutter) 4rem;
+  padding: 0 min(var(--page-gutter), 72px) 4rem;
 }
 
 .case-page header,
@@ -399,7 +436,7 @@
 .case-page article {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  gap: clamp(48px, 7vw, 140px) 5vw;
+  gap: clamp(48px, 7vw, 140px) min(5vw, 96px);
   margin-block: clamp(40px, 6vw, 100px);
 }
 

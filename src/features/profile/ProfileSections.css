@@ -157,6 +157,55 @@
   filter: brightness(0);
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .site-shell .profile-inner {
+    max-width: none;
+    gap: 4dvh;
+    padding-block: max(86px, 12dvh) 5dvh;
+  }
+
+  .about-story {
+    max-width: 48%;
+  }
+
+  .about-story h2 {
+    font-size: min(15dvh, 12.5rem);
+  }
+
+  .about-story > p {
+    font-size: var(--wide-body);
+  }
+
+  .about-actions a {
+    font-size: var(--wide-action);
+  }
+
+  .about-brands img {
+    width: min(15dvh, 12rem);
+    height: min(6.6dvh, 6rem);
+  }
+
+  @media (height <= 650px) {
+    .site-shell .profile-inner {
+      gap: 2dvh;
+      padding-bottom: 2dvh;
+    }
+
+    .about-story h2 {
+      margin-block: 1.6dvh;
+    }
+
+    .about-story > p {
+      max-width: 64ch;
+      font-size: 1rem;
+    }
+
+    .about-actions {
+      margin-top: 2dvh;
+    }
+  }
+}
+
 @media (width <= 940px) {
   .site-shell .profile-inner {
     padding-right: 40px;

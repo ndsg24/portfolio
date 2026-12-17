@@ -163,6 +163,34 @@
   font-weight: inherit;
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .contact-reveal {
+    gap: 2dvh;
+    padding-block: 3dvh;
+  }
+
+  .contact-heading h2 {
+    font-size: min(17dvh, 14rem);
+  }
+
+  .contact-heading:lang(pt) h2 {
+    font-size: min(11dvh, 9rem);
+  }
+
+  .contact-copy {
+    font-size: var(--wide-body);
+    max-width: min(45ch, 44%);
+  }
+
+  .contact-email a {
+    font-size: clamp(1.375rem, 3dvh, 2.5rem);
+  }
+
+  .contact-actions a {
+    font-size: var(--wide-action);
+  }
+}
+
 @media (width <= 760px), (aspect-ratio < 1) {
   .contact-invitation {
     align-self: start;

@@ -331,6 +331,51 @@
   }
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .services-stage {
+    width: 100%;
+    padding-block: max(86px, 12dvh) 6dvh;
+  }
+
+  .services-feature {
+    gap: 3dvh;
+    padding-block: 3dvh;
+  }
+
+  .service-reveal h3 {
+    font-size: min(13dvh, 11rem);
+  }
+
+  .service-reveal p {
+    font-size: var(--wide-body);
+    margin-block: 3dvh 4dvh;
+  }
+
+  .services-actions a,
+  .services-switch {
+    font-size: var(--wide-action);
+  }
+
+  .services-picker label {
+    font-size: clamp(1.25rem, 2.9dvh, 2.375rem);
+    gap: 1.5dvh;
+  }
+
+  .services-questions {
+    width: min(100%, 62rem);
+    padding-block: 3dvh;
+  }
+
+  .services-questions h3 {
+    font-size: min(8dvh, 5.6rem);
+  }
+
+  .services-questions summary {
+    font-size: var(--wide-body);
+    padding-block: 1.8dvh;
+  }
+}
+
 @media (width <= 1050px) {
   .services-picker label {
     flex-direction: column;

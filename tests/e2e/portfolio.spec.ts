@@ -150,6 +150,52 @@ test('Should keep navigation clear of the name and actions in portrait mode', as
   await expect(page.locator('.section-rail a[href="#work"]')).toHaveAttribute('aria-current', 'location')
 })
 
+test('Should align ultrawide sections with the header and keep their controls in view', async ({ page }) => {
+  for (const [width, height, language] of [
+    [1280, 540, 'pt'],
+    [1536, 648, 'en'],
+    [2560, 1080, 'es'],
+    [5120, 1440, 'pt'],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/' + language + '/#contact')
+    await expect(page.locator('.footer')).toBeInViewport()
+    await page.evaluate(() => document.fonts.ready)
+    const layout = await page.evaluate(() => {
+      const brand = document.querySelector('.brand')
+      if (!brand) throw new Error('Missing header logo')
+      const left = brand.getBoundingClientRect().left
+      return [
+        '.projects-layout',
+        '.services-header',
+        '.principles-layout',
+        '.about-story',
+        '.contact-reveal',
+      ].map((selector) => {
+        const content = document.querySelector(selector)
+        const section = content?.closest('section')
+        if (!content || !section) throw new Error('Missing section for ' + selector)
+        return {
+          selector,
+          offset: Math.abs(content.getBoundingClientRect().left - left),
+          overflow: Math.max(
+            section.scrollWidth - section.clientWidth,
+            section.scrollHeight - section.clientHeight,
+          ),
+        }
+      })
+    })
+    for (const { selector, offset, overflow } of layout) {
+      expect(offset, selector).toBeLessThan(1)
+      expect(overflow, selector).toBeLessThanOrEqual(1)
+    }
+    await page.locator('#services').scrollIntoViewIfNeeded()
+    await page.locator('.services-picker input').last().check()
+    await expect(page.locator('.services-actions')).toBeInViewport({ ratio: 0.99 })
+    await expect(page.locator('.services-header')).toBeInViewport({ ratio: 0.99 })
+  }
+})
+
 test('Should select project destinations by keyboard', async ({ page }) => {
   await page.goto('/es/#projects')
   const section = page.locator('#projects')

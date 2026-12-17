@@ -21,6 +21,13 @@ float noise(vec2 p) {
              mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1)), fade.x), fade.y);
 }
 
+#if defined(ANDES) || defined(ORBIT)
+// Extend the scenery beyond the central composition instead of stretching its landmarks.
+vec2 sceneSize() {
+  return vec2(min(uResolution.x, 1.85 * uResolution.y), uResolution.y);
+}
+#endif
+
 #ifdef ANDES
 uniform float uNightTime;
 
@@ -34,9 +41,9 @@ vec3 shootingStar(vec2 uv, float mobile) {
   // On portrait screens the open sky is between the lettering and the foothills.
   vec2 start = mix(vec2(0.93 - 0.12 * seed, 0.91), vec2(0.60 - 0.08 * seed, 0.25), mobile);
   vec2 end = mix(vec2(0.53, 0.765 + 0.05 * seed), vec2(0.07, 0.175 + 0.035 * seed), mobile);
-  vec2 path = (end - start) * uResolution;
+  vec2 path = (end - start) * sceneSize();
   vec2 head = mix(start, end, age / 1.25);
-  vec2 delta = (uv - head) * uResolution;
+  vec2 delta = (uv - head) * sceneSize();
   vec2 axis = normalize(path);
   float behind = -dot(delta, axis);
   float across = abs(dot(delta, vec2(-axis.y, axis.x)));
@@ -91,7 +98,7 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   vec3 color = mix(base, sky, 0.22 + 0.65 * east);
   color = mix(color, haze, 0.86 * glow);
 
-  float aspect = uResolution.x / uResolution.y;
+  float aspect = sceneSize().x / uResolution.y;
   float t = uTime - 8.0;
   float sunlight = 0.0;
   if (uLight > 0.5) {
@@ -244,6 +251,9 @@ void main() {
   vec3 violet = mix(vec3(0.40, 0.29, 0.48), vec3(0.83, 0.75, 0.88), uLight);
   vec3 color = mix(blue, ink, smoothstep(-0.55, 0.01, band));
   color = mix(color, violet, smoothstep(-0.06, 0.55, band));
+#if defined(ANDES) || defined(ORBIT)
+  uv.x = 0.5 + (uv.x - 0.5) * uResolution.x / sceneSize().x;
+#endif
 #ifdef ANDES
   color = landscape(uv, color, flow);
 #endif

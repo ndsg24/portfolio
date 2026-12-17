@@ -50,6 +50,13 @@
   }
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  :root {
+    --wide-body: clamp(1.0625rem, 2.35dvh, 1.875rem);
+    --wide-action: clamp(1rem, 1.7dvh, 1.25rem);
+  }
+}
+
 :root:not([data-theme='light']) [data-surface='journey'] {
   color-scheme: dark;
 
