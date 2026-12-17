@@ -1,0 +1,65 @@
+name: Clean up Dependabot branches
+
+on:
+  pull_request_target:
+    types: [closed]
+  # Dependabot can close its own PRs with a read-only token.
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    if: >-
+      github.event_name != 'pull_request_target' ||
+      (github.actor != 'dependabot[bot]' &&
+       github.event.pull_request.user.login == 'dependabot[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       startsWith(github.event.pull_request.head.ref, 'dependabot/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Never check out or execute code from the pull request.
+      - name: Delete unchanged branches with closed Dependabot PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          owner="${repo%%/*}"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]]; then
+            branches="$HEAD_BRANCH"
+          else
+            branches=$(gh api --paginate "repos/$repo/branches?per_page=100" \
+              --jq '.[] | select(.protected == false) | .name | select(startswith("dependabot/"))')
+          fi
+
+          git init --quiet
+          while IFS= read -r branch; do
+            [[ "$branch" == dependabot/* ]] || continue
+            git check-ref-format "refs/heads/$branch"
+            prs=$(gh api --paginate --slurp --method GET "repos/$repo/pulls" \
+              -f state=all -f head="$owner:$branch" -f per_page=100)
+            sha=$(jq -r --arg repo "$repo" --arg branch "$branch" '
+              flatten | map(select(.head.repo.full_name == $repo and .head.ref == $branch))
+              | select(length > 0 and all(.state == "closed"))
+              | max_by(.number) | select(.user.login == "dependabot[bot]") | .head.sha
+            ' <<< "$prs")
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
+            [[ -z "$HEAD_SHA" || "$sha" == "$HEAD_SHA" ]] || continue
+
+            # A lease also protects a branch updated between the API check and push.
+            ref="refs/heads/$branch"
+            current=$(git -c 'credential.helper=!gh auth git-credential' ls-remote \
+              "https://github.com/$repo.git" "$ref")
+            [[ "${current%%[[:space:]]*}" == "$sha" ]] || continue
+            git -c 'credential.helper=!gh auth git-credential' push \
+              --force-with-lease="$ref:$sha" "https://github.com/$repo.git" ":$ref"
+          done <<< "$branches"
