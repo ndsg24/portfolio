@@ -14,6 +14,9 @@ const template = readFileSync('index.html', 'utf8')
 it.each(codes)('Should build unique share metadata and structured data in %s', (code) => {
   const doc = new DOMParser().parseFromString(renderPage(template, code), 'text/html')
   expect(doc.documentElement.lang).toBe(code)
+  const card = 'https://danisilva.dev/daniel-silva-andes.jpg'
+  expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(card)
+  expect(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(card)
   expect(doc.querySelectorAll('meta[property="og:image:alt"]')).toHaveLength(1)
   expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(languageUrl(code).href)
   const json: unknown = JSON.parse(
@@ -21,6 +24,7 @@ it.each(codes)('Should build unique share metadata and structured data in %s', (
   )
   expect(json).toMatchObject({
     '@type': 'ProfilePage',
+    primaryImageOfPage: { url: card, width: 1200, height: 630 },
     inLanguage: code,
     mainEntity: { name: 'Daniel Silva' },
   })
