@@ -5,7 +5,10 @@ import grainient from './grainient.frag?raw'
 import iridescence from './iridescence.frag?raw'
 import './ReactBitsBackground.css'
 
-const fragments = { iridescence, grainient, bruma }
+const fragments = {
+  iridescence, grainient, bruma,
+  chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),
+}
 
 // Adapted from React Bits by David Haz. Each fragment identifies its upstream effect.
 // The upstream license is included in public/react-bits-LICENSE.txt.

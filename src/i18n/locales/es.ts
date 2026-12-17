@@ -22,11 +22,9 @@ const es = {
   },
   projects: {
     legado: "Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.",
-    conceoutlet: "Demo de una tienda mayorista para consultar marcas, elegir ropa y calzado por volumen y hacer pedidos por WhatsApp.",
-    starters: "Seis plantillas para iniciar una API, un sitio web o una app móvil con una estructura de código y pruebas preparadas.",
+    conceoutlet: "Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.",
     site: "Visitar sitio",
     demo: "Ver demo",
-    source: "Ver en GitHub",
   },
   hero: {
     title: "Daniel Silva",

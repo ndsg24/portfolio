@@ -35,7 +35,10 @@ test.describe('initial HTML without JavaScript', () => {
       expect(json).toMatchObject({ '@type': 'ProfilePage', inLanguage: code, url: url.href,
         mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] } })
       await expect(page.locator('#work')).toContainText('NestJS')
-      await expect(page.locator('#projects article a')).toHaveCount(3)
+      const links = page.locator('#projects article a')
+      await expect(links).toHaveCount(2)
+      await expect(links.first()).toHaveAttribute('href', 'https://ndsg24.github.io/legado-banqueteria/')
+      await expect(links.last()).toHaveAttribute('href', 'https://ndsg24.github.io/conceoutlet/designs/modern/')
       await expect(page.locator('#stack')).toContainText('React')
       await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
     })
@@ -115,15 +118,16 @@ test('project gallery selects real destinations by keyboard', async ({ page }) =
   await expect(first).toBeChecked()
   await expect(destination).toHaveAttribute('href', 'https://ndsg24.github.io/legado-banqueteria/')
   await first.press('ArrowRight')
-  await expect(destination).toHaveAttribute('href', 'https://ndsg24.github.io/conceoutlet/')
+  await expect(destination).toHaveAttribute('href', 'https://ndsg24.github.io/conceoutlet/designs/modern/')
+  await expect(section.getByRole('radio')).toHaveCount(2)
   await page.keyboard.press('ArrowRight')
-  await expect(destination).toHaveAttribute('href', 'https://github.com/ndsg24/project-starters')
+  await expect(first).toBeChecked()
   await expect(destination).toHaveAttribute('rel', /noopener/)
 })
 
 test.describe('touch gallery', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
-  test('mobile menu opens the gallery and the thumbnail changes the project', async ({ page }) => {
+  test('mobile menu opens the gallery and the selector changes the project', async ({ page }) => {
     await page.goto('/pt/')
     await page.locator('.menu-toggle').tap()
     await page.locator('.mobile-menu a[href="#projects"]').tap()
@@ -131,6 +135,7 @@ test.describe('touch gallery', () => {
     await expect(section).toBeInViewport()
     await section.getByRole('radio', { name: 'ConceOutlet' }).tap()
     await expect(section.getByRole('link')).toHaveAccessibleName('ConceOutlet · Ver demo')
+    await expect(section.locator('.project-phone')).toHaveAttribute('src', /conceoutlet-mobile\.jpg$/)
     await expect(section.locator('.project-action')).toBeInViewport({ ratio: 1 })
   })
 })

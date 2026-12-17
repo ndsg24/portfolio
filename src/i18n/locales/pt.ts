@@ -22,11 +22,9 @@ const pt = {
   },
   projects: {
     legado: "Confira o cardápio de um buffet familiar em Concepción, escolha uma mesa e peça um orçamento para seu evento.",
-    conceoutlet: "Demonstração de uma loja de atacado para explorar marcas, escolher roupas e calçados e fazer pedidos pelo WhatsApp.",
-    starters: "Seis modelos para iniciar uma API, um site ou um aplicativo com estrutura de código e testes prontos.",
+    conceoutlet: "Proposta de loja de roupas e calçados no atacado com catálogo por marca e pedidos pelo WhatsApp.",
     site: "Visitar site",
     demo: "Ver demo",
-    source: "Ver no GitHub",
   },
   hero: {
     title: "Daniel Silva",
