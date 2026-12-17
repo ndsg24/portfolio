@@ -1,20 +1,33 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
+import { Services } from '../features/services/Services'
+import '../features/services/Services.css'
+import Faq from '../features/faq/Faq'
+import '../features/faq/Faq.css'
+import Contact from '../features/contact/Contact'
+import Footer from '../shared/components/Footer/Footer'
+import { About } from '../features/profile/ProfileSections'
+import '../features/profile/ProfileSections.css'
 import Hero from '../features/hero/Hero'
 import Experience from '../features/experience/Experience'
+import CaseDialog from '../features/projects/CaseDialog'
+import { useProjectCase } from '../features/projects/useProjectCase'
+import Projects from '../features/projects/Projects'
 import Principles from '../features/principles/Principles'
 import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
+import BlurText from '../shared/components/BlurText/BlurText'
 import ScrollProgress from '../features/navigation/ScrollProgress'
 import LazySectionFallback from '../shared/components/LazySectionFallback/LazySectionFallback'
 import NavigationProvider from '../features/navigation/NavigationProvider'
 import { usePortfolio } from './providers/usePortfolio'
+import { useTheme } from './providers/useTheme'
 
 const StackSection = lazy(() => import('../features/stack/StackSection'))
-const Contact = lazy(() => import('../features/contact/Contact'))
-const Footer = lazy(() => import('../shared/components/Footer/Footer'))
 
 export default function PortfolioLayout() {
-  const { t } = usePortfolio()
+  const { t, currentLanguage } = usePortfolio()
+  const { project, close, follow } = useProjectCase(currentLanguage)
+  const { theme } = useTheme()
   const [backdropPaused, setBackdropPaused] = useState(false)
 
   const stackRef = useRef<HTMLElement>(null)
@@ -34,17 +47,25 @@ export default function PortfolioLayout() {
   }, [loadStack])
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" onClick={follow}>
       <a className="skip-link" href="#main-content">
         {t('nav.skipContent')}
       </a>
       <div aria-hidden="true" className="ambient-background" />
-      <NavigationProvider>
-        <ScrollProgress />
-        <Header />
+      <NavigationProvider caseOpen={!!project}>
+        {project ? (
+          <CaseDialog key={project.id} project={project} close={close} />
+        ) : (
+          <>
+            <ScrollProgress />
+            <Header />
+          </>
+        )}
         <main id="main-content" tabIndex={-1}>
           <Hero />
+          <Projects caseOpen={!!project} />
           <Experience />
+          <Services language={currentLanguage} caseOpen={!!project} />
           <div className="bruma-sections">
             <div className="bruma-backdrop" aria-hidden="true">
               <ReactBitsBackground effect="bruma" speed={0.42} paused={backdropPaused} />
@@ -67,13 +88,15 @@ export default function PortfolioLayout() {
               </Suspense>
             </section>
           </div>
+          <About language={currentLanguage} theme={theme} Paragraph={BlurText}>
+            <ReactBitsBackground effect="andes" speed={0.5} />
+          </About>
+          <Faq language={currentLanguage}>
+            <ReactBitsBackground effect="ribbons" speed={0.78} />
+          </Faq>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
-            <Suspense fallback={<LazySectionFallback />}>
-              <Contact />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Footer />
-            </Suspense>
+            <Contact />
+            <Footer />
           </section>
         </main>
       </NavigationProvider>

@@ -1,7 +1,8 @@
 import type { TranslationResource } from '../../src/i18n/i18n.types'
 import { readFileSync } from 'node:fs'
 import { expect, it } from '@jest/globals'
-import { discoveryFiles, renderPage } from '../../scripts/portfolioPages'
+import { discoveryFiles, renderCase, renderPage } from '../../scripts/portfolioPages'
+import { casePages, caseUrl, findCase } from '../../src/features/projects/catalog'
 import { content } from '../../src/i18n/content'
 import { languageUrl } from '../../src/i18n/profile'
 import { navigationItems } from '../../src/features/navigation/navigation'
@@ -33,6 +34,9 @@ it.each(codes)(
     const ids = Array.from(doc.querySelectorAll('[id]'), (el) => el.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const { href } of navigationItems) expect(doc.querySelector(href)).not.toBeNull()
+    for (const link of doc.querySelectorAll('#about a[href^="#"]')) {
+      expect(ids).toContain(link.getAttribute('href')?.slice(1))
+    }
     const copy: TranslationResource = content[code]
     expect(doc.querySelector('#home mark')?.textContent).toBeTruthy()
     expect(doc.querySelectorAll('#principles li')).toHaveLength(copy.principles.items.length)
@@ -56,10 +60,24 @@ it('Should publish all translations in crawler discovery files', () => {
   const files = discoveryFiles()
   expect(files['robots.txt']).toContain('Sitemap: https://danisilva.dev/sitemap.xml')
   const xml = new DOMParser().parseFromString(files['sitemap.xml'], 'application/xml')
-  expect(xml.querySelectorAll('url')).toHaveLength(3)
+  expect(xml.querySelectorAll('url')).toHaveLength(9)
   for (const code of codes) {
     const href = languageUrl(code).href
     expect(files['llms.txt']).toContain('(' + href + ')')
     expect(xml.querySelectorAll('[hreflang="' + code + '"][href="' + href + '"]')).toHaveLength(3)
   }
+})
+
+it.each(casePages)('Should render the localized project at $path', ({ language, project, path }) => {
+  expect(findCase(path + 'index.html')?.project).toBe(project)
+  const doc = new DOMParser().parseFromString(renderCase(template, language, project), 'text/html')
+  expect(doc.documentElement.lang).toBe(language)
+  expect(doc.querySelector('h1')?.textContent).toBe(project.name)
+  expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(caseUrl(language, project).href)
+  expect(doc.querySelector('.project-action')?.getAttribute('href')).toBe(project.url)
+  expect(doc.body.textContent).toContain(content[language].cases[project.id][1])
+  for (const code of codes)
+    expect(doc.querySelector('link[hreflang=' + code + ']')?.getAttribute('href')).toBe(
+      caseUrl(code, project).href,
+    )
 })

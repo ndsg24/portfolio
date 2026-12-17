@@ -3,6 +3,7 @@ import { isLanguageCode } from './languages.ts'
 
 export const siteUrl = new URL('https://danisilva.dev/')
 export const profile = {
+  email: 'hola@danisilva.dev',
   fullName: 'Nelson Daniel Silva Gutiérrez',
   name: 'Daniel Silva',
   role: 'Senior Full Stack Engineer',

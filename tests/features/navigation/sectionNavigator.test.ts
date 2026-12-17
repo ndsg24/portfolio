@@ -20,7 +20,7 @@ it('Should allow native scrolling inside a card until its boundary', () => {
 })
 it('Should enter work from below at the last stop and support horizontal steps', () => {
   const work = section('work', -innerHeight)
-  section('principles')
+  section('services')
   scrollable(work, 800)
   work.innerHTML =
     '<div class="timeline-anchor" id="first"></div><div class="timeline-anchor" id="last"></div>'
@@ -73,13 +73,13 @@ it('Should update the hash after scrolling long content unless a new link took p
 
 it('Should leave work at its last stop and handle an empty timeline when returning', () => {
   const work = section('work')
-  const principles = section('principles', innerHeight)
+  const services = section('services', innerHeight)
   const nav = createSectionNavigator()
-  expect(nav.findDestination(work, 1, false)).toBe(principles)
+  expect(nav.findDestination(work, 1, false)).toBe(services)
   nav.navigate(work)
   expect(location.hash).toBe('#work')
   work.getBoundingClientRect = () => new DOMRect(0, -innerHeight, innerWidth, innerHeight)
-  principles.getBoundingClientRect = () => new DOMRect(0, 0, innerWidth, innerHeight)
+  services.getBoundingClientRect = () => new DOMRect(0, 0, innerWidth, innerHeight)
   nav.settle()
   nav.navigate(work)
   expect(location.hash).toBe('#work')

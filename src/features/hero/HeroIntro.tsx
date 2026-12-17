@@ -1,11 +1,19 @@
+import { highlightText } from '../../shared/lib/highlightText.tsx'
 import type { PointerEvent } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
 import { profile } from '../../i18n/profile.ts'
 import HeroWatermark from './HeroWatermark.tsx'
 
-type Props = { title: string; statement: string; contact: string; work: string }
+type Props = {
+  title: string
+  statement: string
+  contact: string
+  years: string
+  latest: string
+  work: string
+}
 
-export default function HeroIntro({ title, statement, contact, work }: Props) {
+export default function HeroIntro({ title, statement, contact, work, years, latest }: Props) {
   function followPointer(event: PointerEvent<HTMLHeadingElement>) {
     if (event.pointerType === 'touch') return
     const heading = event.currentTarget
@@ -28,18 +36,27 @@ export default function HeroIntro({ title, statement, contact, work }: Props) {
       >
         {title}
       </h1>
-      <p className="hero-statement">
-        {statement
-          .split(/<focus>(.*?)<\/focus>/g)
-          .map((part, index) => (index % 2 ? <mark key={index}>{part}</mark> : part))}
-      </p>
+      <p className="hero-statement">{highlightText(statement)}</p>
       <div className="hero-actions">
-        <a className="hero-work" href="#work">
+        <a className="hero-work" href="#projects" data-event="view_project">
           {work} <ArrowDown size={18} aria-hidden="true" />
         </a>
         <a className="hero-contact" href="#contact">
           {contact} <ArrowUpRight size={18} aria-hidden="true" />
         </a>
+      </div>
+      <div className="hero-meta">
+        <a
+          className="hero-proof"
+          data-event="view_experience"
+          href="#esmax-benefits"
+          aria-label={years + ' · ' + latest}
+        >
+          {years} <ArrowUpRight aria-hidden="true" />
+        </a>
+        <span className="hero-location">
+          <MapPin aria-hidden="true" /> Chile
+        </span>
       </div>
     </>
   )

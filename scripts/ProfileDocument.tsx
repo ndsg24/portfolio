@@ -1,3 +1,7 @@
+import Faq from '../src/features/faq/Faq.tsx'
+import { ServiceDocument } from '../src/features/services/ServiceDocument.tsx'
+import { About, ResumeLink } from '../src/features/profile/ProfileSections.tsx'
+import { projects, caseUrl } from '../src/features/projects/catalog.ts'
 import { content } from '../src/i18n/content.ts'
 import { companyMarks } from '../src/features/experience/companyMarks.ts'
 import type { LanguageCode } from '../src/shared/types.ts'
@@ -37,6 +41,8 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
           <div className="hero-layout">
             <HeroIntro
               title={copy.hero.title}
+              years={copy.hero.years}
+              latest={copy.work.latest}
               statement={copy.hero.statement}
               work={copy.hero.ctaSecondary}
               contact={copy.hero.ctaPrimary}
@@ -45,6 +51,18 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
         </div>
       </section>
       <div className="profile-document">
+        <section id="projects">
+          <h2>{copy.nav.projects}</h2>
+          {projects.map((project) => (
+            <article key={project.id}>
+              <h3>
+                <a href={project.url}>{project.name}</a>
+              </h3>
+              <p>{copy.projects[project.id]}</p>
+              <a href={caseUrl(language, project).pathname}>{copy.cases.read}</a>
+            </article>
+          ))}
+        </section>
         <section id="work">
           <h2>{copy.work.title}</h2>
           {copy.roles.map((role) => (
@@ -75,6 +93,7 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
             </section>
           ))}
         </section>
+        <ServiceDocument language={language} />
         <section id="principles">
           <h2>{copy.principles.title}</h2>
           <ol>
@@ -99,13 +118,16 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
             )
           })}
         </section>
+        <About language={language} />
+        <Faq language={language} />
         <section id="contact">
           <h2>{copy.contact.title}</h2>
           <p>{copy.contact.text}</p>
           <p>
             {copy.contact.languagesLabel}: {copy.contact.languages}
           </p>
-          <a href={profile.linkedIn}>{copy.contact.cta}</a> · <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedIn}>{copy.contact.cta}</a> · <a href={profile.github}>GitHub</a> ·{' '}
+          <a href={'mailto:' + profile.email}>{profile.email}</a> · <ResumeLink language={language} />
         </section>
         <footer>
           {profile.fullName} · {copy.footer.meta}

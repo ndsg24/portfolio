@@ -1,6 +1,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { getStoredLanguagePreference } from '../shared/lib/storage'
+import { findCase } from '../features/projects/catalog'
 import { content } from './content'
 import { defaultLanguage, isLanguageCode } from './languages'
 import { localLanguageUrl, pathLanguage, siteUrl } from './profile'
@@ -9,6 +10,7 @@ const url = new URL(window.location.href)
 const legacy = url.searchParams.get('lang')
 const explicitLanguage = pathLanguage(url.pathname)
 const language =
+  findCase(url.pathname)?.language ??
   explicitLanguage ??
   (isLanguageCode(legacy) ? legacy : null) ??
   getStoredLanguagePreference() ??

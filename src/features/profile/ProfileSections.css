@@ -1,0 +1,266 @@
+.profile-landscape {
+  position: relative;
+  isolation: isolate;
+  background: var(--effect-poster);
+}
+
+.site-shell .profile-inner {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  max-width: 1900px;
+  margin-inline: auto;
+  padding: clamp(96px, 13dvh, 164px) max(58px, var(--page-gutter)) clamp(26px, 5dvh, 88px) var(--page-gutter);
+  gap: clamp(40px, 7dvh, 100px);
+}
+
+.about-story {
+  align-self: center;
+  max-width: min(49vw, 760px);
+}
+
+.about-meta,
+.about-actions,
+.about-actions a,
+.about-brands div {
+  display: flex;
+  align-items: center;
+}
+
+.about-meta,
+.about-brands p {
+  font: var(--type-label);
+}
+
+.about-meta {
+  gap: 12px;
+  margin: 0;
+}
+
+.about-meta::before,
+.about-story h2::after {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 7px;
+  transform: skewX(-26deg);
+  background: var(--brand-lime);
+}
+
+.about-story h2 {
+  margin: clamp(14px, 2dvh, 30px) 0 clamp(20px, 3dvh, 42px);
+  font:
+    650 clamp(4rem, min(8.8vw, 15dvh), 10rem)/1 'Inter Tight',
+    var(--sans);
+  letter-spacing: -0.048em;
+  word-spacing: 0.065em;
+}
+
+.about-story h2::after {
+  width: 0.27em;
+  height: 0.095em;
+  margin-left: 0.07em;
+}
+
+.about-story > p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(1.05rem, min(1.55vw, 2.65dvh), 1.6rem);
+  line-height: 1.44;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+.about-story > .about-approach {
+  --blur-delay: 320ms;
+
+  margin-top: 0.8em;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .about-story .blur-text[data-visible='true'] mark {
+    animation: text-marker 0.85s calc(var(--blur-delay, 0ms) + 0.28s) ease-out both;
+  }
+}
+
+.about-actions {
+  margin-top: clamp(20px, 3.3dvh, 48px);
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.about-actions a {
+  gap: 10px;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.about-actions .resume-link {
+  padding-inline: 18px;
+  background: var(--brand-lime);
+  color: var(--carbon);
+  border-radius: 6px;
+}
+
+.about-actions .resume-link:hover {
+  background: #d5ff56;
+}
+
+.about-contact:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.about-brands p {
+  margin: 0 0 clamp(14px, 2.5dvh, 36px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-brands p::after {
+  content: '';
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
+  flex: 1;
+}
+
+.about-brands div {
+  justify-content: space-between;
+}
+
+.about-brands a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  opacity: 0.8;
+}
+
+.about-brands a:hover,
+.about-brands a:focus-visible {
+  opacity: 1;
+}
+
+.about-brands img {
+  width: min(10vw, 154px);
+  height: clamp(38px, min(4.5vw, 6.6dvh), 74px);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+[data-theme='light'] .about-brands img {
+  filter: brightness(0);
+}
+
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .site-shell .profile-inner {
+    max-width: none;
+    gap: 4dvh;
+    padding-block: max(86px, 12dvh) 5dvh;
+  }
+
+  .about-story {
+    max-width: 48%;
+  }
+
+  .about-story h2 {
+    font-size: var(--wide-title);
+  }
+
+  .about-story > p {
+    font-size: var(--wide-body);
+  }
+
+  .about-actions a {
+    font-size: var(--wide-action);
+  }
+
+  .about-brands img {
+    width: min(15dvh, 12rem);
+    height: min(6.6dvh, 6rem);
+  }
+
+  @media (height <= 650px) {
+    .site-shell .profile-inner {
+      gap: 2dvh;
+      padding-bottom: 2dvh;
+    }
+
+    .about-story h2 {
+      margin-block: 1.6dvh;
+    }
+
+    .about-story > p {
+      max-width: 64ch;
+    }
+
+    .about-actions {
+      margin-top: 2dvh;
+    }
+  }
+}
+
+@media (width <= 940px) {
+  .site-shell .profile-inner {
+    padding-right: 40px;
+  }
+}
+
+@media (width <= 720px), (aspect-ratio < 1/1) {
+  .site-shell .profile-inner {
+    padding-block: clamp(90px, 12dvh, 150px) clamp(20px, 4dvh, 56px);
+    padding-right: max(34px, var(--page-gutter));
+    min-height: max(100dvh, 100vw + 1px);
+    gap: max(200px, 22dvh);
+  }
+
+  .about-story {
+    max-width: none;
+  }
+
+  .about-story h2 {
+    font-size: clamp(3rem, 15.5vw, 6rem);
+  }
+
+  .about-story > p {
+    font-size: clamp(1rem, 3.4vw, 1.3rem);
+  }
+
+  .about-actions {
+    gap: 6px 18px;
+  }
+
+  .about-actions a {
+    font-size: 0.94rem;
+    min-height: 44px;
+    gap: 6px;
+  }
+
+  .about-actions .resume-link {
+    padding-inline: 12px;
+  }
+
+  .about-brands img {
+    width: 15vw;
+    height: clamp(28px, 7vw, 50px);
+  }
+}
+
+.profile-document .about-story {
+  max-width: none;
+}
+
+.profile-document .about-brands {
+  margin-top: 2rem;
+}
+
+.profile-document .about-brands a {
+  width: 17%;
+}
+
+.profile-document .about-brands img {
+  width: 100%;
+}

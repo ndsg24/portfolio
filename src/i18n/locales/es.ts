@@ -1,9 +1,118 @@
 import type { TranslationResource } from '../i18n.types'
 
 const es = {
+  services: {
+    contact: 'Hablemos de tu proyecto',
+    title: 'Qué puedo construir contigo',
+    previous: 'Servicio anterior',
+    next: 'Servicio siguiente',
+    offers: [
+      {
+        id: 'web',
+        name: 'Desarrollo web',
+        goal: 'Vende en línea',
+        description:
+          'Diseño sitios y tiendas donde tus clientes pueden explorar productos, pedir una cotización o comprar desde el teléfono.',
+        example: 'Ver caso de estudio',
+      },
+      {
+        id: 'custom',
+        name: 'Software a medida',
+        goal: 'Simplifica tu operación',
+        description:
+          'Convierto las planillas de tu equipo en una herramienta para gestionar pedidos, catálogos y tareas diarias.',
+        example: 'Mi trabajo en Ripley',
+      },
+      {
+        id: 'integration',
+        name: 'Integraciones',
+        goal: 'Conecta tus sistemas',
+        description:
+          'Integro tu tienda con las cajas y el inventario para que tu equipo registre cada cambio una sola vez.',
+        example: 'Mi trabajo en Cencosud',
+      },
+      {
+        id: 'consulting',
+        name: 'Consultoría técnica',
+        goal: 'Moderniza tu software',
+        description:
+          'Reviso la arquitectura con tu equipo y definimos qué conservar, qué cambiar y por dónde empezar.',
+        example: 'Mi trabajo en Falabella',
+      },
+    ],
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    questions: [
+      [
+        '¿Por dónde empiezo?',
+        'Cuéntame cómo trabajas hoy y qué te gustaría cambiar. Un ejemplo concreto es suficiente para empezar.',
+      ],
+      [
+        '¿Cuánto cuesta y cuánto tarda?',
+        'Depende de las funciones, las integraciones y el estado del sistema. Primero delimitamos una versión inicial para estimar costo y plazo.',
+      ],
+      [
+        '¿Qué pasa después del lanzamiento?',
+        'Antes de publicar, acordamos quién mantendrá el sistema y qué documentación, capacitación o soporte necesitará.',
+      ],
+    ],
+  },
+  about: {
+    brands: 'Mi trabajo en',
+    lead: 'Soy Daniel',
+    bio: 'Soy <focus>ingeniero de software</focus> y llevo 8 años creando aplicaciones web. Te ayudo a lanzar tu producto y a automatizar las tareas que hoy le quitan horas a tu equipo.',
+    approach: {
+      light:
+        'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con el sol asomando entre las cumbres de los Andes.',
+      dark: 'También me entretiene dibujar con código. Vivo en Chile y quise traer <focus>un pedacito de casa</focus> a esta página, con la cordillera y un cielo donde cada estrella titila a su ritmo.',
+    },
+  },
+  caseDetails: {
+    legado: {
+      kind: 'Sitio de banquetería',
+      decision:
+        'En escritorio, la fotografía y el texto comparten la pantalla. En el teléfono, la foto de la mesa aparece primero y la descripción se lee debajo.',
+      steps: ['Revisar la carta', 'Elegir una mesa', 'Solicitar cotización'],
+    },
+    conceoutlet: {
+      kind: 'Propuesta de diseño',
+      decision:
+        'El mínimo de seis unidades por modelo aparece antes de «Ver catálogo». Así, quien llega desde el teléfono conoce la condición de compra antes de explorar los productos.',
+      steps: ['Elegir una marca', 'Explorar productos', 'Abrir WhatsApp'],
+    },
+  },
+  cases: {
+    overview: 'Resumen',
+    expand: 'Ampliar captura',
+    collapse: 'Volver al caso',
+    desktop: 'Escritorio',
+    mobile: 'Móvil',
+    previousPanel: 'Apartado anterior',
+    nextPanel: 'Apartado siguiente',
+    close: 'Cerrar caso',
+    decision: 'Decisión de diseño',
+    journey: 'Recorrido del usuario',
+    next: 'Siguiente caso',
+    read: 'Ver caso',
+    challenge: 'El desafío',
+    solution: 'La solución',
+    legado: [
+      '¿Cómo elegir una propuesta de banquetería y pedir un presupuesto sin perder de vista el menú?',
+      'Organicé la oferta por mesas. Quien planifica un evento puede revisar la carta, elegir una mesa y solicitar una cotización desde el mismo sitio.',
+    ],
+    conceoutlet: [
+      'Una tienda mayorista necesita mostrar un catálogo de ropa y calzado por marca y conservar WhatsApp como canal de pedidos.',
+      'En esta propuesta de diseño, la selección comienza por la marca y termina en WhatsApp. La demo muestra el recorrido desde el catálogo hasta la conversación con la tienda.',
+    ],
+  },
   nav: {
+    faq: 'Preguntas',
+    services: 'Servicios',
+    about: 'Sobre mí',
     home: 'Inicio',
     work: 'Trayectoria',
+    projects: 'Proyectos',
     workflow: 'Cómo trabajo',
     principles: 'Criterio',
     sectionNavigation: 'Navegación de secciones',
@@ -19,12 +128,23 @@ const es = {
     themeDark: 'Usar tema oscuro',
     themeLight: 'Usar tema claro',
   },
+  projects: {
+    legado:
+      'Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.',
+    conceoutlet:
+      'Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.',
+    site: 'Visitar sitio',
+    pause: 'Pausar presentación',
+    play: 'Reproducir presentación',
+    demo: 'Ver demo',
+  },
   hero: {
     title: 'Daniel Silva',
     statement:
-      '<focus>Creo software</focus> a medida para tu negocio, desde la idea hasta la puesta en marcha.',
+      '<focus>Convierto procesos complejos</focus> en software fácil de usar para tus clientes y tu equipo.',
+    years: '8 años de experiencia',
     ctaPrimary: 'Hablemos',
-    ctaSecondary: 'Ver trayectoria',
+    ctaSecondary: 'Ver proyectos',
   },
   work: {
     title: 'Experiencia profesional',
@@ -44,7 +164,7 @@ const es = {
         {
           id: 'esmax-benefits',
           contributions: [
-            'Desarrollé microservicios en NestJS para procesar beneficios de fidelización. Integré sistemas externos por eventos con Azure Service Bus y separé las consultas de las escrituras con CQRS.',
+            'Desarrollé el sistema que procesa beneficios de fidelización con microservicios en NestJS. Integré los sistemas externos con Azure Service Bus y separé consultas y escrituras con CQRS.',
           ],
           assignment: {
             client: 'esmax',
@@ -77,7 +197,7 @@ const es = {
         {
           id: 'cencosud-unify',
           contributions: [
-            'Dirigí el desarrollo del backend regional de precios y promociones. Conecté las cajas y el comercio electrónico mediante Kafka, NCR Regional POS y VTEX.',
+            'Conecté las cajas de supermercado y la tienda en línea al mismo sistema regional de precios y promociones. Lideré el desarrollo del backend con Kafka, NCR Regional POS y VTEX.',
           ],
           assignment: {
             client: 'cencosud',
@@ -226,6 +346,11 @@ const es = {
     ],
   },
   contact: {
+    cv: 'Descargar CV',
+    copy: 'Copiar correo',
+    copied: 'Correo copiado',
+    manual: 'Selecciona el correo para copiarlo',
+    pitch: '¿Tienes un proyecto en mente o buscas a alguien para tu equipo? Cuéntame qué quieres resolver.',
     title: 'Hablemos',
     text: 'Disponible para roles de Senior Full Stack Engineer y Tech Lead, y para consultoría en arquitectura de software e integración de sistemas.',
     cta: 'Escríbeme en LinkedIn',

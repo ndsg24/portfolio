@@ -1,5 +1,5 @@
 import { memo, type RefObject } from 'react'
-import { roadElevation, stopSpacing } from './careerRoute'
+import { roadElevation, signOffset, stopSpacing } from './careerRoute'
 
 function RallyCar() {
   return (
@@ -159,7 +159,7 @@ function CareerRoad({
         <Ridge distant />
         <Ridge />
         <g className="road-world">
-          <path d={road + `L${end + 16} 1500H-2400Z`} fill="var(--ground, #090909)" />
+          <path d={road + `L${end + 16} 4000H-2400Z`} fill="var(--ground, #090909)" />
           {Array.from({ length: stops.length * 4 + 14 }, (_, i) => {
             const x = (i - 6) * 132 + 22 * Math.sin(i * 2)
             return (
@@ -192,7 +192,7 @@ function CareerRoad({
             fill="none"
           />
           {stops.map(({ id, label, logo }, index) => {
-            const x = index * stopSpacing + 65
+            const x = index * stopSpacing + signOffset
             const width = Math.max(74, label.length * 5.5 + 14)
             return (
               <g className="road-sign" key={id} transform={`translate(${x} ${roadElevation(x) - 8})`}>

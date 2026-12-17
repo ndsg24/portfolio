@@ -1,53 +1,46 @@
 import { useEffect } from 'react'
+import { isSectionCutActive } from './sectionCut'
 import { createSectionNavigator } from './sectionNavigator'
+import { createWheelGesture } from './wheelGesture'
 
-export function useSectionScroll() {
+export function useSectionScroll(paused = false) {
   useEffect(() => {
+    if (paused) return
     const { findDestination, navigate, settle } = createSectionNavigator()
-    let lastWheel = -Infinity
-    let lastJump = -Infinity
-    let lastDelta = 0
-    let jumpDelta = 0
+    const wheel = createWheelGesture()
     let touch: { x: number; y: number; native: boolean; jumped: boolean } | null = null
 
     function onWheel(event: WheelEvent) {
       if (event.defaultPrevented || event.ctrlKey || (!event.deltaX && !event.deltaY)) return
-      const now = performance.now()
       const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      const delta = horizontal ? event.deltaX : event.deltaY
-      const continuing = now - lastWheel < 150 && Math.sign(delta) === Math.sign(lastDelta)
-      const accelerating = Math.abs(delta) > Math.abs(lastDelta) * 1.5
-      lastWheel = now
-      lastDelta = delta
-
-      // Ignore fading momentum, but let a held wheel or a renewed push take the next step.
-      const fading = !accelerating && Math.abs(delta) < Math.abs(jumpDelta) * 0.75
-      if (jumpDelta && continuing && (now - lastJump < 260 || fading)) {
-        event.preventDefault()
-        return
-      }
-      const next = findDestination(event.target, Math.sign(delta), horizontal)
-      if (!next) {
-        jumpDelta = 0
-        return
-      }
+      const direction = Math.sign(horizontal ? event.deltaX : event.deltaY)
+      const blocked = isSectionCutActive()
+      const next = blocked ? undefined : findDestination(event.target, direction, horizontal)
+      const action = wheel(event, horizontal, blocked, !!next)
+      if (action === 'native') return
       event.preventDefault()
-      lastJump = now
-      jumpDelta = delta
-      navigate(next)
+      if (action === 'step' && next) navigate(next)
     }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      if (event.key !== 'PageUp' && event.key !== 'PageDown') return
+      const down = event.key === 'PageDown' || event.key === 'ArrowDown'
+      if (!down && event.key !== 'PageUp' && event.key !== 'ArrowUp') return
       if (
         !(event.target instanceof HTMLElement) ||
-        event.target.closest('input, textarea, select, [contenteditable], [role="menu"]')
+        event.target.closest(
+          'input, textarea, select, [contenteditable], [role="menu"], [role="radiogroup"], [role="slider"]',
+        )
       )
         return
-      const next = findDestination(event.target, event.key === 'PageDown' ? 1 : -1, false)
+      if (isSectionCutActive()) {
+        event.preventDefault()
+        return
+      }
+      const next = findDestination(event.target, down ? 1 : -1, false)
       if (!next) return
       event.preventDefault()
+      if (event.repeat) return
       navigate(next)
       const section = next.closest('section')
       section?.focus({ preventScroll: true })
@@ -57,13 +50,14 @@ export function useSectionScroll() {
       const finger = event.touches[0]
       touch =
         finger && event.touches.length === 1
-          ? { x: finger.clientX, y: finger.clientY, native: false, jumped: false }
+          ? { x: finger.clientX, y: finger.clientY, native: false, jumped: isSectionCutActive() }
           : null
     }
 
     function move(event: TouchEvent) {
       if (!touch || touch.native || event.touches.length !== 1 || !event.cancelable) return
-      if (touch.jumped) {
+      if (touch.jumped || isSectionCutActive()) {
+        touch.jumped = true
         event.preventDefault()
         return
       }
@@ -74,6 +68,8 @@ export function useSectionScroll() {
       const horizontal = Math.abs(dx) > Math.abs(dy)
       const delta = horizontal ? dx : dy
       if (!delta) return
+      // Ignore the first few diagonal pixels until the swipe has a clear axis.
+      if (Math.abs(delta) < 6) return
       const next = findDestination(event.target, Math.sign(delta), horizontal)
       if (!next) {
         touch.native = true
@@ -93,5 +89,5 @@ export function useSectionScroll() {
     window.addEventListener('touchstart', start, { ...options, passive: true })
     window.addEventListener('touchmove', move, options)
     return () => controller.abort()
-  }, [])
+  }, [paused])
 }

@@ -1,9 +1,53 @@
 import type { Role } from '../features/experience/experience.types'
 import type { WorkflowStep } from '../features/principles/principles.types'
 import type { StackGroup, StackGroupId } from '../features/stack/stack.types'
+import type { Project } from '../features/projects/catalog'
+import type { ThemeCode } from '../shared/types'
 
 export type TranslationResource = {
+  services: {
+    contact: string
+    title: string
+    previous: string
+    next: string
+    offers: {
+      id: 'web' | 'custom' | 'integration' | 'consulting'
+      name: string
+      goal: string
+      description: string
+      example: string
+    }[]
+  }
+  faq: {
+    title: string
+    questions: [string, string][]
+  }
+  about: { brands: string; lead: string; bio: string; approach: Record<ThemeCode, string> }
+  caseDetails: Record<Project['id'], { kind: string; decision: string; steps: [string, string, string] }>
+  cases: {
+    overview: string
+    expand: string
+    collapse: string
+    desktop: string
+    mobile: string
+    previousPanel: string
+    nextPanel: string
+    close: string
+    decision: string
+    journey: string
+    next: string
+  } & Record<Project['id'], [string, string]> & {
+      read: string
+      challenge: string
+      solution: string
+    }
+  projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>
   contact: {
+    cv: string
+    copy: string
+    copied: string
+    manual: string
+    pitch: string
     cta: string
     languages: string
     languagesLabel: string
@@ -15,13 +59,11 @@ export type TranslationResource = {
     copyright: string
     meta: string
   }
-  hero: {
-    ctaPrimary: string
-    ctaSecondary: string
-    title: string
-    statement: string
-  }
+  hero: { years: string; ctaPrimary: string; ctaSecondary: string; title: string; statement: string }
   nav: {
+    faq: string
+    services: string
+    about: string
     contact: string
     home: string
     menuClose: string
@@ -38,6 +80,7 @@ export type TranslationResource = {
     sectionNavigation: string
     stack: string
     work: string
+    projects: string
   }
   principles: {
     cta: string

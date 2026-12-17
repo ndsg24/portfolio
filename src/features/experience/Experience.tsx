@@ -12,13 +12,12 @@ import { useExperienceTimeline } from './useExperienceTimeline'
 import './Experience.css'
 
 function Experience() {
-  const { roles, t } = usePortfolio()
+  const { roles: employers, t } = usePortfolio()
   const { theme } = useTheme()
-  const employers = useMemo(() => [...roles].reverse(), [roles])
   const stops = useMemo(
     () =>
       employers.flatMap((role) => {
-        return [...role.stages].reverse().map((stage) => ({
+        return role.stages.map((stage) => ({
           role,
           stage,
           title: stage.assignment?.title ?? role.title,
@@ -73,12 +72,12 @@ function Experience() {
         <header className="timeline-heading">
           <div>
             <h2 id="experience-title">{t('nav.work')}</h2>
-            <p className="timeline-range">2019 — 2026</p>
+            <p className="timeline-range">2026 — 2019</p>
             <button
               type="button"
               className="timeline-shortcut"
-              onClick={() => goTo(stops.length - 1)}
-              disabled={active === stops.length - 1}
+              onClick={() => goTo(0)}
+              disabled={active === 0}
             >
               {t('work.latest')} <ArrowUpRight size={15} aria-hidden="true" />
             </button>

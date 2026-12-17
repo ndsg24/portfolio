@@ -1,9 +1,12 @@
 import { useContext, useEffect, useState } from 'react'
 import { NavigationContext } from './NavigationContext'
-import { navigationItems, type NavigationTarget } from './navigation'
+import { isNavigationTarget, navigationItems, type NavigationTarget } from './navigation'
 
 export function useActiveSectionState(): [NavigationTarget, (target: NavigationTarget) => void] {
-  const [activeSection, setActiveSection] = useState<NavigationTarget>('#home')
+  const [activeSection, setActiveSection] = useState<NavigationTarget>(() => {
+    const { hash } = window.location
+    return isNavigationTarget(hash) ? hash : '#home'
+  })
 
   useEffect(() => {
     let frameId = 0

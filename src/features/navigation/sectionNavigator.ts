@@ -1,19 +1,20 @@
 import { getTimelineIndex, getTimelineStops, scrollToTimelineStop } from '../experience/timelineScroll'
 import { replaceNavigationFragment } from '../../shared/lib/navigationFragment'
 import { navigationItems } from './navigation'
+import { startSectionCut } from './sectionCut'
 
 // Snap positions can fall between CSS pixels on zoomed or mobile viewports.
 const snapTolerance = 2
 
 export function createSectionNavigator() {
-  const sections = navigationItems.map((item) => document.querySelector<HTMLElement>(item.href))
+  const sections = navigationItems
+    .map((item) => document.querySelector<HTMLElement>(item.href))
+    .filter((section) => section !== null)
   let readingFragment: string | null = null
   let transition: { from: HTMLElement; to: HTMLElement } | null = null
 
   function findAlignedSection() {
-    return sections.find(
-      (section) => section && Math.abs(section.getBoundingClientRect().top) < snapTolerance,
-    )
+    return sections.find((section) => Math.abs(section.getBoundingClientRect().top) < snapTolerance)
   }
 
   function findDestination(target: EventTarget | null, direction: number, horizontal: boolean) {
@@ -29,8 +30,8 @@ export function createSectionNavigator() {
     }
     const viewportHeight = window.innerHeight
     const index = sections.findIndex((section) => {
-      const box = section?.getBoundingClientRect()
-      return box && box.top <= snapTolerance && box.bottom >= viewportHeight - snapTolerance
+      const box = section.getBoundingClientRect()
+      return box.top <= snapTolerance && box.bottom >= viewportHeight - snapTolerance
     })
     const section = sections[index]
     if (!section || (horizontal && section.id !== 'work')) return
@@ -47,7 +48,7 @@ export function createSectionNavigator() {
       if (node === section && section.id === 'work') {
         const stops = getTimelineStops(section)
         const next = stops[getTimelineIndex(section, stops.length) + direction]
-        if (next) return next
+        if (next || horizontal) return next
         break
       }
       if (!horizontal && remaining > 1 && /auto|scroll/.test(getComputedStyle(node).overflowY)) return
@@ -76,8 +77,11 @@ export function createSectionNavigator() {
         fragment = stops[stops.length - 1]?.id ?? fragment
       }
     }
-    next.scrollIntoView({ block: 'start', behavior: 'auto' })
-    replaceNavigationFragment(fragment)
+    const move = (behavior: ScrollBehavior) => {
+      next.scrollIntoView({ block: 'start', behavior })
+      replaceNavigationFragment(fragment)
+    }
+    if (!startSectionCut(next, () => move('instant'))) move('auto')
   }
 
   function settle() {

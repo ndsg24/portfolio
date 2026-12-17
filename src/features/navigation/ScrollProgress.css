@@ -1,95 +1,105 @@
 .section-rail {
+  --rail-step: clamp(40px, 5dvh, 44px);
+  --rail-reach: 58px;
+  --pointer-length: 28px;
+
   position: fixed;
   top: 50%;
   right: clamp(10px, 1.8vw, 28px);
   z-index: 40;
   display: grid;
-  gap: 5px;
-  padding: 8px 0;
   transform: translateY(-50%);
+}
+
+/* The pointer travels exactly one link height per section. */
+.section-rail-link,
+.section-rail-line {
+  display: flex;
+  width: var(--rail-reach);
+  height: var(--rail-step);
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .section-rail-line {
   position: absolute;
-  top: 18px;
-  right: 17px;
-  bottom: 18px;
-  width: 1px;
-  background: var(--line-strong);
-  opacity: 0.55;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  gap: 9px;
+  pointer-events: none;
+  transform: translateY(calc(var(--rail-index) * 100%));
 }
 
-@media (width >= 100rem) and (aspect-ratio >= 2/1) {
-  .section-rail {
-    right: calc(var(--page-gutter) - 56px);
-  }
+.section-rail-line::before {
+  content: attr(data-number);
+  color: var(--accent-text);
+  font: 500 0.875rem/1 var(--mono);
+}
+
+.section-rail-line::after {
+  content: '';
+  width: var(--pointer-length);
+  height: 7px;
+  background: var(--accent-text);
+  transform: skewX(-31deg);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb), 0.22);
 }
 
 .section-rail-link {
   position: relative;
-  display: flex;
-  width: 36px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
+}
+
+.section-rail-link:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 1px;
+  width: 5px;
+  height: 1px;
+  pointer-events: none;
+  background: var(--ink);
+  opacity: 0.27;
 }
 
 .section-rail-marker {
-  position: relative;
-  z-index: 1;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--muted);
-  background: var(--bg);
-  transition:
-    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease;
+  width: 14px;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.64;
+  transform: skewX(-31deg);
 }
 
-.section-rail-link:hover .section-rail-marker,
-.section-rail-link:focus-visible .section-rail-marker {
-  border-color: var(--lime);
+.section-rail-link:is(:hover, :focus-visible) .section-rail-marker {
+  width: var(--pointer-length);
+  opacity: 1;
 }
 
 .section-rail-link.active .section-rail-marker {
-  width: 10px;
-  height: 24px;
-  border-color: var(--lime);
-  background: var(--lime);
-  box-shadow: 0 0 18px rgb(var(--accent-rgb), 0.28);
+  opacity: 0;
 }
 
 .section-rail-label {
   position: absolute;
   top: 50%;
-  right: 34px;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
+  right: calc(100% - 1px);
+  padding: 6px 12px;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   color: var(--ink);
-  font: var(--type-label);
-  letter-spacing: 0.06em;
+  font: 500 0.75rem/1.25rem var(--mono);
+  letter-spacing: 0.08em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
   opacity: 0;
   pointer-events: none;
   text-transform: uppercase;
   transform: translate(8px, -50%);
-  transition:
-    opacity 160ms ease,
-    transform 160ms ease;
   white-space: nowrap;
   backdrop-filter: blur(12px);
 }
 
-[data-theme='light'] .section-rail-link.active .section-rail-marker {
-  border-color: var(--ink);
-}
-
-.section-rail-link:hover .section-rail-label,
-.section-rail-link:focus-visible .section-rail-label {
+.section-rail-link:is(:hover, :focus-visible) .section-rail-label {
   opacity: 1;
+  pointer-events: auto;
   transform: translate(0, -50%);
 }
 
@@ -98,70 +108,86 @@
   outline-offset: -5px;
 }
 
-@media (width <= 860px) {
-  .section-rail {
-    top: calc(50% + 34px);
-    right: 2px;
-    gap: 1px;
-  }
-
+@media (prefers-reduced-motion: no-preference) {
   .section-rail-line {
-    right: 21px;
+    transition: transform 460ms cubic-bezier(0.65, 0, 0.16, 1);
   }
 
-  .section-rail-link {
-    width: 44px;
-    height: 44px;
-  }
-
-  .section-rail-link.active .section-rail-marker {
-    width: 8px;
-    height: 19px;
+  .section-rail-marker {
+    transition:
+      width 180ms ease-out,
+      opacity 140ms ease-out;
   }
 
   .section-rail-label {
-    display: none;
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
   }
 }
 
-@media (width <= 430px) {
-  .section-rail-marker {
-    width: 7px;
-    height: 7px;
+@media (width >= 100rem) and (aspect-ratio >= 2/1) {
+  .section-rail {
+    right: calc(var(--page-gutter) - 56px);
+  }
+}
+
+@media (width <= 860px) {
+  .section-rail {
+    --rail-step: 44px;
+    --rail-reach: 44px;
+    --pointer-length: 18px;
+
+    top: calc(50% + 34px);
+    right: 2px;
   }
 
-  .section-rail-link.active .section-rail-marker {
-    width: 7px;
-    height: 17px;
+  .section-rail-label,
+  .section-rail-line::before,
+  .section-rail-link:not(:last-child)::after {
+    display: none;
+  }
+
+  .section-rail-link,
+  .section-rail-line {
+    justify-content: center;
+  }
+
+  .section-rail-marker {
+    width: 9px;
   }
 }
 
 @media (width <= 680px) and (orientation: portrait) {
   .section-rail:has([href='#home'].active) {
+    --rail-reach: min(10.5vw, 44px);
+
     top: auto;
     right: 50%;
     bottom: calc(clamp(12px, 4svh, 40px) + env(safe-area-inset-bottom));
     transform: translateX(50%);
     grid-auto-flow: column;
-    padding: 0;
-    gap: 0;
   }
 
   .section-rail:has([href='#home'].active) .section-rail-line {
-    inset: 50% 22px auto;
-    width: auto;
-    height: 1px;
+    right: auto;
+    left: 0;
+    transform: none;
+    transition: none;
   }
 
-  .section-rail-link[href='#home'].active .section-rail-marker {
-    width: 18px;
-    height: 7px;
+  .section-rail:has([href='#home'].active) .section-rail-marker {
+    width: 6px;
+    height: 10px;
+  }
+
+  .section-rail:not(:has([href='#home'].active)) {
+    right: -9px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .section-rail-marker,
-  .section-rail-label {
-    transition: none;
+@media (height <= 465px) and (orientation: landscape) {
+  .section-rail {
+    display: none;
   }
 }

@@ -147,7 +147,22 @@
   display: none;
 }
 
-@media (width <= 860px) {
+@media (width >= 1211px) and (width <= 1600px) {
+  .topbar {
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding-inline: clamp(5px, 3vw - 32px, 12px);
+    white-space: nowrap;
+  }
+}
+
+@media (width <= 1210px) {
   .topbar,
   .topbar.compact {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -219,11 +234,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: clamp(58px, 9.5vh, 76px);
+    min-height: clamp(50px, 8.4dvh, 72px);
     border-bottom: 1px solid var(--line);
     color: var(--ink);
-    font-size: clamp(2rem, 10vw, 3.4rem);
+    font-size: clamp(1.75rem, min(9vw, 5dvh), 3rem);
     font-weight: 600;
+    line-height: 1.25;
     letter-spacing: -0.05em;
   }
 
@@ -239,7 +255,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25em;
-    padding-inline: 0.24em;
+    padding-inline: 0.28em;
     border-radius: 6px;
     background: color-mix(in srgb, var(--ink) 7%, transparent);
   }
@@ -267,7 +283,7 @@
   }
 }
 
-@media (width <= 860px) and (height <= 620px) {
+@media (width <= 1210px) and (height <= 620px) {
   .mobile-menu {
     justify-content: flex-start;
     gap: 24px;
@@ -276,7 +292,7 @@
 
   .mobile-menu-nav a {
     min-height: 54px;
-    font-size: clamp(1.65rem, 7vh, 2.5rem);
+    font-size: clamp(1.65rem, min(9vw, 7dvh), 2.5rem);
   }
 
   .mobile-menu-footer {

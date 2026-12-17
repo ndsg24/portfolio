@@ -237,6 +237,70 @@
   }
 }
 
+@media (width >= 80rem) and (aspect-ratio >= 2/1) {
+  .principles-section.bento-section {
+    padding-block: max(88px, 12dvh) 6dvh;
+  }
+
+  .principles-layout {
+    width: 100%;
+  }
+
+  .workflow-heading h2 {
+    font:
+      650 var(--wide-title)/1 'Inter Tight',
+      var(--sans);
+    letter-spacing: -0.055em;
+  }
+
+  .workflow-thread {
+    height: min(19dvh, 18rem);
+  }
+
+  .workflow-step,
+  .workflow-copy {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  .workflow-step {
+    grid-row: span 4;
+  }
+
+  .workflow-copy {
+    grid-row: span 3;
+  }
+
+  .workflow-copy h3 {
+    font-size: clamp(1.5rem, 3.9dvh, 3.25rem);
+    text-wrap: balance;
+  }
+
+  .workflow-copy p {
+    font-size: var(--wide-body);
+    text-wrap: pretty;
+  }
+
+  .workflow-contact {
+    margin-top: 4dvh;
+    font-size: var(--wide-action);
+  }
+
+  @media (height <= 650px) {
+    .workflow-intro {
+      margin-bottom: 1dvh;
+    }
+
+    .workflow-thread {
+      height: 13dvh;
+    }
+
+    .workflow-contact {
+      margin-top: 2dvh;
+    }
+  }
+}
+
 @media (width <= 760px) {
   /* Short screens read the remaining steps in the document's scroll flow. */
   #main-content > .bruma-sections > .principles-section {

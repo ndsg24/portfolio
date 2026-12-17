@@ -13,11 +13,11 @@ import './Header.css'
 const darkLogoSrc = `${import.meta.env.BASE_URL}logo-mark.svg`
 const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`
 
-function Header() {
+function Header({ forceCompact = false }: { forceCompact?: boolean }) {
   const { t } = usePortfolio()
   const { theme } = useTheme()
-  const isCompact = useHeaderCompact()
   const { activeSection } = useActiveSection()
+  const isCompact = useHeaderCompact(activeSection !== '#home')
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const menu = useMobileMenu({ menuRef: mobileMenuRef, triggerRef: menuButtonRef })
@@ -25,8 +25,8 @@ function Header() {
   return (
     <>
       <header
-        data-glass={activeSection !== '#home'}
-        className={`topbar ${isCompact ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
+        data-glass={forceCompact || activeSection !== '#home'}
+        className={`topbar ${isCompact || forceCompact ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
       >
         <a className="brand" href="#home" aria-label={`Dani Silva, ${t('nav.home')}`}>
           <img alt="" src={theme === 'light' ? lightLogoSrc : darkLogoSrc} width={120} height={42} />

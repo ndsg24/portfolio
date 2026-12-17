@@ -1,3 +1,5 @@
+import ProjectCase from '../src/features/projects/ProjectCase.tsx'
+import { casePages, findCase, projects, caseUrl, type Project } from '../src/features/projects/catalog.ts'
 import ProfileDocument from './ProfileDocument.tsx'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Plugin } from 'vite'
@@ -6,8 +8,29 @@ import { languages, defaultLanguage } from '../src/i18n/languages.ts'
 import { languageUrl, pathLanguage, profile, siteUrl } from '../src/i18n/profile.ts'
 import { seoContent } from '../src/i18n/seo.ts'
 import type { LanguageCode } from '../src/shared/types.ts'
+import { brandMark } from '../src/shared/brand/mark.ts'
 
-const alternates = [
+// Keep the entrance outside the React root so it can paint while the bundle loads.
+const loader = renderToStaticMarkup(
+  <div id="brand-loader" aria-hidden="true">
+    <svg focusable="false" viewBox="-500 -500 1000 1000">
+      <g className="brand-zoom">
+        <g className="brand-shape">
+          {/* The cutout and its fill share one transform and never need a full-screen SVG mask. */}
+          <path
+            className="brand-window"
+            d={`M-4000 -4000H4000V4000H-4000Z ${brandMark}`}
+            fill="currentColor"
+            fillRule="evenodd"
+          />
+          <path className="brand-flash" d={brandMark} />
+        </g>
+      </g>
+    </svg>
+  </div>,
+)
+
+const alternates: { lang: LanguageCode | 'x-default'; href: string }[] = [
   ...languages.map(({ code }) => ({ lang: code, href: languageUrl(code).href })),
   { lang: 'x-default', href: languageUrl(defaultLanguage).href },
 ]
@@ -39,6 +62,7 @@ function profileHead(language: LanguageCode) {
       alternateName: profile.fullName,
       url: siteUrl.href,
       jobTitle: profile.role,
+      email: profile.email,
       description,
       knowsLanguage: languages.map(({ code }) => code),
       homeLocation: { '@type': 'Country', name: 'Chile' },
@@ -86,6 +110,7 @@ function profileHead(language: LanguageCode) {
 
 export function renderPage(template: string, language: LanguageCode) {
   return template
+    .replace('<!--brand-loader-->', loader)
     .replace('<html lang="es">', `<html lang="${language}">`)
     .replace('<!--profile-head-->', () => profileHead(language))
     .replace(
@@ -94,19 +119,83 @@ export function renderPage(template: string, language: LanguageCode) {
     )
 }
 
-function sitemap() {
-  const links = alternates.map(
-    ({ lang, href }) => '    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + '"/>',
+export function renderCase(template: string, language: LanguageCode, project: Project) {
+  const copy = content[language]
+  const title = project.name + ' · ' + profile.name
+  const url = caseUrl(language, project).href
+  const description = copy.projects[project.id]
+  const head = renderToStaticMarkup(
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      {alternates.map(({ lang }) => (
+        <link
+          key={lang}
+          rel="alternate"
+          hrefLang={lang}
+          href={caseUrl(lang === 'x-default' ? defaultLanguage : lang, project).href}
+        />
+      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: title,
+            description,
+            inLanguage: language,
+            url,
+            author: {
+              '@type': 'Person',
+              '@id': siteUrl.href + '#person',
+              name: profile.name,
+              url: languageUrl(language).href,
+            },
+            image: new URL('projects/' + project.image + '.jpg', siteUrl).href,
+            articleBody: [...copy.cases[project.id], copy.caseDetails[project.id].decision].join(' '),
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
+      <meta property="og:type" content="article" />
+      <meta property="og:title" content={title} />
+      <meta property="og:url" content={url} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={new URL('projects/' + project.image + '.jpg', siteUrl).href} />
+    </>,
   )
+  return template
+    .replace('<html lang="es">', '<html lang="' + language + '">')
+    .replace('<!--brand-loader-->', loader)
+    .replace('<!--profile-head-->', () => head)
+    .replace(
+      '<div id="root"></div>',
+      () =>
+        '<div id="root">' +
+        renderToStaticMarkup(<ProjectCase language={language} project={project} />) +
+        '</div>',
+    )
+}
+
+function sitemap() {
+  const records = [undefined, ...projects].flatMap((project) => {
+    const suffix = project ? 'projects/' + project.id + '/' : ''
+    const links = alternates.map(
+      ({ lang, href }) =>
+        '    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + suffix + '"/>',
+    )
+    return languages.flatMap(({ code }) => [
+      '  <url>',
+      '    <loc>' + languageUrl(code).href + suffix + '</loc>',
+      ...links,
+      '  </url>',
+    ])
+  })
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...languages.flatMap(({ code }) => [
-      '  <url>',
-      '    <loc>' + languageUrl(code).href + '</loc>',
-      ...links,
-      '  </url>',
-    ]),
+    ...records,
     '</urlset>',
     '',
   ].join('\n')
@@ -132,6 +221,12 @@ export function discoveryFiles() {
       ...languages.map(
         ({ code, name }) =>
           '- [' + name + '](' + languageUrl(code).href + '): ' + seoContent[code].description,
+      ),
+      '',
+      '## Projects',
+      ...casePages.map(
+        ({ project, language }) =>
+          '- [' + project.name + ' (' + language + ')](' + caseUrl(language, project).href + ')',
       ),
       '',
       '## Profiles',
@@ -162,6 +257,8 @@ export function portfolioPages(): Plugin {
       handler(html, context) {
         if (!context.server) return html
         const pathname = new URL(context.originalUrl ?? context.path, siteUrl).pathname
+        const detail = findCase(pathname)
+        if (detail) return renderCase(html, detail.language, detail.project)
         return renderPage(html, pathLanguage(pathname) ?? defaultLanguage)
       },
     },
@@ -171,9 +268,29 @@ export function portfolioPages(): Plugin {
         const entry = bundle['index.html']
         if (entry?.type !== 'asset' || typeof entry.source !== 'string')
           throw new Error('Missing portfolio HTML template')
-        const template = entry.source
+        // Fetch the interactive bundle during the arrival, without evaluating it mid-animation.
+        const mount = Object.values(bundle).find(
+          (item) => item.type === 'chunk' && item.facadeModuleId?.endsWith('/app/mount.tsx'),
+        )
+        if (mount?.type !== 'chunk') throw new Error('Missing portfolio mount bundle')
+        // The server-rendered profile shares styles with the interactive components.
+        const styles = Array.from(
+          mount.viteMetadata?.importedCss ?? [],
+          (file) => `<link rel="stylesheet" href="${siteUrl.pathname}${file}">`,
+        )
+        const template = entry.source.replace(
+          '</head>',
+          `${styles.join('')}<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
+        )
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')
+        }
+        for (const { path, project, language } of casePages) {
+          this.emitFile({
+            type: 'asset',
+            fileName: path.slice(1) + 'index.html',
+            source: renderCase(template, language, project),
+          })
         }
         entry.source = renderPage(template, defaultLanguage)
         for (const { code } of languages) {
