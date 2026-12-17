@@ -4,10 +4,8 @@ const pt = {
   services: {
     contact: 'Falar do meu projeto',
     title: 'O que podemos construir juntos',
-    faq: 'Perguntas frequentes',
     previous: 'Serviço anterior',
     next: 'Próximo serviço',
-    back: 'Voltar aos serviços',
     offers: [
       {
         id: 'web',
@@ -42,6 +40,9 @@ const pt = {
         example: 'Meu trabalho na Falabella',
       },
     ],
+  },
+  faq: {
+    title: 'Perguntas frequentes',
     questions: [
       [
         'Por onde começo?',
@@ -98,6 +99,7 @@ const pt = {
     ],
   },
   nav: {
+    faq: 'Perguntas',
     services: 'Serviços',
     about: 'Sobre mim',
     home: 'Início',

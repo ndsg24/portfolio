@@ -147,7 +147,7 @@
   display: none;
 }
 
-@media (width >= 1211px) and (width <= 1400px) {
+@media (width >= 1211px) and (width <= 1600px) {
   .topbar {
     gap: 16px;
   }
@@ -157,7 +157,7 @@
   }
 
   .nav-links a {
-    padding-inline: 5px;
+    padding-inline: clamp(5px, 3vw - 32px, 12px);
     white-space: nowrap;
   }
 }

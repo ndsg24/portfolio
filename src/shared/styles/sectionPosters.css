@@ -63,6 +63,8 @@
   --effect-poster: var(--services-poster);
 }
 
+[data-starting='faq'] body,
+.faq-section,
 [data-starting='principles'] body,
 [data-starting='stack'] body,
 .bruma-backdrop {

@@ -8,10 +8,8 @@ export type TranslationResource = {
   services: {
     contact: string
     title: string
-    faq: string
     previous: string
     next: string
-    back: string
     offers: {
       id: 'web' | 'custom' | 'integration' | 'consulting'
       name: string
@@ -19,6 +17,9 @@ export type TranslationResource = {
       description: string
       example: string
     }[]
+  }
+  faq: {
+    title: string
     questions: [string, string][]
   }
   about: { brands: string; lead: string; bio: string; approach: Record<ThemeCode, string> }
@@ -48,6 +49,7 @@ export type TranslationResource = {
   }
   hero: { years: string; ctaPrimary: string; ctaSecondary: string; title: string; statement: string }
   nav: {
+    faq: string
     services: string
     about: string
     contact: string

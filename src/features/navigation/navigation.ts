@@ -6,6 +6,7 @@ export const navigationItems = [
   { href: '#principles', labelKey: 'nav.workflow' },
   { href: '#stack', labelKey: 'nav.stack' },
   { href: '#about', labelKey: 'nav.about' },
+  { href: '#faq', labelKey: 'nav.faq' },
   { href: '#contact', labelKey: 'nav.contact' },
 ] as const
 

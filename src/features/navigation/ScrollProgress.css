@@ -160,7 +160,7 @@
 
 @media (width <= 680px) and (orientation: portrait) {
   .section-rail:has([href='#home'].active) {
-    --rail-reach: min(11.5vw, 44px);
+    --rail-reach: min(10.5vw, 44px);
 
     top: auto;
     right: 50%;

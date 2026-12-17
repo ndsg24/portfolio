@@ -4,10 +4,8 @@ const en = {
   services: {
     contact: 'Discuss your project',
     title: 'What we can build together',
-    faq: 'Common questions',
     previous: 'Previous service',
     next: 'Next service',
-    back: 'Back to services',
     offers: [
       {
         id: 'web',
@@ -42,6 +40,9 @@ const en = {
         example: 'My work at Falabella',
       },
     ],
+  },
+  faq: {
+    title: 'Common questions',
     questions: [
       [
         'Where do I start?',
@@ -98,6 +99,7 @@ const en = {
     ],
   },
   nav: {
+    faq: 'FAQ',
     services: 'Services',
     about: 'About',
     home: 'Home',

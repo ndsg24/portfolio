@@ -13,19 +13,11 @@
   padding: clamp(94px, 14dvh, 155px) max(58px, var(--page-gutter)) clamp(28px, 7dvh, 95px) var(--page-gutter);
 }
 
-.services-header,
-.services-switch,
 .services-header h2,
 .services-actions,
-.services-actions a,
-.services-questions summary {
+.services-actions a {
   display: flex;
   align-items: center;
-}
-
-.services-header,
-.services-questions summary {
-  justify-content: space-between;
 }
 
 .services-header h2 {
@@ -43,35 +35,12 @@
   background: var(--brand-lime);
 }
 
-.services-switch,
 .services-step {
   color: var(--ink);
   cursor: pointer;
   padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.services-switch {
-  gap: 12px;
-  font-size: 1rem;
-  font-weight: 520;
-  min-height: 44px;
-}
-
-.services-switch svg,
-.services-step {
-  border-radius: 50%;
   border: 1px solid var(--line-strong);
-}
-
-.services-switch svg {
-  width: 34px;
-  height: 34px;
-  padding: 7px;
-}
-
-.services-step {
+  border-radius: 50%;
   display: grid;
   place-items: center;
   width: clamp(48px, 4.5vw, 76px);
@@ -85,21 +54,10 @@
   stroke-width: 1.5;
 }
 
-.services-questions summary svg {
-  flex-shrink: 0;
-}
-
-.services-step:hover,
-.services-switch:hover svg,
-.services-switch[aria-expanded='true'] svg {
+.services-step:hover {
   border-color: transparent;
   color: var(--carbon);
   background: var(--brand-lime);
-}
-
-.services-switch[aria-expanded='true'] svg,
-.services-questions details[open] svg {
-  transform: rotate(45deg);
 }
 
 .services-panel {
@@ -139,8 +97,7 @@
   background: var(--brand-lime);
 }
 
-.service-reveal p,
-.services-questions p {
+.service-reveal p {
   color: var(--soft);
   margin: clamp(20px, 3.5dvh, 40px) auto clamp(26px, 5dvh, 58px);
   max-width: 49ch;
@@ -263,50 +220,12 @@
   transform: scaleX(1);
 }
 
-.services-questions {
-  width: min(100%, 50rem);
-  margin: auto;
-  padding-block: 36px;
-}
-
-.services-questions h3 {
-  margin: 0 0 0.6em;
-  font-size: clamp(2.25rem, 4.7vw, 5.6rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.services-questions details {
-  border-top: 1px solid var(--line-strong);
-}
-
-.services-questions summary {
-  gap: 16px;
-  cursor: pointer;
-  font-weight: 550;
-  min-height: 50px;
-  padding: 1em 0;
-  font-size: clamp(1rem, 1.46vw, 1.55rem);
-}
-
-.services-questions summary::-webkit-details-marker {
-  display: none;
-}
-
-.services-questions details p {
-  margin: 0 0 1.5rem;
-  text-wrap: pretty;
-  font-size: clamp(1rem, 1.22vw, 1.3rem);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .service-reveal,
-  .services-questions {
+  .service-reveal {
     animation: enter-service 0.42s cubic-bezier(0.2, 0.8, 0.25, 1);
   }
 
   .services-picker label::after,
-  .services-switch svg,
   .services-step {
     transition:
       transform 0.32s ease,
@@ -349,28 +268,13 @@
     margin-block: 3dvh 4dvh;
   }
 
-  .services-actions a,
-  .services-switch {
+  .services-actions a {
     font-size: var(--wide-action);
   }
 
   .services-picker label {
     font-size: clamp(1.25rem, 2.9dvh, 2.375rem);
     gap: 1.5dvh;
-  }
-
-  .services-questions {
-    width: min(100%, 62rem);
-    padding-block: 3dvh;
-  }
-
-  .services-questions h3 {
-    font-size: min(8dvh, 5.6rem);
-  }
-
-  .services-questions summary {
-    font-size: var(--wide-body);
-    padding-block: 1.8dvh;
   }
 }
 
@@ -395,17 +299,6 @@
   .services-header h2::before {
     width: 16px;
     height: 6px;
-  }
-
-  .services-switch {
-    font-size: 0.83rem;
-    gap: 7px;
-  }
-
-  .services-switch svg {
-    width: 29px;
-    height: 29px;
-    padding: 5px;
   }
 
   .services-step {
@@ -445,10 +338,6 @@
     font-size: 0.94rem;
     min-height: 44px;
   }
-
-  .services-questions summary {
-    line-height: 1.3;
-  }
 }
 
 @media (width <= 380px), (height <= 700px) and (orientation: portrait) {
@@ -456,15 +345,8 @@
     padding-block: 74px 14px;
   }
 
-  .services-header h2,
-  .services-switch {
+  .services-header h2 {
     font-size: 0.75rem;
-  }
-
-  .services-switch svg {
-    height: 25px;
-    width: 25px;
-    padding: 4px;
   }
 
   .services-feature {

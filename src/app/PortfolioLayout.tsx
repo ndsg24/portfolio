@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
 import { Services } from '../features/services/Services'
 import '../features/services/Services.css'
+import Faq from '../features/faq/Faq'
+import '../features/faq/Faq.css'
 import Contact from '../features/contact/Contact'
 import Footer from '../shared/components/Footer/Footer'
 import { About } from '../features/profile/ProfileSections'
@@ -80,6 +82,7 @@ export default function PortfolioLayout() {
           <About language={currentLanguage} theme={theme} Paragraph={BlurText}>
             <ReactBitsBackground effect="andes" speed={0.5} />
           </About>
+          <Faq language={currentLanguage} />
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
             <Contact />
             <Footer />

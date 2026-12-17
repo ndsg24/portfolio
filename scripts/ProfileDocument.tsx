@@ -1,3 +1,4 @@
+import Faq from '../src/features/faq/Faq.tsx'
 import { ServiceDocument } from '../src/features/services/ServiceDocument.tsx'
 import { About, ResumeLink } from '../src/features/profile/ProfileSections.tsx'
 import { projects, caseUrl } from '../src/features/projects/catalog.ts'
@@ -118,6 +119,7 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
           })}
         </section>
         <About language={language} />
+        <Faq language={language} />
         <section id="contact">
           <h2>{copy.contact.title}</h2>
           <p>{copy.contact.text}</p>

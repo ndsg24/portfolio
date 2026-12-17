@@ -1,6 +1,7 @@
 import { it, expect } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { mount } from '../../helpers/portfolio'
+import Faq from '../../../src/features/faq/Faq'
 import { Services } from '../../../src/features/services/Services'
 import { ServiceDocument } from '../../../src/features/services/ServiceDocument'
 import { content } from '../../../src/i18n/content'
@@ -25,12 +26,7 @@ it.each(['es', 'en', 'pt'] as const)(
       expect(screen.getByText(description)).toBeVisible()
       expect(screen.getByRole('link', { name: example })).toHaveAttribute('href', links[id])
     }
-    fireEvent.click(screen.getByRole('button', { name: services.faq }))
-    for (const [question, answer] of services.questions) {
-      fireEvent.click(screen.getByText(question))
-      expect(screen.getByText(answer)).toBeVisible()
-    }
-    fireEvent.click(screen.getByRole('button', { name: services.back }))
+    expect(container.querySelector('details')).toBeNull()
     expect(screen.getByRole('radio', { checked: true })).toHaveAttribute('value', 'consulting')
     expect(screen.getByRole('link', { name: services.contact })).toHaveAttribute('href', '#contact')
   },
@@ -48,11 +44,16 @@ it('Should wrap around in both directions without changing focus', () => {
 })
 
 it('Should keep all services and questions available without JavaScript', () => {
-  render(<ServiceDocument language="es" />)
+  render(
+    <>
+      <ServiceDocument language="es" />
+      <Faq language="es" />
+    </>,
+  )
   for (const { name, goal, description } of content.es.services.offers) {
     const article = screen.getByRole('heading', { name }).closest('article')
     expect(article).toHaveTextContent(goal)
     expect(article).toHaveTextContent(description)
   }
-  for (const [title] of content.es.services.questions) expect(screen.getByText(title)).toBeVisible()
+  for (const [title] of content.es.faq.questions) expect(screen.getByText(title)).toBeVisible()
 })
