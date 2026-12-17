@@ -24,6 +24,8 @@ const pt = {
     legado: "Confira o cardápio de um buffet familiar em Concepción, escolha uma mesa e peça um orçamento para seu evento.",
     conceoutlet: "Proposta de loja de roupas e calçados no atacado com catálogo por marca e pedidos pelo WhatsApp.",
     site: "Visitar site",
+    pause: "Pausar apresentação",
+    play: "Reproduzir apresentação",
     demo: "Ver demo",
   },
   hero: {

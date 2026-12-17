@@ -4,7 +4,7 @@ import type { StackGroup, StackGroupId } from "../features/stack/stack.types";
 import type { Project } from "../features/projects/catalog";
 
 export type TranslationResource = {
-  projects: Record<Project["id"] | Project["action"], string>;
+  projects: Record<Project["id"] | Project["action"] | "pause" | "play", string>;
   contact: {
     cta: string;
     languages: string;

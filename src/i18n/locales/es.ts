@@ -24,6 +24,8 @@ const es = {
     legado: "Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.",
     conceoutlet: "Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.",
     site: "Visitar sitio",
+    pause: "Pausar presentación",
+    play: "Reproducir presentación",
     demo: "Ver demo",
   },
   hero: {

@@ -99,6 +99,24 @@
   border-radius: 3.2cqw;
   transform: rotateZ(-7deg);
 }
+.project-controls {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 2vw;
+  align-items: start;
+}
+.project-playback {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.project-playback:hover { border-color: var(--accent-text); }
 .projects-picker {
   display: grid;
   grid-auto-flow: column;

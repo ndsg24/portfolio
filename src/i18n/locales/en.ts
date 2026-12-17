@@ -24,6 +24,8 @@ const en = {
     legado: "Browse a family caterer’s menu in Concepción, choose a table setting and request a quote for your event.",
     conceoutlet: "Wholesale clothing and footwear storefront concept with a catalog organized by brand and orders via WhatsApp.",
     site: "Visit site",
+    pause: "Pause slideshow",
+    play: "Play slideshow",
     demo: "View demo",
   },
   hero: {
