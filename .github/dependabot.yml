@@ -4,7 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # typescript-eslint 8.76 supports TypeScript <6.1. Revisit before migrating to v7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
+      translations:
+        patterns: ["i18next", "react-i18next"]
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
