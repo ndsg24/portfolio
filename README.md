@@ -51,11 +51,14 @@ src/
 ## 🚀 Desarrollo local
 
 ```bash
-npm install
+npm ci --ignore-scripts
 npm run dev        # servidor de desarrollo
 npm run lint       # ESLint
 npm run typecheck  # verificación de tipos
 npm run build      # build de producción
+npx playwright install chromium --only-shell
+npm test           # Chromium sobre dist
+npm run check:site # dominio público y cabeceras de Cloudflare
 npm run preview    # previsualizar el build
 ```
 
@@ -71,3 +74,9 @@ Tras publicar en GitHub Pages, el sitemap para Search Console es `https://danisi
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nelson-daniel-dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ndsg24)
+
+## Descubrimiento y seguridad
+
+La compilación genera `robots.txt`, `sitemap.xml` y `llms.txt` desde el mismo perfil. El sitemap enumera las tres URL canónicas y sus alternativas. La raíz comparte la canónica española para evitar duplicados. El archivo `llms.txt` es un índice complementario para lectores automáticos. La fuente principal es el HTML visible y sus datos estructurados.
+
+Consulta los [controles de seguridad](SECURITY.md) y las [cabeceras de producción](scripts/securityHeaders.json).

@@ -9,10 +9,10 @@ const url = new URL(window.location.href)
 const legacy = url.searchParams.get('lang')
 const explicitLanguage = pathLanguage(url.pathname)
 const language = explicitLanguage ?? (isLanguageCode(legacy) ? legacy : null)
-  ?? getStoredLanguagePreference() ?? navigator.languages.map(tag => tag.split('-')[0]).find(isLanguageCode)
+  ?? getStoredLanguagePreference() ?? (navigator.languages ?? [navigator.language]).map(tag => tag.split('-')[0]).find(isLanguageCode)
   ?? defaultLanguage
 
-// Project Pages serves one fallback document for legacy query-string URLs.
+// Preserve explicit language URLs and historical ?lang= links.
 const destination = localLanguageUrl(language, url)
 const isEntry = url.pathname === siteUrl.pathname || url.pathname === siteUrl.pathname + 'index.html'
 if (destination.href !== url.href && (explicitLanguage || isEntry)) {

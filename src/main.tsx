@@ -16,7 +16,14 @@ if (!rootElement) {
   throw new Error('Root element #root was not found.')
 }
 
-createRoot(rootElement).render(
+// Keep the original, localized document available if React or a lazy chunk fails.
+const fallback = rootElement.cloneNode(true) as HTMLElement
+createRoot(rootElement, {
+  onUncaughtError() {
+    console.error('Portfolio rendering failed. Restoring the static page.')
+    rootElement.replaceWith(fallback)
+  },
+}).render(
   <StrictMode>
     <App />
   </StrictMode>,

@@ -1,7 +1,7 @@
 import type { PointerEvent } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { profile } from '../../i18n/profile'
-import HeroWatermark from './HeroWatermark'
+import { profile } from '../../i18n/profile.ts'
+import HeroWatermark from './HeroWatermark.tsx'
 
 type Props = { title: string; statement: string; contact: string; work: string }
 

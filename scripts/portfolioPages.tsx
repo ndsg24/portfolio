@@ -1,11 +1,16 @@
-import ProfileDocument from './ProfileDocument'
+import ProfileDocument from './ProfileDocument.tsx'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Plugin } from 'vite'
-import { content } from '../src/i18n/content'
-import { languages, defaultLanguage } from '../src/i18n/languages'
-import { languageUrl, pathLanguage, profile, siteUrl } from '../src/i18n/profile'
-import { seoContent } from '../src/i18n/seo'
-import type { LanguageCode } from '../src/shared/types'
+import { content } from '../src/i18n/content.ts'
+import { languages, defaultLanguage } from '../src/i18n/languages.ts'
+import { languageUrl, pathLanguage, profile, siteUrl } from '../src/i18n/profile.ts'
+import { seoContent } from '../src/i18n/seo.ts'
+import type { LanguageCode } from '../src/shared/types.ts'
+
+const alternates = [
+  ...languages.map(({ code }) => ({ lang: code, href: languageUrl(code).href })),
+  { lang: 'x-default', href: languageUrl(defaultLanguage).href },
+]
 
 function profileHead(language: LanguageCode) {
   const { title, description, shareTitle, shareDescription, locale } = seoContent[language]
@@ -16,12 +21,17 @@ function profileHead(language: LanguageCode) {
     '@type': 'ProfilePage',
     '@id': url + '#profile',
     url, inLanguage: language, name: title, description,
+    isPartOf: {
+      '@type': 'WebSite', '@id': siteUrl.href + '#website',
+      name: profile.name, url: siteUrl.href, inLanguage: languages.map(({ code }) => code),
+    },
+    primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
     mainEntity: {
       '@type': 'Person', '@id': siteUrl.href + '#person',
       name: profile.name, alternateName: profile.fullName,
       url: siteUrl.href, jobTitle: profile.role,
+      description, knowsLanguage: languages.map(({ code }) => code),
       homeLocation: { '@type': 'Country', name: 'Chile' },
-      knowsLanguage: ['es', 'pt', 'en'],
       knowsAbout: content[language].stack.groups.flatMap(group => group.items),
       sameAs: [profile.linkedIn, profile.github],
     },
@@ -31,8 +41,7 @@ function profileHead(language: LanguageCode) {
     <meta name="description" content={description} />
     <meta name="author" content={profile.fullName} />
     <link rel="canonical" href={url} />
-    {languages.map(({ code }) => <link key={code} rel="alternate" hrefLang={code} href={languageUrl(code).href} />)}
-    <link rel="alternate" hrefLang="x-default" href={languageUrl(defaultLanguage).href} />
+    {alternates.map(({ lang, href }) => <link key={lang} rel="alternate" hrefLang={lang} href={href} />)}
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={shareTitle} />
@@ -42,6 +51,7 @@ function profileHead(language: LanguageCode) {
     {languages.filter(item => item.code !== language).map(({ code }) =>
       <meta key={code} property="og:locale:alternate" content={seoContent[code].locale} />)}
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={profile.name + ' · ' + profile.role} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -62,19 +72,46 @@ function renderPage(template: string, language: LanguageCode) {
 }
 
 function sitemap() {
-  const entries = languages.map(({ code }) => '  <url><loc>' + languageUrl(code).href + '</loc></url>')
-  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...entries, '</urlset>', ''].join('\n')
+  const links = alternates.map(({ lang, href }) =>
+    '    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + '"/>')
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...languages.flatMap(({ code }) => [
+      '  <url>', '    <loc>' + languageUrl(code).href + '</loc>', ...links, '  </url>',
+    ]),
+    '</urlset>', '',
+  ].join('\n')
+}
+
+function discoveryFiles() {
+  return {
+    'sitemap.xml': sitemap(),
+    'robots.txt': ['User-agent: *', 'Allow: /', '', 'Sitemap: ' + new URL('sitemap.xml', siteUrl).href, ''].join('\n'),
+    'llms.txt': [
+      '# ' + profile.name + ' — ' + profile.role, '',
+      '> ' + profile.fullName + ' · Chile', '',
+      '## Portfolio', '',
+      ...languages.map(({ code, name }) =>
+        '- [' + name + '](' + languageUrl(code).href + '): ' + seoContent[code].description),
+      '', '## Profiles', '', '- [LinkedIn](' + profile.linkedIn + ')', '- [GitHub](' + profile.github + ')', '',
+    ].join('\n'),
+  }
 }
 
 export function portfolioPages(): Plugin {
+  const files = discoveryFiles()
   return {
     name: 'portfolio-static-pages',
     enforce: 'post',
     configureServer(server) {
-      server.middlewares.use(siteUrl.pathname + 'sitemap.xml', (_req, res) => {
-        res.setHeader('Content-Type', 'application/xml; charset=utf-8')
-        res.end(sitemap())
-      })
+      for (const [fileName, source] of Object.entries(files)) {
+        server.middlewares.use(siteUrl.pathname + fileName, (_req, res) => {
+          const type = fileName.endsWith('.xml') ? 'application/xml' : 'text/plain'
+          res.setHeader('Content-Type', type + '; charset=utf-8')
+          res.end(source)
+        })
+      }
     },
     transformIndexHtml: {
       order: 'post',
@@ -97,7 +134,9 @@ export function portfolioPages(): Plugin {
         for (const { code } of languages) {
           this.emitFile({ type: 'asset', fileName: code + '/index.html', source: renderPage(template, code) })
         }
-        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() })
+        for (const [fileName, source] of Object.entries(files)) {
+          this.emitFile({ type: 'asset', fileName, source })
+        }
       },
     },
   }
