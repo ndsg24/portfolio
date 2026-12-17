@@ -2,20 +2,20 @@
   "name": "Daniel Silva",
   "short_name": "Daniel",
   "description": "Portfolio de Nelson Daniel Silva Gutierrez, Senior Full Stack Engineer y Tech Lead.",
-  "start_url": "/portfolio/",
-  "scope": "/portfolio/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#08090b",
   "theme_color": "#08090b",
   "icons": [
     {
-      "src": "/portfolio/favicon.svg?v=2",
+      "src": "/favicon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/portfolio/apple-touch-icon.png?v=2",
+      "src": "/apple-touch-icon.png?v=2",
       "sizes": "180x180",
       "type": "image/png"
     }
