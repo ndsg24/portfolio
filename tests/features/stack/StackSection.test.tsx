@@ -68,3 +68,63 @@ it('Should keep layer controls, tools and diagram selection in sync', () => {
   expect(previous).toBeDisabled()
   expect(screen.queryByText('React')).not.toBeInTheDocument()
 })
+
+function startLastLayer() {
+  jest.useFakeTimers()
+  const { container } = mount(<StackSection onBackdropPauseChange={jest.fn()} />)
+  act(() => {
+    visibility(1)
+  })
+  const last = screen.getAllByRole('radio').at(-1)
+  if (!last) throw new Error('Missing last layer')
+  fireEvent.click(last)
+  return { container, last }
+}
+
+it('Should restart only after the base plate completes its release animation', () => {
+  const { container, last } = startLastLayer()
+  act(() => {
+    jest.advanceTimersByTime(7000)
+  })
+  fireEvent.click(last)
+  act(() => {
+    jest.advanceTimersByTime(2000)
+  })
+  expect(container.querySelector('.stack-plates')).toHaveAttribute('data-disassembling', 'false')
+  act(() => {
+    jest.advanceTimersByTime(6000)
+  })
+  expect(container.querySelector('.stack-plates')).toHaveAttribute('data-disassembling', 'true')
+  const base = container.querySelector('[data-layer="infrastructure"]')
+  if (!base) throw new Error('Missing first layer')
+  const finish = (animationName: string) =>
+    fireEvent(base, Object.assign(new Event('animationend', { bubbles: true }), { animationName }))
+  finish('unrelated')
+  expect(last).toBeChecked()
+  finish('stack-release')
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+})
+
+it('Should cancel a running release immediately when reduced motion is enabled', () => {
+  startLastLayer()
+  act(() => {
+    jest.advanceTimersByTime(8000)
+  })
+  motion.matches = true
+  act(() => {
+    motion.dispatchEvent(new Event('change'))
+  })
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+  expect(screen.getByRole('button', { name: copy.stack.playTour })).toBeInTheDocument()
+})
+
+it('Should wrap without animation when playback is explicitly enabled in reduced motion', () => {
+  motion.matches = true
+  const { container } = startLastLayer()
+  fireEvent.click(screen.getByRole('button', { name: copy.stack.playTour }))
+  act(() => {
+    jest.advanceTimersByTime(8000)
+  })
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+  expect(container.querySelector('.stack-plates')).toHaveAttribute('data-disassembling', 'false')
+})

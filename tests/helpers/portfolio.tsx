@@ -1,3 +1,4 @@
+import type { NavigationTarget } from '../../src/features/navigation/navigation'
 import { stubGlobal } from './browser'
 import { beforeAll, beforeEach, jest } from '@jest/globals'
 import { render } from '@testing-library/react'
@@ -16,13 +17,11 @@ beforeAll(async () => {
     interpolation: { escapeValue: false },
   })
 })
-export function mount(children: ReactNode) {
+export function mount(children: ReactNode, activeSection: NavigationTarget = '#principles') {
   return render(
     <I18nextProvider i18n={i18n}>
       <PortfolioProvider>
-        <NavigationContext.Provider value={{ activeSection: '#principles' }}>
-          {children}
-        </NavigationContext.Provider>
+        <NavigationContext.Provider value={{ activeSection }}>{children}</NavigationContext.Provider>
       </PortfolioProvider>
     </I18nextProvider>,
   )

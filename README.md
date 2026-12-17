@@ -63,11 +63,8 @@ Open the URL printed by Vite. Try `/es/`, `/en/` or `/pt/` to preview a specific
 ## Verify a change
 
 ```bash
-npm run check
-npm run test:coverage
-npm run build
 npx --no-install playwright install chromium --only-shell
-npm run test:e2e
+npm run check:push
 ```
 
 `npm run check` runs Prettier, ESLint, Stylelint, TypeScript and Jest. Use `npm run format` to apply formatting. Playwright runs Chromium against the build in `dist/`. To inspect it yourself, run `npm run preview`.
@@ -81,14 +78,16 @@ Start each test title with **Should** and a verb in English. Run a single suite 
 
 | [Jest minimums](jest.config.mjs) | Statements | Branches | Functions | Lines |
 | -------------------------------- | ---------: | -------: | --------: | ----: |
-| Global coverage                  |        84% |      72% |       87% |   85% |
+| Global coverage                  |        95% |      95% |       95% |   95% |
 
 </details>
 
 <details>
 <summary><strong>Commits, deployment and production checks</strong></summary>
 
-Husky runs `npm run check` before each commit. Write messages in English using [Conventional Commits](commitlint.config.mjs), for example `test(navigation): cover keyboard focus`.
+Husky runs `npm run check` before each commit. Before each push, `npm run check:push` checks formatting and linting, runs Jest with coverage, type-checks and builds the site, then runs Playwright against that build. Any failure blocks the push. Install Chromium once using the command above and repeat after Playwright upgrades.
+
+Write messages in English using [Conventional Commits](commitlint.config.mjs), for example `test(navigation): cover keyboard focus`.
 
 [GitHub Actions](.github/workflows/pages.yml) checks commit messages, dependencies, formatting, linting, coverage, the build and browser tests. Successful pushes to `main` publish `dist/` to GitHub Pages.
 

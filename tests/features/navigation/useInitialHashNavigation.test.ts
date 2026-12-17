@@ -48,3 +48,28 @@ it('Should align a deferred section when it mounts and reset repeated links', as
   fireEvent.click(link)
   expect(reset).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
 })
+
+it('Should follow hash changes to an alias and ignore modified clicks', () => {
+  jest.useFakeTimers()
+  const work = section('work')
+  work.className = 'timeline-anchor'
+  work.innerHTML = '<span id="older-role"></span><a href="#work">Work</a>'
+  renderHook(() => {
+    useInitialHashNavigation(jest.fn())
+  })
+  function change(hash: string) {
+    history.replaceState(null, '', hash)
+    window.dispatchEvent(new Event('hashchange'))
+    jest.advanceTimersByTime(32)
+  }
+  change('#unknown')
+  expect(work.scrollIntoView.mock.calls).toHaveLength(0)
+  change('#older-role')
+  change('#work')
+  expect(work.scrollIntoView.mock.calls).toHaveLength(2)
+  const link = work.querySelector('a')
+  if (!link) throw new Error('Missing link')
+  fireEvent.click(link, { ctrlKey: true })
+  fireEvent.click(document)
+  expect(work.scrollTo.mock.calls).toHaveLength(0)
+})

@@ -24,3 +24,12 @@ it.each([
     expect(location.pathname + location.search + location.hash).toBe(destination)
   },
 )
+
+it('Should use the primary browser locale when the language list is empty', async () => {
+  history.replaceState(null, '', '/')
+  document.documentElement.lang = 'pt'
+  jest.spyOn(navigator, 'languages', 'get').mockReturnValue([])
+  jest.spyOn(navigator, 'language', 'get').mockReturnValue('pt-BR')
+  await import('../../src/i18n/config')
+  expect(location.pathname).toBe('/pt/')
+})
