@@ -22,7 +22,37 @@ void main() {
   vec3 film = vec3(cos(uv * vec2(phase, angle)) * 0.6 + 0.4, cos(angle + phase) * 0.5 + 0.5);
   film = cos(film * cos(vec3(phase, angle, 2.5)) * 0.5 + 0.5);
   float fold = smoothstep(0.70, 0.99, dot(film, vec3(0.30, 0.50, 0.20)));
-#ifdef CHROME
+#ifdef RIBBONS
+  // Sweep the Iridescence field across a fan of thin, reflective ribbons.
+  float t = uTime - 8.0;
+  bool portrait = uResolution.x < uResolution.y;
+  vec2 p = portrait ? vec2(1.0 - st.y, st.x) : st;
+  float x = p.x;
+  float bend = 0.065 * sin(5.0 * x - t) + 0.045 * (film.g - film.r);
+  float axis = 0.24 - 0.83 * x + 1.82 * x * x + bend;
+  if (portrait) axis = 0.53 + 1.4 * x + bend;
+  float twist = sin(5.8 * x + t * 0.6 - 1.8);
+  float spread = 0.07 + 0.19 * sqrt(twist * twist + 0.006);
+  float v = (p.y - axis) / spread;
+  float edge = smoothstep(0.0, 0.9, abs(v));
+  float visible = portrait ? 1.0 - smoothstep(0.16, 0.41, x)
+                           : 1.0 - smoothstep(0.32, 0.58, x) + smoothstep(0.79, 1.0, x);
+  float band = (v + 0.17 * v * v + 0.13 * film.r) * 9.0;
+  float fresnel = fract(band);
+  float aa = clamp(fwidth(band), 0.008, 0.48);
+  float glint = (1.0 - smoothstep(0.02, 0.06 + aa, abs(fresnel - 0.5))) * (1.0 - aa);
+  float wave = exp(-abs(v) * 1.65) * (0.48 + 0.52 * fold);
+  float glow = exp(-abs(v) * 0.65);
+  vec3 base = mix(vec3(0.025, 0.028, 0.052), vec3(0.963, 0.965, 0.98), uLight);
+  vec3 blue = vec3(0.18, 0.23, 0.95);
+  vec3 tint = mix(blue, vec3(0.63, 0.31, 0.99), smoothstep(-0.5, 0.65, v + film.r - 0.6));
+  vec3 rim = mix(vec3(0.46, 0.88, 1.0), vec3(0.94, 0.84, 1.0), fold);
+  vec3 sheen = mix(tint, rim, glint * 0.85 + 0.15 * fresnel);
+  float intensity = 0.15 * glow + 0.56 * wave + (1.0 - edge) * (0.4 * glint + 0.19 * fresnel);
+  vec3 color = mix(base, sheen, visible * clamp(intensity, 0.0, 1.0));
+  float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) - 0.5;
+  fragColor = vec4(color + grain * 0.028, 1.0);
+#elif defined(CHROME)
   // Glancing highlights along the folds, with a subtle grain like the cover.
   float t = uTime - 8.0;
   float x = st.x - 0.58 * st.y + 0.18 * sin(3.4 * st.y + t * 0.7)

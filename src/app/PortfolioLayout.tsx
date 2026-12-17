@@ -91,7 +91,9 @@ export default function PortfolioLayout() {
           <About language={currentLanguage} theme={theme} Paragraph={BlurText}>
             <ReactBitsBackground effect="andes" speed={0.5} />
           </About>
-          <Faq language={currentLanguage} />
+          <Faq language={currentLanguage}>
+            <ReactBitsBackground effect="ribbons" speed={0.78} />
+          </Faq>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
             <Contact />
             <Footer />

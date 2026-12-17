@@ -64,7 +64,12 @@
 }
 
 [data-starting='faq'] body,
-.faq-section,
+.faq-section {
+  --effect-poster:
+    radial-gradient(ellipse 54% 34% at 0% 88%, #5743e6a6, transparent),
+    radial-gradient(ellipse 36% 28% at 100% 0%, #8059f480, transparent), var(--bg);
+}
+
 [data-starting='principles'] body,
 [data-starting='stack'] body,
 .bruma-backdrop {

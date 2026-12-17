@@ -16,6 +16,7 @@ const fragments = {
   orbit: grainient.replace('#version 300 es', '#version 300 es\n#define ORBIT'),
   filaments: grainient.replace('#version 300 es', '#version 300 es\n#define FILAMENTS'),
   bruma,
+  ribbons: iridescence.replace('#version 300 es', '#version 300 es\n#define RIBBONS'),
   chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),
 }
 
