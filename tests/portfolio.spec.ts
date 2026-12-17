@@ -80,3 +80,27 @@ test('mobile entry keeps historical language and section links', async ({ page }
   await expect(page.locator('.contact-primary')).toBeInViewport()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
+
+test('portrait cover keeps navigation clear of the name and actions', async ({ page }) => {
+  for (const [width, height, code] of [[320, 568, 'pt'], [390, 844, 'es'], [430, 932, 'en']] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/' + code + '/')
+    await page.locator('.hero-copy').waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    const bounds = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      return {
+        above: box('.hero-copy').top - box('.topbar').bottom,
+        below: box('.section-rail').top - box('.hero-actions').bottom,
+        bottom: box('.section-rail').bottom,
+        width: document.documentElement.scrollWidth,
+      }
+    })
+    expect(bounds.above).toBeGreaterThan(12)
+    expect(bounds.below).toBeGreaterThan(12)
+    expect(bounds.bottom).toBeLessThan(height)
+    expect(bounds.width).toBe(width)
+  }
+  await page.locator('.section-rail a[href="#work"]').click()
+  await expect(page.locator('.section-rail a[href="#work"]')).toHaveAttribute('aria-current', 'location')
+})

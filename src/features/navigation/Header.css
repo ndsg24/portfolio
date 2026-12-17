@@ -268,3 +268,10 @@
     transition: none;
   }
 }
+
+@media (max-width: 680px) and (orientation: portrait) {
+  .topbar[data-glass="false"] {
+    padding-top: calc(8px + env(safe-area-inset-top));
+    min-height: calc(72px + env(safe-area-inset-top));
+  }
+}
