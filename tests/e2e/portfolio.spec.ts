@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import headers from '../scripts/securityHeaders.json' with { type: 'json' }
-import { languages } from '../src/i18n/languages'
-import { languageUrl, profile } from '../src/i18n/profile'
+import headers from '../../scripts/securityHeaders.json' with { type: 'json' }
+import { languages } from '../../src/i18n/languages'
+import { languageUrl, profile } from '../../src/i18n/profile'
 
-test('sitemap lists only canonical translations with reciprocal links', async ({ page }) => {
+test('Should list only canonical translations with reciprocal links', async ({ page }) => {
   await page.goto('/sitemap.xml')
   const records = await page.evaluate(() =>
     Array.from(
@@ -26,7 +26,7 @@ test('sitemap lists only canonical translations with reciprocal links', async ({
 test.describe('initial HTML without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   for (const { code } of languages) {
-    test(code, async ({ page }) => {
+    test(`Should render the static profile in ${code}`, async ({ page }) => {
       const url = languageUrl(code)
       const response = await page.goto(url.pathname)
       for (const [key, value] of Object.entries(headers)) expect(await response?.headerValue(key)).toBe(value)
@@ -56,7 +56,7 @@ test.describe('initial HTML without JavaScript', () => {
   }
 })
 
-test('localized navigation, theme and lazy modules under CSP', async ({ page }) => {
+test('Should support localized navigation, theme and lazy modules under CSP', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
@@ -74,7 +74,7 @@ test('localized navigation, theme and lazy modules under CSP', async ({ page }) 
   expect(errors).toEqual([])
 })
 
-test('invalid preferences cannot redirect outside the portfolio', async ({ page }) => {
+test('Should reject external redirects from invalid preferences', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       get() {
@@ -87,14 +87,14 @@ test('invalid preferences cannot redirect outside the portfolio', async ({ page 
   await expect(page).toHaveURL('http://127.0.0.1:4173/en/#unknown')
 })
 
-test('a failed contact chunk restores the static document', async ({ page }) => {
+test('Should restore the static document when the contact chunk fails', async ({ page }) => {
   await page.route('**/assets/Contact-*.js', (route) => route.abort())
   await page.goto('/es/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
   await expect(page.locator('.profile-document #contact a').first()).toHaveAttribute('href', profile.linkedIn)
 })
 
-test('mobile entry keeps historical language and section links', async ({ page }) => {
+test('Should preserve historical mobile language and section links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?lang=pt#contact')
   await expect(page).toHaveURL(/\/pt\/#contact$/)
@@ -102,7 +102,7 @@ test('mobile entry keeps historical language and section links', async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
-test('portrait cover keeps navigation clear of the name and actions', async ({ page }) => {
+test('Should keep navigation clear of the name and actions in portrait mode', async ({ page }) => {
   for (const [width, height, code] of [
     [320, 568, 'pt'],
     [390, 844, 'es'],

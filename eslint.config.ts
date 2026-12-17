@@ -38,6 +38,22 @@ export default defineConfig(
       curly: ['error', 'multi-line'],
     },
   },
+  {
+    files: ['tests/**/*.{test,spec}.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          'CallExpression[callee.name=/^(it|test)$/]',
+          'CallExpression[callee.callee.property.name="each"]',
+        ].map((call) => ({
+          selector:
+            call + ':not([arguments.0.value=/^Should /]):not([arguments.0.quasis.0.value.raw=/^Should /])',
+          message: 'Start each test title with "Should " followed by a verb.',
+        })),
+      ],
+    },
+  },
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   prettier,
 )

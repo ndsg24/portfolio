@@ -64,6 +64,11 @@ npm run check:site  # Check the public domain and Cloudflare headers
 npm run preview
 ```
 
+Unit tests use Jest and React Testing Library. Mirror each source path under `tests/`, for example
+`src/features/hero/Hero.tsx` maps to `tests/features/hero/Hero.test.tsx`. Keep Playwright specs in `tests/e2e/`
+and shared test utilities in `tests/helpers/`. Start each test title with `Should` and a verb in English.
+Run `npm run test:unit` for Jest or `npm run test:coverage` to check the coverage thresholds.
+
 Write commit messages in English using Conventional Commits, for example `test(navigation): cover keyboard focus`.
 Husky runs `npm run check` before each commit and validates the message with commitlint.
 CI also checks the commit range, coverage and browser tests. Run `npm test` after building to run both suites.
