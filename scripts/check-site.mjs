@@ -20,6 +20,6 @@ for (const code of ['es', 'en', 'pt']) {
 assert.ok((await (await check('robots.txt')).text()).includes('Sitemap: ' + new URL('sitemap.xml', site)))
 assert.ok((await (await check('sitemap.xml')).text()).includes('xhtml:link'))
 await check('llms.txt')
-await check('daniel-silva-social.jpg')
+await check('daniel-silva-andes.jpg')
 assert.equal((await check('https://www.danisilva.dev/es/', 301)).headers.get('location'), site + 'es/')
 console.log('Production checks passed')

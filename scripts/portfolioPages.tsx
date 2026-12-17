@@ -38,7 +38,7 @@ const alternates: { lang: LanguageCode | 'x-default'; href: string }[] = [
 function profileHead(language: LanguageCode) {
   const { title, description, shareTitle, shareDescription, locale } = seoContent[language]
   const url = languageUrl(language).href
-  const image = new URL('daniel-silva-social.jpg', siteUrl).href
+  const image = new URL('daniel-silva-andes.jpg', siteUrl).href
   const data = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',

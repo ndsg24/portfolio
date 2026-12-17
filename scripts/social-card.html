@@ -4,93 +4,214 @@
   <title>Daniel Silva · Social card</title>
   <style>
     @font-face {
-      font-family: Inter Tight;
+      font-family: 'Inter Tight';
       src: url('../src/assets/fonts/inter-tight-latin.woff2');
       font-weight: 100 900;
     }
-    * {
-      box-sizing: border-box;
-    }
-    html,
     body {
       margin: 0;
-    }
-    main {
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      position: relative;
-      isolation: isolate;
-      background:
-        radial-gradient(ellipse at 98% -5%, #605f81 0%, transparent 48%),
-        radial-gradient(ellipse at 75% 83%, #313c54, transparent 56%),
-        linear-gradient(115deg, #101319 14%, #1a202e 67%, #363745);
+      background: #08090b;
       color: #f7f7f3;
+      text-align: center;
       font-family: 'Inter Tight', sans-serif;
     }
-    header,
-    h1,
-    p {
-      position: absolute;
-      left: 80px;
-      margin: 0;
-    }
-    header {
-      top: 66px;
-    }
-    header img {
-      width: 133px;
-      display: block;
-    }
-    h1 {
-      top: 159px;
-      font-size: 149px;
-      font-weight: 660;
-      line-height: 0.87;
-      letter-spacing: -0.065em;
-    }
-    p {
-      bottom: 72px;
-      font-size: 38px;
-      font-weight: 480;
-      letter-spacing: -0.035em;
-    }
-    .emblem {
-      position: absolute;
-      width: 510px;
-      height: 468px;
-      top: 74px;
-      right: 63px;
-      transform: rotate(-9deg) skewY(-3deg);
-      filter: drop-shadow(12px 26px 24px #0d101991);
-      z-index: -1;
-    }
-    .slice {
+    canvas {
       position: absolute;
       inset: 0;
-      mask: url('../public/dani-isotipo-carbon.svg') center / contain no-repeat;
-      background: linear-gradient(142deg, #a9b784 5%, #242c45 27%, #697189 51%, #161a26 80%);
-      transform: translate(var(--offset), var(--offset));
+      z-index: -1;
     }
-    .face {
-      background: linear-gradient(140deg, #f0ffc2 6%, #c1ff00 38%, #ace400 67%, #ddff78 96%);
+    img {
+      margin-top: 64px;
+      width: 158px;
+    }
+    h1 {
+      margin: 42px 0 16px;
+      font-size: 112px;
+      font-weight: 710;
+      line-height: 1;
+      letter-spacing: -0.028em;
+      word-spacing: 0.04em;
+    }
+    p {
+      margin: 0;
+      font-size: 42px;
+      font-weight: 510;
+      letter-spacing: -0.02em;
     }
   </style>
-  <main>
-    <header><img src="../public/logo-mark.svg" alt="DANI" /></header>
-    <h1>Daniel<br />Silva</h1>
-    <p>Senior Full Stack Engineer</p>
-    <div class="emblem" aria-hidden="true">
-      <div class="slice face"></div>
-    </div>
-  </main>
+  <canvas width="1200" height="630" aria-hidden="true"></canvas>
+  <img src="../public/logo-mark.svg" alt="DANI" />
+  <h1>Daniel Silva</h1>
+  <p>Senior Full Stack Engineer</p>
   <script>
-    const emblem = document.querySelector('.emblem')
-    for (let offset = 1; offset <= 32; offset++) {
-      const slice = document.createElement('div')
-      slice.className = 'slice'
-      slice.style.setProperty('--offset', offset + 'px')
-      emblem.prepend(slice)
+    const ctx = document.querySelector('canvas').getContext('2d')
+    // A fixed seed keeps the night sky and the Andes identical on every export.
+    let seed = 2026
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+      return seed / 4294967296
     }
+    const sky = ctx.createRadialGradient(600, 560, 0, 600, 560, 635)
+    for (const [at, color] of [
+      [0, '#fff2cf'],
+      [0.15, '#ffbdad'],
+      [0.28, '#9576df'],
+      [0.44, '#373885'],
+      [0.69, '#1b204a'],
+      [1, '#080910'],
+    ])
+      sky.addColorStop(at, color)
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 1200, 630)
+    for (let i = 0; i < 780; i++) {
+      const x = random() * 1200,
+        y = random() * 505
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + random() * 0.75) + ')'
+      ctx.beginPath()
+      ctx.arc(x, y, random() ** 4 * 1.2 + 0.25, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    function ridge(points, roughness) {
+      const heights = []
+      function split(x, y, endX, endY) {
+        if (endX - x <= 1) {
+          heights[x] = y
+          return
+        }
+        const mid = Math.floor((x + endX) / 2)
+        const height = (y + endY) / 2 + (random() - 0.5) * roughness * (endX - x) ** 0.8
+        split(x, y, mid, height)
+        split(mid, height, endX, endY)
+      }
+      points.slice(1).forEach(([x, y], i) => split(...points[i], x, y))
+      return heights
+    }
+    function range(points, top, bottom, roughness, ice) {
+      const peaks = ridge(points, roughness)
+      const shade = ctx.createLinearGradient(0, 350, 0, 600)
+      shade.addColorStop(0, top)
+      shade.addColorStop(1, bottom)
+      ctx.fillStyle = shade
+      peaks.forEach((y, x) => ctx.fillRect(x, y, 1, 630 - y))
+      if (!ice) return
+      // Broken snow fields follow the slope of each summit.
+      const snow = ridge(
+        [
+          [0, 410],
+          [260, 437],
+          [600, 472],
+          [950, 431],
+          [1200, 389],
+        ],
+        0.98,
+      )
+      const rock = ridge(
+        [
+          [0, 0],
+          [1200, 0],
+        ],
+        0.7,
+      )
+      for (let x = 0; x < 1200; x++) {
+        const y = peaks[x]
+        const side = x < 600 ? 1 : -1
+        for (let v = 0; v < 145; v++) {
+          const k = Math.round(x + side * v * 0.55 + Math.sin(x / 23 + v / 17) * v * 0.12)
+          const m = Math.min(1180, Math.max(20, k))
+          const face = (side * (peaks[m + 15] - peaks[m - 15])) / 30
+          const depth = y + v - peaks[m]
+          const edge = side * (peaks[m + 4] - peaks[m - 4])
+          const light = 0.4 + face * 0.6 + edge * 0.045
+          const ice =
+            snow[m] - y - v + 18 * face + random() * 14 + rock[Math.floor((x + v * 0.4) % 1200)] * 0.24
+          const opacity = Math.max(0, Math.min(1, light)) * (ice > 0 ? 0.9 : 0.2) * Math.max(0, 1 - v / 145)
+          ctx.fillStyle = depth < 0 ? '#22204e' : '#dbdfff'
+          ctx.globalAlpha = opacity
+          ctx.fillRect(x, Math.round(y) + v, 1, 1)
+        }
+      }
+      ctx.globalAlpha = 1
+    }
+    range(
+      [
+        [0, 375],
+        [248, 432],
+        [350, 403],
+        [413, 442],
+        [498, 428],
+        [653, 478],
+        [820, 415],
+        [876, 433],
+        [1102, 340],
+        [1200, 378],
+      ],
+      '#9b89f3',
+      '#393566',
+      0.65,
+    )
+    range(
+      [
+        [0, 371],
+        [65, 343],
+        [130, 399],
+        [201, 357],
+        [334, 470],
+        [423, 464],
+        [491, 495],
+        [635, 538],
+        [783, 482],
+        [859, 473],
+        [988, 370],
+        [1020, 393],
+        [1120, 317],
+        [1200, 376],
+      ],
+      '#363475',
+      '#10122a',
+      0.89,
+      true,
+    )
+    range(
+      [
+        [0, 396],
+        [131, 463],
+        [220, 435],
+        [366, 526],
+        [485, 535],
+        [570, 559],
+        [737, 517],
+        [790, 519],
+        [977, 459],
+        [1120, 394],
+        [1200, 441],
+      ],
+      '#242455',
+      '#0c0d1e',
+      0.55,
+    )
+    range(
+      [
+        [0, 459],
+        [160, 510],
+        [248, 502],
+        [429, 551],
+        [585, 594],
+        [810, 549],
+        [1020, 510],
+        [1200, 437],
+      ],
+      '#131534',
+      '#07080f',
+      0.48,
+    )
+    const pixels = ctx.getImageData(0, 0, 1200, 630)
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const noise = (random() - 0.5) * 6
+      for (let c = 0; c < 3; c++) pixels.data[i + c] += noise
+    }
+    ctx.putImageData(pixels, 0, 0)
   </script>
 </html>
