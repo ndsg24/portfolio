@@ -122,9 +122,7 @@ html:has(.case-dialog[open]) {
   height: 100%;
   display: grid;
   grid-template:
-    'title visual' 1fr
-    'reading visual' auto
-    'actions visual' 1fr
+    'copy visual' minmax(0, 1fr)
     'controls controls' auto / minmax(0, 0.94fr) minmax(0, 1.06fr);
   gap: var(--case-gap) 5vw;
   padding: calc(var(--case-bar) + var(--case-gap)) max(var(--page-gutter), env(safe-area-inset-right))
@@ -139,6 +137,14 @@ html:has(.case-dialog[open]) {
   z-index: -1;
   background: var(--projects-poster);
   opacity: 0.32;
+}
+
+.case-viewer-body {
+  grid-area: copy;
+  align-self: center;
+  display: grid;
+  grid-template-areas: 'title' 'reading' 'actions';
+  gap: var(--case-gap);
 }
 
 .case-heading {
@@ -187,7 +193,7 @@ html:has(.case-dialog[open]) {
 }
 
 .case-path {
-  padding-left: 1.8em;
+  padding-left: 2.2em;
   list-style: decimal-leading-zero;
 }
 
@@ -227,6 +233,7 @@ html:has(.case-dialog[open]) {
   width: min(95%, 88dvh);
   aspect-ratio: 1.6;
   perspective: 1200px;
+  isolation: isolate;
 }
 
 .case-visual img {
@@ -364,6 +371,10 @@ html:has(.case-dialog[open]) {
     padding-bottom: max(1.8dvh, env(safe-area-inset-bottom));
   }
 
+  .case-viewer-body {
+    display: contents;
+  }
+
   .case-visual {
     height: 68%;
     width: auto;
@@ -476,5 +487,120 @@ html:has(.case-dialog[open]) {
   .case-actions .project-action {
     padding: 4px 10px;
     min-height: 40px;
+  }
+}
+
+.case-zoom {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  transform: translateZ(0);
+}
+
+.case-zoom svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 4px 16px #0003;
+}
+
+.case-devices svg {
+  width: 18px;
+}
+
+.case-zoom:hover svg,
+.case-zoom:focus-visible svg,
+.case-devices button[aria-pressed='true'] {
+  background: var(--brand-lime);
+  color: var(--carbon);
+}
+
+.case-viewer[data-preview] {
+  grid-template:
+    'visual' minmax(0, 1fr)
+    'devices' auto / minmax(0, 1fr);
+  gap: 2dvh;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+.case-viewer[data-preview] :is(.case-viewer-body, .case-controls),
+.case-viewer[data-preview='mobile'] .case-wide,
+.case-viewer[data-preview='desktop'] .case-phone {
+  display: none;
+}
+
+[data-preview] .case-visual {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.case-viewer[data-preview] .case-visual img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+[data-preview] .case-zoom {
+  cursor: zoom-out;
+}
+
+[data-preview] .case-zoom svg {
+  bottom: calc(-2dvh - 48px);
+}
+
+.case-devices {
+  grid-area: devices;
+  justify-self: center;
+  display: flex;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+}
+
+.case-devices button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(10px, 2vw, 22px);
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (width <= 420px) {
+  .case-devices {
+    justify-self: start;
+  }
+
+  .case-devices button {
+    padding-inline: 8px;
+    gap: 4px;
   }
 }

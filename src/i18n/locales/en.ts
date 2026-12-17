@@ -84,6 +84,10 @@ const en = {
   },
   cases: {
     overview: 'Overview',
+    expand: 'Enlarge screenshot',
+    collapse: 'Back to case study',
+    desktop: 'Desktop',
+    mobile: 'Mobile',
     previousPanel: 'Previous section',
     nextPanel: 'Next section',
     close: 'Close case study',

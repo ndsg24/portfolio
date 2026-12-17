@@ -26,6 +26,10 @@ export type TranslationResource = {
   caseDetails: Record<Project['id'], { kind: string; decision: string; steps: [string, string, string] }>
   cases: {
     overview: string
+    expand: string
+    collapse: string
+    desktop: string
+    mobile: string
     previousPanel: string
     nextPanel: string
     close: string

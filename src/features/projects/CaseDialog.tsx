@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Monitor, Smartphone } from 'lucide-react'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import { content } from '../../i18n/content'
 import Header from '../navigation/Header'
@@ -19,10 +19,20 @@ export default function CaseDialog({ project, close }: { project: Project; close
     { title: cases.journey, text: null },
   ] as const
   const [index, setIndex] = useState(0)
+  const [preview, setPreview] = useState<'desktop' | 'mobile' | null>(null)
+  const zoom = useRef<HTMLButtonElement>(null)
+  const exitPreview = () => {
+    setPreview(null)
+    zoom.current?.focus({ preventScroll: true })
+  }
   const panel = panels[index] ?? panels[0]
   const next = catalog[(catalog.indexOf(project) + 1) % catalog.length]
+  const swiped = useRef(false)
   const start = useRef<{ x: number; y: number } | null>(null)
-  const move = (offset: number) => setIndex((value) => (value + panels.length + offset) % panels.length)
+  const move = (offset: number) => {
+    if (preview) setPreview(preview === 'desktop' ? 'mobile' : 'desktop')
+    else setIndex((value) => (value + panels.length + offset) % panels.length)
+  }
   const base = '/projects/' + project.image
   const dialog = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
@@ -52,13 +62,16 @@ export default function CaseDialog({ project, close }: { project: Project; close
       }}
       onCancel={(event) => {
         event.preventDefault()
-        close()
+        if (preview) exitPreview()
+        else close()
       }}
     >
       <Header onCloseCase={close} />
       <main
         className="case-viewer"
+        data-preview={preview}
         onTouchStart={(event) => {
+          swiped.current = false
           const point = event.touches[0]
           start.current = point && event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null
         }}
@@ -68,53 +81,91 @@ export default function CaseDialog({ project, close }: { project: Project; close
           start.current = null
           if (!point || !origin) return
           const delta = point.clientX - origin.x
-          if (Math.abs(delta) > Math.max(44, Math.abs(point.clientY - origin.y) * 1.5))
+          if (Math.abs(delta) > Math.max(44, Math.abs(point.clientY - origin.y) * 1.5)) {
+            swiped.current = true
             move(delta < 0 ? 1 : -1)
+          }
         }}
       >
-        <div className="case-visual" data-phone={index === 3} aria-hidden="true">
+        <div className="case-visual" data-phone={index === 3}>
           <img className="case-wide" src={base + '.jpg'} width="1280" height="800" alt="" />
           <img className="case-phone" src={base + '-mobile.jpg'} width="585" height="1266" alt="" />
+          <button
+            type="button"
+            className="case-zoom"
+            ref={zoom}
+            aria-label={preview ? cases.collapse : cases.expand}
+            onPointerDown={() => {
+              swiped.current = false
+            }}
+            onClick={(event) => {
+              if (swiped.current && event.detail) return
+              if (preview) exitPreview()
+              else
+                setPreview(
+                  index === 3 || window.matchMedia('(orientation: portrait)').matches ? 'mobile' : 'desktop',
+                )
+            }}
+          >
+            {preview ? <Minimize2 aria-hidden="true" /> : <Maximize2 aria-hidden="true" />}
+          </button>
         </div>
-        <div className="case-heading">
-          <p className="case-byline">{detail.kind}</p>
-          <h1 id="case-title">{project.name}</h1>
-        </div>
-        <div className="case-reading" aria-live="polite" aria-atomic="true">
-          <div key={index}>
-            <h2>{panel.title}</h2>
-            {panel.text ? (
-              <p>{panel.text}</p>
-            ) : (
-              <ol className="case-path">
-                {detail.steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
+        {preview && (
+          <div className="case-devices">
+            {(['desktop', 'mobile'] as const).map((device) => (
+              <button
+                key={device}
+                type="button"
+                aria-pressed={preview === device}
+                onClick={() => setPreview(device)}
+              >
+                {device === 'desktop' ? <Monitor aria-hidden="true" /> : <Smartphone aria-hidden="true" />}
+                {cases[device]}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="case-viewer-body">
+          <div className="case-heading">
+            <p className="case-byline">{detail.kind}</p>
+            <h1 id="case-title">{project.name}</h1>
+          </div>
+          <div className="case-reading" aria-live="polite" aria-atomic="true">
+            <div key={index}>
+              <h2>{panel.title}</h2>
+              {panel.text ? (
+                <p>{panel.text}</p>
+              ) : (
+                <ol className="case-path">
+                  {detail.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </div>
+          <div className="case-actions">
+            <a
+              className="project-action"
+              data-event="open_project_demo"
+              href={project.url}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {projects[project.action]}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a href="#contact">
+              {hero.ctaPrimary}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            {next && (
+              <a href={caseUrl(currentLanguage, next).pathname} aria-label={cases.next + ' · ' + next.name}>
+                {cases.next}
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
             )}
           </div>
-        </div>
-        <div className="case-actions">
-          <a
-            className="project-action"
-            data-event="open_project_demo"
-            href={project.url}
-            rel="noreferrer"
-            target="_blank"
-          >
-            {projects[project.action]}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-          <a href="#contact">
-            {hero.ctaPrimary}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-          {next && (
-            <a href={caseUrl(currentLanguage, next).pathname} aria-label={cases.next + ' · ' + next.name}>
-              {cases.next}
-              <ArrowRight size={17} aria-hidden="true" />
-            </a>
-          )}
         </div>
         <div className="case-controls">
           <button

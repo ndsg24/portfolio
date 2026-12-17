@@ -813,3 +813,26 @@ test('Should fit every case panel without scrolling in both orientations', async
     }
   }
 })
+
+test('Should inspect both screenshots and return to the selected case panel', async ({ page }) => {
+  await page.goto('/es/projects/conceoutlet/')
+  const viewer = page.locator('.case-viewer')
+  const solution = viewer.locator('.case-picker button').nth(2)
+  await solution.click()
+  await viewer.getByRole('button', { name: 'Ampliar captura' }).click()
+  await expect(viewer.locator('.case-wide')).toBeVisible()
+  await expect(viewer.locator('.case-phone')).toBeHidden()
+  await page.keyboard.press('ArrowRight')
+  await expect(viewer.locator('.case-phone')).toBeVisible()
+  await expect(viewer.locator('.case-wide')).toBeHidden()
+  await page.keyboard.press('Escape')
+  await expect(solution).toHaveAttribute('aria-pressed', 'true')
+  await expect(viewer.locator('.case-zoom')).toBeFocused()
+  await page.setViewportSize({ width: 320, height: 568 })
+  await viewer.locator('.case-zoom').click()
+  await expect(viewer.getByRole('button', { name: 'Móvil' })).toHaveAttribute('aria-pressed', 'true')
+  await viewer.getByRole('button', { name: 'Escritorio' }).click()
+  await expect(viewer.locator('.case-wide')).toBeInViewport({ ratio: 1 })
+  await viewer.getByRole('button', { name: 'Volver al caso' }).click()
+  await expect(solution).toHaveAttribute('aria-pressed', 'true')
+})

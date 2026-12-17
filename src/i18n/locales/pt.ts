@@ -84,6 +84,10 @@ const pt = {
   },
   cases: {
     overview: 'Resumo',
+    expand: 'Ampliar captura',
+    collapse: 'Voltar ao caso',
+    desktop: 'Computador',
+    mobile: 'Celular',
     previousPanel: 'Seção anterior',
     nextPanel: 'Próxima seção',
     close: 'Fechar estudo de caso',

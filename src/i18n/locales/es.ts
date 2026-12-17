@@ -84,6 +84,10 @@ const es = {
   },
   cases: {
     overview: 'Resumen',
+    expand: 'Ampliar captura',
+    collapse: 'Volver al caso',
+    desktop: 'Escritorio',
+    mobile: 'Móvil',
     previousPanel: 'Apartado anterior',
     nextPanel: 'Apartado siguiente',
     close: 'Cerrar caso',
