@@ -175,8 +175,10 @@ test.describe('touch gallery', () => {
 test('Should rotate, pause and resume projects while respecting reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.clock.install()
-  await page.goto('/en/#projects')
+  await page.goto('/en/')
+  await page.locator('.section-rail a[href="#projects"]').click()
   const gallery = page.locator('#projects')
+  await expect(gallery).toBeInViewport({ ratio: 0.55 })
   const title = gallery.locator('h3')
   const play = gallery.getByRole('button', { name: 'Play slideshow' })
   await expect(gallery.locator('article')).toHaveAttribute('aria-live', 'off')
