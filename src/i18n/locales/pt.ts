@@ -83,6 +83,9 @@ const pt = {
     },
   },
   cases: {
+    overview: 'Resumo',
+    previousPanel: 'Seção anterior',
+    nextPanel: 'Próxima seção',
     close: 'Fechar estudo de caso',
     decision: 'Decisão de design',
     journey: 'Jornada do usuário',

@@ -54,7 +54,7 @@ export default function PortfolioLayout() {
       <div aria-hidden="true" className="ambient-background" />
       <NavigationProvider caseOpen={!!project}>
         {project ? (
-          <CaseDialog project={project} close={close} />
+          <CaseDialog key={project.id} project={project} close={close} />
         ) : (
           <>
             <ScrollProgress />

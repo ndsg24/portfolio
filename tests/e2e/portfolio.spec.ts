@@ -595,7 +595,8 @@ test('Should preserve project selection across translated case pages', async ({ 
   await page.locator('.case-dialog .topbar .language-current').click()
   await page.locator('.case-dialog .topbar a[lang=en]').click()
   await expect(page).toHaveURL(/\/en\/projects\/conceoutlet\/$/)
-  await expect(page.locator('.case-page h2').first()).toHaveText('The challenge')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.case-reading h2')).toHaveText('The challenge')
   await page.locator('.case-close').click()
   await expect(page.locator('#projects h3')).toHaveText('ConceOutlet')
   await expect(page.locator('#projects')).toBeInViewport()
@@ -638,7 +639,7 @@ test('Should switch services by keyboard and preserve the selection after readin
 test('Should link each service to the relevant case or role on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   for (const [name, target] of [
-    ['Desarrollo web', '.case-page h1'],
+    ['Desarrollo web', '.case-viewer h1'],
     ['Software a medida', '#title-ripley-marketplace'],
     ['Integraciones', '#title-cencosud-unify'],
     ['Consultoría técnica', '#title-falabella-atlas'],
@@ -702,9 +703,11 @@ test('Should connect both case studies in the selected language', async ({ page 
   await page.setViewportSize({ width: 1211, height: 800 })
   await page.goto('/pt/projects/legado/')
   await expect(page.locator('.case-close')).toBeInViewport({ ratio: 1 })
-  await expect(page.locator('.case-journey li')).toHaveCount(3)
-  await page.locator('.case-page footer a').last().click()
+  await page.locator('.case-picker button').last().click()
+  await expect(page.locator('.case-path li')).toHaveCount(3)
+  await page.locator('.case-actions a').last().click()
   await expect(page).toHaveURL(/\/pt\/projects\/conceoutlet\/$/)
+  await expect(page.locator('.case-picker button').first()).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.case-byline')).toContainText('Proposta de design')
 })
 
@@ -721,7 +724,7 @@ test('Should descend from the latest role and return to the summit', async ({ pa
   await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
 })
 
-test('Should scroll the case independently and restore the calling section on Escape and history changes', async ({
+test('Should lock scrolling in the full-screen case and restore the calling section on Escape and history changes', async ({
   page,
 }) => {
   await page.goto('/es/#services')
@@ -732,7 +735,7 @@ test('Should scroll the case independently and restore the calling section on Es
   const y = await page.evaluate(() => scrollY)
   await page.mouse.move(480, 400)
   await page.mouse.wheel(0, 840)
-  await expect.poll(() => page.locator('.case-scroll').evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+  await expect(dialog).toHaveJSProperty('scrollTop', 0)
   await expect(dialog.locator('.topbar')).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => scrollY)).toBe(y)
   await page.keyboard.press('Escape')
@@ -756,4 +759,54 @@ test('Should keep the case open when closing its mobile navigation', async ({ pa
   await page.locator('.case-close').click()
   await expect(page.locator('#projects h3')).toHaveText('ConceOutlet')
   await expect(page.locator('#projects')).toBeInViewport()
+})
+
+test('Should fit every case panel without scrolling in both orientations', async ({ page }) => {
+  for (const id of ['legado', 'conceoutlet']) {
+    await page.goto('/es/projects/' + id + '/')
+    const viewer = page.locator('.case-viewer')
+    await expect(viewer).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    for (const [width, height] of [
+      [320, 568],
+      [480, 320],
+      [568, 320],
+      [412, 640],
+      [700, 560],
+      [390, 844],
+      [1366, 768],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      for (const control of await viewer.locator('.case-picker button').all()) {
+        await control.click()
+        await expect(control).toHaveAttribute('aria-pressed', 'true')
+        const fits = await viewer.evaluate((el) => {
+          const bounds = el.getBoundingClientRect()
+          const reading = el.querySelector('.case-reading > div')?.getBoundingClientRect()
+          const actions = el.querySelector('.case-actions')?.getBoundingClientRect()
+          return (
+            reading &&
+            actions &&
+            reading.bottom <= actions.top &&
+            bounds.width === innerWidth &&
+            bounds.height === innerHeight &&
+            el.scrollHeight <= el.clientHeight + 1 &&
+            el.scrollWidth <= el.clientWidth + 1 &&
+            Array.from(el.querySelectorAll('h1,.case-reading > div, a, .case-controls, img')).every(
+              (node) => {
+                const rect = node.getBoundingClientRect()
+                return (
+                  rect.top >= 0 &&
+                  rect.bottom <= innerHeight + 1 &&
+                  rect.left >= 0 &&
+                  rect.right <= innerWidth + 1
+                )
+              },
+            )
+          )
+        })
+        expect(fits, id + ' at ' + String(width)).toBe(true)
+      }
+    }
+  }
 })

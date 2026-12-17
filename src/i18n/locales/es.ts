@@ -83,6 +83,9 @@ const es = {
     },
   },
   cases: {
+    overview: 'Resumen',
+    previousPanel: 'Apartado anterior',
+    nextPanel: 'Apartado siguiente',
     close: 'Cerrar caso',
     decision: 'Decisión de diseño',
     journey: 'Recorrido del usuario',
