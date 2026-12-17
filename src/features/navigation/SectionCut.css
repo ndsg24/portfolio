@@ -1,0 +1,119 @@
+/* Capture only the viewport. Keep navigation independent from the moving scenes. */
+:root[data-cut] {
+  --cut-time: 680ms;
+  --cut-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --cut-lean: 23.5%;
+}
+
+@media (orientation: portrait) {
+  :root[data-cut] {
+    --cut-lean: 32%;
+  }
+}
+
+[data-cut] .topbar {
+  view-transition-name: masthead;
+}
+
+[data-cut] .section-rail {
+  view-transition-name: rail;
+}
+
+[data-cut] .section-cut {
+  view-transition-name: blade;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+:root[data-cut]::view-transition {
+  pointer-events: none;
+}
+
+:root[data-cut]::view-transition-group(*) {
+  animation: none;
+}
+
+:root[data-cut]::view-transition-old(*),
+:root[data-cut]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-cut]::view-transition-old(masthead),
+:root[data-cut]::view-transition-old(rail),
+:root[data-cut]::view-transition-old(blade) {
+  display: none;
+}
+
+:root[data-cut]::view-transition-group(masthead),
+:root[data-cut]::view-transition-group(rail) {
+  z-index: 2;
+}
+
+:root[data-cut]::view-transition-old(root) {
+  animation: cut-depart var(--cut-time) var(--cut-ease) both;
+}
+
+:root[data-cut]::view-transition-new(root) {
+  animation: cut-reveal var(--cut-time) var(--cut-ease) both;
+}
+
+:root[data-cut='back']::view-transition-old(root) {
+  z-index: 1;
+  animation: cut-reveal var(--cut-time) var(--cut-ease) reverse both;
+}
+
+:root[data-cut='back']::view-transition-new(root) {
+  animation: cut-depart var(--cut-time) var(--cut-ease) reverse both;
+}
+
+/* The thin lime edge and the translucent bevel travel along the same diagonal. */
+:root[data-cut]::view-transition-group(blade) {
+  z-index: 1;
+  animation: cut-sweep var(--cut-time) var(--cut-ease) both;
+  background: linear-gradient(150deg, #8276f35e, #cec5ff36 52%, #6559b683);
+  clip-path: polygon(
+    calc(50% + var(--cut-lean) - 0.2%) 0,
+    calc(56% + var(--cut-lean)) 0,
+    calc(56% - var(--cut-lean)) 100%,
+    calc(48% - var(--cut-lean)) 100%
+  );
+}
+
+:root[data-cut]::view-transition-new(blade) {
+  background: var(--brand-lime);
+  clip-path: polygon(0 0, calc(50.4% + var(--cut-lean)) 0, calc(50.4% - var(--cut-lean)) 100%, 0 100%);
+}
+
+:root[data-cut='back']::view-transition-group(blade) {
+  animation-direction: reverse;
+}
+
+@keyframes cut-sweep {
+  from {
+    translate: -90% 0;
+  }
+
+  to {
+    translate: 90% 0;
+  }
+}
+
+@keyframes cut-reveal {
+  from {
+    clip-path: polygon(0 0, calc(-40% + var(--cut-lean)) 0, calc(-40% - var(--cut-lean)) 100%, 0 100%);
+  }
+
+  to {
+    clip-path: polygon(0 0, calc(140% + var(--cut-lean)) 0, calc(140% - var(--cut-lean)) 100%, 0 100%);
+  }
+}
+
+@keyframes cut-depart {
+  to {
+    transform: translateX(-4%) scale(1.09);
+    opacity: 0.52;
+  }
+}

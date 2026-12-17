@@ -1,9 +1,5 @@
 import { useId } from 'react'
-
-// Original contours of the Dani Silva isotipo in brand coordinates.
-const silhouette =
-  'M49 32L136 0H282L349 74L318 187L239 247H147L178 196H216L250 167L269 94L242 63H127L174 126L0 265L23 177L88 125L37 65L98 32Z'
-const underline = 'M118 269H295L273 316H83Z'
+import { brandMark, silhouette, underline } from '../../shared/brand/mark.ts'
 
 export default function HeroWatermark() {
   const id = useId()
@@ -11,7 +7,7 @@ export default function HeroWatermark() {
     <svg className="hero-watermark" viewBox="-4 -4 357 324" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id={id + '-shape'}>
-          <path d={silhouette + ' ' + underline} />
+          <path d={brandMark} />
         </clipPath>
         <linearGradient id={id + '-light'}>
           <stop stopColor="var(--name-glow)" stopOpacity="0" />

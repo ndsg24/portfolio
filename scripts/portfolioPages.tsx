@@ -8,6 +8,25 @@ import { languages, defaultLanguage } from '../src/i18n/languages.ts'
 import { languageUrl, pathLanguage, profile, siteUrl } from '../src/i18n/profile.ts'
 import { seoContent } from '../src/i18n/seo.ts'
 import type { LanguageCode } from '../src/shared/types.ts'
+import { brandMark } from '../src/shared/brand/mark.ts'
+
+// Keep the entrance outside the React root so it can paint while the bundle loads.
+const loader = renderToStaticMarkup(
+  <svg id="brand-loader" aria-hidden="true" focusable="false" viewBox="-500 -500 1000 1000">
+    <defs>
+      <mask id="brand-window" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000">
+        <rect x="-4000" y="-4000" width="8000" height="8000" fill="white" />
+        <g className="brand-zoom">
+          <path className="brand-shape" d={brandMark} fill="black" />
+        </g>
+      </mask>
+    </defs>
+    <rect x="-4000" y="-4000" width="8000" height="8000" fill="currentColor" mask="url(#brand-window)" />
+    <g className="brand-zoom">
+      <path className="brand-shape brand-flash" d={brandMark} />
+    </g>
+  </svg>,
+)
 
 const alternates: { lang: LanguageCode | 'x-default'; href: string }[] = [
   ...languages.map(({ code }) => ({ lang: code, href: languageUrl(code).href })),
@@ -89,6 +108,7 @@ function profileHead(language: LanguageCode) {
 
 export function renderPage(template: string, language: LanguageCode) {
   return template
+    .replace('<!--brand-loader-->', loader)
     .replace('<html lang="es">', `<html lang="${language}">`)
     .replace('<!--profile-head-->', () => profileHead(language))
     .replace(
@@ -145,6 +165,7 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
   )
   return template
     .replace('<html lang="es">', '<html lang="' + language + '">')
+    .replace('<!--brand-loader-->', loader)
     .replace('<!--profile-head-->', () => head)
     .replace(
       '<div id="root"></div>',
@@ -245,11 +266,7 @@ export function portfolioPages(): Plugin {
         const entry = bundle['index.html']
         if (entry?.type !== 'asset' || typeof entry.source !== 'string')
           throw new Error('Missing portfolio HTML template')
-        // Vite rebuilds the module tag and drops the render-blocking hint from index.html.
-        const template = entry.source.replace(
-          '<script type="module"',
-          '<script type="module" blocking="render"',
-        )
+        const template = entry.source
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')
         }

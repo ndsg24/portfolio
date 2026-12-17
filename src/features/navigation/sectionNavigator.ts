@@ -1,6 +1,7 @@
 import { getTimelineIndex, getTimelineStops, scrollToTimelineStop } from '../experience/timelineScroll'
 import { replaceNavigationFragment } from '../../shared/lib/navigationFragment'
 import { navigationItems } from './navigation'
+import { startSectionCut } from './sectionCut'
 
 // Snap positions can fall between CSS pixels on zoomed or mobile viewports.
 const snapTolerance = 2
@@ -76,8 +77,11 @@ export function createSectionNavigator() {
         fragment = stops[stops.length - 1]?.id ?? fragment
       }
     }
-    next.scrollIntoView({ block: 'start', behavior: 'auto' })
-    replaceNavigationFragment(fragment)
+    const move = (behavior: ScrollBehavior) => {
+      next.scrollIntoView({ block: 'start', behavior })
+      replaceNavigationFragment(fragment)
+    }
+    if (!startSectionCut(next, () => move('instant'))) move('auto')
   }
 
   function settle() {

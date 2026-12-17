@@ -3,6 +3,7 @@ import { NavigationContext } from './NavigationContext'
 import { useActiveSectionState } from './useActiveSection'
 import { useSectionScroll } from './useSectionScroll'
 import { useInitialHashNavigation } from './useInitialHashNavigation'
+import './SectionCut.css'
 
 export default function NavigationProvider({ children }: PropsWithChildren) {
   const [activeSection, setActiveSection] = useActiveSectionState()
@@ -10,5 +11,10 @@ export default function NavigationProvider({ children }: PropsWithChildren) {
   useSectionScroll()
   const value = useMemo(() => ({ activeSection }), [activeSection])
 
-  return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>
+  return (
+    <NavigationContext.Provider value={value}>
+      <div className="section-cut" aria-hidden="true" />
+      {children}
+    </NavigationContext.Provider>
+  )
 }

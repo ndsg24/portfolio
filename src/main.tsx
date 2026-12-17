@@ -41,3 +41,12 @@ flushSync(() => {
     </StrictMode>,
   )
 })
+
+const loader = document.getElementById('brand-loader')
+if (loader && rootElement.isConnected) {
+  loader.dataset.ready = ''
+  // Remove the overlay immediately for reduced motion, or when its exit ends or is cancelled.
+  void Promise.allSettled(loader.getAnimations().map((animation) => animation.finished)).then(() =>
+    loader.remove(),
+  )
+}

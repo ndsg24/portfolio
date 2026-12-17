@@ -170,9 +170,49 @@ for (const colorScheme of ['dark', 'light'] as const) {
   })
 }
 
+test('Should open through the brand mark and cut between sections in both directions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    document.addEventListener('animationstart', (event) => {
+      if (event.animationName === 'brand-exit') performance.mark('entrance')
+      if (event.animationName === 'cut-sweep')
+        performance.mark('cut-' + (document.documentElement.dataset.cut ?? 'unknown'))
+    })
+  })
+  await page.goto('/es/#projects')
+  await expect(page.locator('#projects')).toBeInViewport()
+  await expect(page.locator('#brand-loader')).toHaveCount(0)
+  await page.keyboard.press('PageUp')
+  await expect(page.locator('#home')).toBeInViewport()
+  await expect(page.locator('html')).not.toHaveAttribute('data-cut')
+  await page.locator('.hero-proof').click()
+  await expect(page.locator('#title-esmax-benefits')).toBeInViewport()
+  await expect(page.locator('html')).not.toHaveAttribute('data-cut')
+  await page.keyboard.press('PageUp')
+  await expect(page).not.toHaveURL(/#esmax-benefits$/)
+  await expect(page.locator('#work')).toBeInViewport()
+  const motion = await page.evaluate(() =>
+    performance
+      .getEntriesByType('mark')
+      .map(({ name }) => name)
+      .filter((name) => name === 'entrance' || name.startsWith('cut-')),
+  )
+  expect(motion).toEqual(['entrance', 'cut-back', 'cut-forward'])
+})
+
+test('Should skip the loader and section cuts when reduced motion is preferred', async ({ page }) => {
+  await page.goto('/es/')
+  await expect(page.locator('#brand-loader')).toHaveCount(0)
+  await page.locator('.hero-work').click()
+  await expect(page.locator('#projects')).toBeInViewport()
+  await expect(page.locator('html')).not.toHaveAttribute('data-cut')
+})
+
 test('Should reveal the static profile if the entry script cannot load', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.route('**/assets/index-*.js', (route) => route.abort())
   await page.goto('/es/#contact')
+  await expect(page.locator('#brand-loader')).toBeHidden()
   await expect(page.locator('.profile-document')).toBeVisible()
 })
 
