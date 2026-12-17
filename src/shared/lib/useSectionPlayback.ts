@@ -15,10 +15,13 @@ export function useSectionPlayback(onReducedMotion?: () => void) {
     if (!section) return
     let inView = false
     const updateVisibility = () => setVisible(inView && !document.hidden)
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= visibilityThreshold
-      updateVisibility()
-    }, { threshold: visibilityThreshold })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = (entry?.intersectionRatio ?? 0) >= visibilityThreshold
+        updateVisibility()
+      },
+      { threshold: visibilityThreshold },
+    )
     observer.observe(section)
     document.addEventListener('visibilitychange', updateVisibility)
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')

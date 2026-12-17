@@ -20,81 +20,125 @@ function profileHead(language: LanguageCode) {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': url + '#profile',
-    url, inLanguage: language, name: title, description,
+    url,
+    inLanguage: language,
+    name: title,
+    description,
     isPartOf: {
-      '@type': 'WebSite', '@id': siteUrl.href + '#website',
-      name: profile.name, url: siteUrl.href, inLanguage: languages.map(({ code }) => code),
+      '@type': 'WebSite',
+      '@id': siteUrl.href + '#website',
+      name: profile.name,
+      url: siteUrl.href,
+      inLanguage: languages.map(({ code }) => code),
     },
     primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 },
     mainEntity: {
-      '@type': 'Person', '@id': siteUrl.href + '#person',
-      name: profile.name, alternateName: profile.fullName,
-      url: siteUrl.href, jobTitle: profile.role,
-      description, knowsLanguage: languages.map(({ code }) => code),
+      '@type': 'Person',
+      '@id': siteUrl.href + '#person',
+      name: profile.name,
+      alternateName: profile.fullName,
+      url: siteUrl.href,
+      jobTitle: profile.role,
+      description,
+      knowsLanguage: languages.map(({ code }) => code),
       homeLocation: { '@type': 'Country', name: 'Chile' },
-      knowsAbout: content[language].stack.groups.flatMap(group => group.items),
+      knowsAbout: content[language].stack.groups.flatMap((group) => group.items),
       sameAs: [profile.linkedIn, profile.github],
     },
   }
-  return renderToStaticMarkup(<>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={profile.fullName} />
-    <link rel="canonical" href={url} />
-    {alternates.map(({ lang, href }) => <link key={lang} rel="alternate" hrefLang={lang} href={href} />)}
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content={profile.name} />
-    <meta property="og:title" content={shareTitle} />
-    <meta property="og:description" content={shareDescription} />
-    <meta property="og:url" content={url} />
-    <meta property="og:locale" content={locale} />
-    {languages.filter(item => item.code !== language).map(({ code }) =>
-      <meta key={code} property="og:locale:alternate" content={seoContent[code].locale} />)}
-    <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content={profile.name + ' · ' + profile.role} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={profile.name + ' · ' + profile.role} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={shareTitle} />
-    <meta name="twitter:description" content={shareDescription} />
-    <meta name="twitter:image" content={image} />
-    <meta name="twitter:image:alt" content={profile.name + ' · ' + profile.role} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
-  </>)
+  return renderToStaticMarkup(
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="author" content={profile.fullName} />
+      <link rel="canonical" href={url} />
+      {alternates.map(({ lang, href }) => (
+        <link key={lang} rel="alternate" hrefLang={lang} href={href} />
+      ))}
+      <meta property="og:type" content="profile" />
+      <meta property="og:site_name" content={profile.name} />
+      <meta property="og:title" content={shareTitle} />
+      <meta property="og:description" content={shareDescription} />
+      <meta property="og:url" content={url} />
+      <meta property="og:locale" content={locale} />
+      {languages
+        .filter((item) => item.code !== language)
+        .map(({ code }) => (
+          <meta key={code} property="og:locale:alternate" content={seoContent[code].locale} />
+        ))}
+      <meta property="og:image" content={image} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={profile.name + ' · ' + profile.role} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={shareTitle} />
+      <meta name="twitter:description" content={shareDescription} />
+      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={profile.name + ' · ' + profile.role} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+      />
+    </>,
+  )
 }
 
-function renderPage(template: string, language: LanguageCode) {
-  return template.replace('<html lang="es">', `<html lang="${language}">`)
+export function renderPage(template: string, language: LanguageCode) {
+  return template
+    .replace('<html lang="es">', `<html lang="${language}">`)
     .replace('<!--profile-head-->', () => profileHead(language))
-    .replace('<div id="root"></div>', () => '<div id="root">' + renderToStaticMarkup(<ProfileDocument language={language} />) + '</div>')
+    .replace(
+      '<div id="root"></div>',
+      () => '<div id="root">' + renderToStaticMarkup(<ProfileDocument language={language} />) + '</div>',
+    )
 }
 
 function sitemap() {
-  const links = alternates.map(({ lang, href }) =>
-    '    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + '"/>')
+  const links = alternates.map(
+    ({ lang, href }) => '    <xhtml:link rel="alternate" hreflang="' + lang + '" href="' + href + '"/>',
+  )
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...languages.flatMap(({ code }) => [
-      '  <url>', '    <loc>' + languageUrl(code).href + '</loc>', ...links, '  </url>',
+      '  <url>',
+      '    <loc>' + languageUrl(code).href + '</loc>',
+      ...links,
+      '  </url>',
     ]),
-    '</urlset>', '',
+    '</urlset>',
+    '',
   ].join('\n')
 }
 
-function discoveryFiles() {
+export function discoveryFiles() {
   return {
     'sitemap.xml': sitemap(),
-    'robots.txt': ['User-agent: *', 'Allow: /', '', 'Sitemap: ' + new URL('sitemap.xml', siteUrl).href, ''].join('\n'),
+    'robots.txt': [
+      'User-agent: *',
+      'Allow: /',
+      '',
+      'Sitemap: ' + new URL('sitemap.xml', siteUrl).href,
+      '',
+    ].join('\n'),
     'llms.txt': [
-      '# ' + profile.name + ' — ' + profile.role, '',
-      '> ' + profile.fullName + ' · Chile', '',
-      '## Portfolio', '',
-      ...languages.map(({ code, name }) =>
-        '- [' + name + '](' + languageUrl(code).href + '): ' + seoContent[code].description),
-      '', '## Profiles', '', '- [LinkedIn](' + profile.linkedIn + ')', '- [GitHub](' + profile.github + ')', '',
+      '# ' + profile.name + ' — ' + profile.role,
+      '',
+      '> ' + profile.fullName + ' · Chile',
+      '',
+      '## Portfolio',
+      '',
+      ...languages.map(
+        ({ code, name }) =>
+          '- [' + name + '](' + languageUrl(code).href + '): ' + seoContent[code].description,
+      ),
+      '',
+      '## Profiles',
+      '',
+      '- [LinkedIn](' + profile.linkedIn + ')',
+      '- [GitHub](' + profile.github + ')',
+      '',
     ].join('\n'),
   }
 }
@@ -125,7 +169,8 @@ export function portfolioPages(): Plugin {
       order: 'post',
       handler(_, bundle) {
         const entry = bundle['index.html']
-        if (entry?.type !== 'asset' || typeof entry.source !== 'string') throw new Error('Missing portfolio HTML template')
+        if (entry?.type !== 'asset' || typeof entry.source !== 'string')
+          throw new Error('Missing portfolio HTML template')
         const template = entry.source
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')

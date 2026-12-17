@@ -1,4 +1,4 @@
-@import "./tokens.css";
-@import "./themes.css";
-@import "./globals.css";
-@import "./bento.css";
+@import url('./tokens.css');
+@import url('./themes.css');
+@import url('./globals.css');
+@import url('./bento.css');

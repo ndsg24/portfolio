@@ -6,7 +6,7 @@
   padding: 28px 0 40px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
 }
 
@@ -55,7 +55,7 @@
   outline-offset: 5px;
 }
 
-@media (max-width: 680px) {
+@media (width <= 680px) {
   .footer {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 18px;

@@ -1,24 +1,26 @@
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   color-scheme: light;
+
   --bg: var(--ivory);
   --ink: var(--carbon);
   --muted: #55575d;
   --soft: #37383c;
-  --line: rgba(16, 18, 23, 0.11);
-  --line-strong: rgba(16, 18, 23, 0.2);
-  --panel: rgba(16, 18, 23, 0.045);
-  --panel-strong: rgba(16, 18, 23, 0.075);
+  --line: rgb(16 18 23 / 11%);
+  --line-strong: rgb(16 18 23 / 20%);
+  --panel: rgb(16 18 23 / 4.5%);
+  --panel-strong: rgb(16 18 23 / 7.5%);
   --accent-text: var(--carbon);
+
   background: var(--bg);
   color: var(--ink);
 }
 
-[data-theme="light"] .menu-toggle {
+[data-theme='light'] .menu-toggle {
   background: var(--bg);
 }
 
-[data-theme="light"] .site-shell,
-[data-theme="light"] main,
-[data-theme="light"] .section {
+[data-theme='light'] .site-shell,
+[data-theme='light'] main,
+[data-theme='light'] .section {
   background-color: transparent;
 }

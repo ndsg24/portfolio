@@ -1,26 +1,32 @@
 import { expect, test } from '@playwright/test'
-import headers from '../scripts/securityHeaders.json' with { type: 'json' }
-import { languages } from '../src/i18n/languages'
-import { languageUrl, profile } from '../src/i18n/profile'
+import headers from '../../scripts/securityHeaders.json' with { type: 'json' }
+import { languages } from '../../src/i18n/languages'
+import { languageUrl, profile } from '../../src/i18n/profile'
 
-test('sitemap lists only canonical translations with reciprocal links', async ({ page }) => {
+test('Should list only canonical translations with reciprocal links', async ({ page }) => {
   await page.goto('/sitemap.xml')
-  const records = await page.evaluate(() => Array.from(document.getElementsByTagNameNS(
-    'http://www.sitemaps.org/schemas/sitemap/0.9', 'url',
-  ), entry => ({
-    url: entry.querySelector('loc')?.textContent,
-    links: Array.from(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'),
-      link => [link.getAttribute('hreflang'), link.getAttribute('href')]),
-  })))
+  const records = await page.evaluate(() =>
+    Array.from(
+      document.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'url'),
+      (entry) => ({
+        url: entry.querySelector('loc')?.textContent,
+        links: Array.from(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'), (link) => [
+          link.getAttribute('hreflang'),
+          link.getAttribute('href'),
+        ]),
+      }),
+    ),
+  )
   const translations = languages.map(({ code }) => [code, languageUrl(code).href])
-  expect(records.map(record => record.url)).toEqual(translations.map(([, url]) => url))
-  for (const record of records) expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
+  expect(records.map((record) => record.url)).toEqual(translations.map(([, url]) => url))
+  for (const record of records)
+    expect(record.links).toEqual([...translations, ['x-default', languageUrl('es').href]])
 })
 
 test.describe('initial HTML without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   for (const { code } of languages) {
-    test(code, async ({ page }) => {
+    test(`Should render the static profile in ${code}`, async ({ page }) => {
       const url = languageUrl(code)
       const response = await page.goto(url.pathname)
       for (const [key, value] of Object.entries(headers)) expect(await response?.headerValue(key)).toBe(value)
@@ -29,26 +35,40 @@ test.describe('initial HTML without JavaScript', () => {
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url.href)
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url.href)
       for (const { code: other } of languages) {
-        await expect(page.locator('link[hreflang=' + other + ']')).toHaveAttribute('href', languageUrl(other).href)
+        await expect(page.locator('link[hreflang=' + other + ']')).toHaveAttribute(
+          'href',
+          languageUrl(other).href,
+        )
       }
-      const json = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? 'null')
-      expect(json).toMatchObject({ '@type': 'ProfilePage', inLanguage: code, url: url.href,
-        mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] } })
+      const json: unknown = JSON.parse(
+        (await page.locator('script[type="application/ld+json"]').textContent()) ?? 'null',
+      )
+      expect(json).toMatchObject({
+        '@type': 'ProfilePage',
+        inLanguage: code,
+        url: url.href,
+        mainEntity: { '@type': 'Person', name: profile.name, sameAs: [profile.linkedIn, profile.github] },
+      })
       await expect(page.locator('#work')).toContainText('NestJS')
       const links = page.locator('#projects article a')
       await expect(links).toHaveCount(2)
       await expect(links.first()).toHaveAttribute('href', 'https://ndsg24.github.io/legado-banqueteria/')
-      await expect(links.last()).toHaveAttribute('href', 'https://ndsg24.github.io/conceoutlet/designs/modern/')
+      await expect(links.last()).toHaveAttribute(
+        'href',
+        'https://ndsg24.github.io/conceoutlet/designs/modern/',
+      )
       await expect(page.locator('#stack')).toContainText('React')
       await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
     })
   }
 })
 
-test('localized navigation, theme and lazy modules under CSP', async ({ page }) => {
+test('Should support localized navigation, theme and lazy modules under CSP', async ({ page }) => {
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   await page.goto('/?lang=es&paleta=invalid')
   await expect(page.locator('html')).not.toHaveAttribute('data-wave')
   await page.locator('.language-current:visible').first().click()
@@ -61,23 +81,27 @@ test('localized navigation, theme and lazy modules under CSP', async ({ page }) 
   expect(errors).toEqual([])
 })
 
-test('invalid preferences cannot redirect outside the portfolio', async ({ page }) => {
+test('Should reject external redirects from invalid preferences', async ({ page }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(window, 'localStorage', { get() { throw new Error('Unavailable') } })
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('Unavailable')
+      },
+    })
   })
   await page.goto('/?lang=invalid#unknown')
   await expect(page.locator('.site-shell')).toBeVisible()
   await expect(page).toHaveURL('http://127.0.0.1:4173/en/#unknown')
 })
 
-test('a failed contact chunk restores the static document', async ({ page }) => {
-  await page.route('**/assets/Contact-*.js', route => route.abort())
+test('Should restore the static document when the contact chunk fails', async ({ page }) => {
+  await page.route('**/assets/Contact-*.js', (route) => route.abort())
   await page.goto('/es/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
   await expect(page.locator('.profile-document #contact a').first()).toHaveAttribute('href', profile.linkedIn)
 })
 
-test('mobile entry keeps historical language and section links', async ({ page }) => {
+test('Should preserve historical mobile language and section links', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/?lang=pt#contact')
   await expect(page).toHaveURL(/\/pt\/#contact$/)
@@ -85,14 +109,22 @@ test('mobile entry keeps historical language and section links', async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
-test('portrait cover keeps navigation clear of the name and actions', async ({ page }) => {
-  for (const [width, height, code] of [[320, 568, 'pt'], [390, 844, 'es'], [430, 932, 'en']] as const) {
+test('Should keep navigation clear of the name and actions in portrait mode', async ({ page }) => {
+  for (const [width, height, code] of [
+    [320, 568, 'pt'],
+    [390, 844, 'es'],
+    [430, 932, 'en'],
+  ] as const) {
     await page.setViewportSize({ width, height })
     await page.goto('/' + code + '/')
     await page.locator('.hero-copy').waitFor()
     await page.evaluate(() => document.fonts.ready)
     const bounds = await page.evaluate(() => {
-      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const box = (selector: string) => {
+        const element = document.querySelector(selector)
+        if (!element) throw new Error('Missing element ' + selector)
+        return element.getBoundingClientRect()
+      }
       return {
         above: box('.hero-copy').top - box('.topbar').bottom,
         below: box('.section-rail').top - box('.hero-actions').bottom,
@@ -109,7 +141,7 @@ test('portrait cover keeps navigation clear of the name and actions', async ({ p
   await expect(page.locator('.section-rail a[href="#work"]')).toHaveAttribute('aria-current', 'location')
 })
 
-test('project gallery selects real destinations by keyboard', async ({ page }) => {
+test('Should select project destinations by keyboard', async ({ page }) => {
   await page.goto('/es/#projects')
   const section = page.locator('#projects')
   await expect(section).toBeInViewport()
@@ -127,7 +159,7 @@ test('project gallery selects real destinations by keyboard', async ({ page }) =
 
 test.describe('touch gallery', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 568 } })
-  test('mobile menu opens the gallery and the selector changes the project', async ({ page }) => {
+  test('Should open the gallery and select a project on mobile', async ({ page }) => {
     await page.goto('/pt/')
     await page.locator('.menu-toggle').tap()
     await page.locator('.mobile-menu a[href="#projects"]').tap()
@@ -140,7 +172,7 @@ test.describe('touch gallery', () => {
   })
 })
 
-test('project slideshow rotates, pauses and resumes while respecting reduced motion', async ({ page }) => {
+test('Should rotate, pause and resume projects while respecting reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.clock.install()
   await page.goto('/en/#projects')

@@ -1,53 +1,42 @@
-import { memo, useRef } from "react";
-import { Menu, X } from "lucide-react";
-import { usePortfolio } from "../../app/providers/usePortfolio";
-import { useTheme } from "../../app/providers/useTheme";
-import { useHeaderCompact } from "./useHeaderCompact";
-import DesktopNavigation from "./DesktopNavigation";
-import HeaderActions from "./HeaderActions";
-import MobileNavigation from "./MobileNavigation";
-import { useActiveSection } from "./useActiveSection";
-import { useMobileMenu } from "./useMobileMenu";
-import "./Header.css";
+import { memo, useRef } from 'react'
+import { Menu, X } from 'lucide-react'
+import { usePortfolio } from '../../app/providers/usePortfolio'
+import { useTheme } from '../../app/providers/useTheme'
+import { useHeaderCompact } from './useHeaderCompact'
+import DesktopNavigation from './DesktopNavigation'
+import HeaderActions from './HeaderActions'
+import MobileNavigation from './MobileNavigation'
+import { useActiveSection } from './useActiveSection'
+import { useMobileMenu } from './useMobileMenu'
+import './Header.css'
 
-const darkLogoSrc = `${import.meta.env.BASE_URL}logo-mark.svg`;
-const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`;
+const darkLogoSrc = `${import.meta.env.BASE_URL}logo-mark.svg`
+const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`
 
 function Header() {
-  const { t } = usePortfolio();
-  const { theme } = useTheme();
-  const isCompact = useHeaderCompact();
-  const { activeSection } = useActiveSection();
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const menu = useMobileMenu({ menuRef: mobileMenuRef, triggerRef: menuButtonRef });
+  const { t } = usePortfolio()
+  const { theme } = useTheme()
+  const isCompact = useHeaderCompact()
+  const { activeSection } = useActiveSection()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
+  const menu = useMobileMenu({ menuRef: mobileMenuRef, triggerRef: menuButtonRef })
 
   return (
     <>
       <header
-        data-glass={activeSection !== "#home"}
-        className={`topbar ${isCompact ? "compact" : "full"} ${menu.isOpen ? "menu-open" : ""}`}
+        data-glass={activeSection !== '#home'}
+        className={`topbar ${isCompact ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
       >
-        <a
-          className="brand"
-          href="#home"
-          aria-label={`Dani Silva, ${t("nav.home")}`}
-        >
-          <img
-            alt=""
-            src={theme === "light" ? lightLogoSrc : darkLogoSrc}
-            width={120}
-            height={42}
-          />
+        <a className="brand" href="#home" aria-label={`Dani Silva, ${t('nav.home')}`}>
+          <img alt="" src={theme === 'light' ? lightLogoSrc : darkLogoSrc} width={120} height={42} />
         </a>
-        <DesktopNavigation
-          activeSection={activeSection}
-        />
+        <DesktopNavigation activeSection={activeSection} />
         <HeaderActions />
         <button
           aria-controls="mobile-navigation"
           aria-expanded={menu.isOpen}
-          aria-label={t(menu.isOpen ? "nav.menuClose" : "nav.menuOpen")}
+          aria-label={t(menu.isOpen ? 'nav.menuClose' : 'nav.menuOpen')}
           className="menu-toggle"
           onClick={menu.toggle}
           ref={menuButtonRef}
@@ -63,7 +52,7 @@ function Header() {
         onClose={menu.close}
       />
     </>
-  );
+  )
 }
 
-export default memo(Header);
+export default memo(Header)

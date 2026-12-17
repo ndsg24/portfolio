@@ -7,7 +7,7 @@ export function useStackTour(layerCount: number, onBackdropPauseChange: (paused:
   const index = selection.index
   const isLastLayer = index === layerCount - 1
   const { layoutRef, visible, playing, running, setPlaying } = useSectionPlayback(() => {
-    setSelection(current => current.disassembling ? { index: 0, disassembling: false } : current)
+    setSelection((current) => (current.disassembling ? { index: 0, disassembling: false } : current))
   })
 
   useEffect(() => {
@@ -39,6 +39,6 @@ export function useStackTour(layerCount: number, onBackdropPauseChange: (paused:
     isLastLayer,
     disassembling: selection.disassembling,
     selectLayer,
-    togglePlayback: () => setPlaying(value => !value),
+    togglePlayback: () => setPlaying((value) => !value),
   }
 }

@@ -6,7 +6,7 @@ export const languages = [
   { code: 'es', label: 'ES', name: 'Español' },
   { code: 'en', label: 'EN', name: 'English' },
   { code: 'pt', label: 'PT', name: 'Português' },
-] satisfies LanguageOption[]
+] satisfies [LanguageOption, ...LanguageOption[]]
 
 export function isLanguageCode(value: unknown): value is LanguageCode {
   return typeof value === 'string' && languages.some((language) => language.code === value)

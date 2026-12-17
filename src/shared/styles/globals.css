@@ -7,14 +7,17 @@ html {
   scroll-snap-type: y mandatory;
 }
 
+.profile-document section {
+  margin-block: 2.5rem;
+}
+
 #main-content > section,
 #main-content > .bruma-sections > section {
   width: 100vw;
   width: 100dvw;
   height: 100vh;
   height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden auto;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   scroll-padding-top: 72px;
@@ -94,7 +97,7 @@ a {
   z-index: -1;
   pointer-events: none;
   background: var(--wave-poster) center / cover no-repeat;
-  opacity: .32;
+  opacity: 0.32;
 }
 
 h1,
@@ -104,7 +107,12 @@ p {
   margin-top: 0;
 }
 
-h1, h2, h3, h4, strong, b {
+h1,
+h2,
+h3,
+h4,
+strong,
+b {
   font-weight: 600;
 }
 
@@ -144,11 +152,16 @@ button:focus-visible {
 
 /* Let the document ease between snap points while project lists scroll independently. */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 
   @supports (animation-timeline: view()) {
     #main-content > section,
-    #main-content > .bruma-sections > section { view-timeline: --section-journey block; }
+    #main-content > .bruma-sections > section {
+      view-timeline: --section-journey block;
+    }
+
     :is(.timeline-heading, .bento-heading, .contact-reveal) {
       animation: section-arrival linear both;
       animation-timeline: --section-journey;
@@ -157,26 +170,46 @@ button:focus-visible {
 }
 
 /* Match the part of the cover behind the dissolve to the incoming sky. */
-#main-content { --arrival-sky: #101010; }
-[data-theme="light"] #main-content { --arrival-sky: #dbe9ec; }
+#main-content {
+  --arrival-sky: #101010;
+}
+
+[data-theme='light'] #main-content {
+  --arrival-sky: #dbe9ec;
+}
+
 @keyframes section-arrival {
-  0% { opacity: .3; translate: 0 22px; }
-  42%, 58% { opacity: 1; translate: 0 0; }
-  100% { opacity: .3; translate: 0 -22px; }
+  0% {
+    opacity: 0.3;
+    translate: 0 22px;
+  }
+
+  42%,
+  58% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0.3;
+    translate: 0 -22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    /* stylelint-disable declaration-no-important -- Override component motion for accessibility. */
     scroll-behavior: auto !important;
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    /* stylelint-enable declaration-no-important */
   }
 }
 
-@media (max-width: 680px) {
+@media (width <= 680px) {
   .section {
     padding: 76px 0;
   }
@@ -188,13 +221,39 @@ button:focus-visible {
   padding: clamp(24px, 5vw, 72px) var(--page-gutter);
   overflow-wrap: anywhere;
 }
+
 .profile-nav {
-  position: absolute; z-index: 1; inset: 0 0 auto; padding: 12px var(--page-gutter);
-  display: flex; align-items: center; justify-content: space-between;
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  padding: 12px var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.profile-nav nav { display: flex; gap: 1rem; font: var(--type-label); }
-.profile-nav [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
-.profile-document a { text-decoration: underline; text-underline-offset: .2em; }
-.profile-document section { margin-block: 2.5rem; }
-.profile-document h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; }
-.profile-document h3, .profile-document h4 { margin-bottom: .4em; }
+
+.profile-nav nav {
+  display: flex;
+  gap: 1rem;
+  font: var(--type-label);
+}
+
+.profile-nav [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.profile-document a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.profile-document h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.1;
+}
+
+.profile-document h3,
+.profile-document h4 {
+  margin-bottom: 0.4em;
+}

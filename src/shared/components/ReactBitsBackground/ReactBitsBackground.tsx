@@ -6,7 +6,9 @@ import iridescence from './iridescence.frag?raw'
 import './ReactBitsBackground.css'
 
 const fragments = {
-  iridescence, grainient, bruma,
+  iridescence,
+  grainient,
+  bruma,
   chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),
 }
 
@@ -18,8 +20,12 @@ void main() { gl_Position = vec4(corners[gl_VertexID], 0., 1.); }`
 
 function createProgram(gl: WebGL2RenderingContext, fragment: string) {
   const program = gl.createProgram()
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- WebGL can fail allocation despite the DOM type.
   if (!program) return null
-  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertex],
+    [gl.FRAGMENT_SHADER, fragment],
+  ] as const) {
     const shader = gl.createShader(type)
     if (!shader) {
       gl.deleteProgram(program)
@@ -36,7 +42,12 @@ function createProgram(gl: WebGL2RenderingContext, fragment: string) {
   return null
 }
 
-export default function ReactBitsBackground({ effect, paused = false, speed = 1, visibilityRef }: {
+export default function ReactBitsBackground({
+  effect,
+  paused = false,
+  speed = 1,
+  visibilityRef,
+}: {
   effect: keyof typeof fragments
   paused?: boolean
   speed?: number
@@ -46,7 +57,7 @@ export default function ReactBitsBackground({ effect, paused = false, speed = 1,
   const light = theme === 'light'
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const controls = useRef({ light, paused, speed })
-  const refresh = useRef<() => void>(() => {})
+  const refresh = useRef<() => void>(() => undefined)
 
   useEffect(() => {
     controls.current = { light, paused, speed }
@@ -56,7 +67,12 @@ export default function ReactBitsBackground({ effect, paused = false, speed = 1,
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, powerPreference: 'low-power' })
+    const gl = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      powerPreference: 'low-power',
+    })
     if (!gl) return
     let program = createProgram(gl, fragments[effect])
     if (!program) return
@@ -97,6 +113,7 @@ export default function ReactBitsBackground({ effect, paused = false, speed = 1,
     }
 
     const resize = new ResizeObserver(([entry]) => {
+      if (!entry) return
       const { width, height } = entry.contentRect
       const ratio = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(1_500_000 / Math.max(1, width * height)))
       canvas.width = Math.max(1, Math.round(width * ratio))
@@ -104,7 +121,7 @@ export default function ReactBitsBackground({ effect, paused = false, speed = 1,
       restart()
     })
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+      visible = entry?.isIntersecting ?? false
       restart()
     })
     const onLost = (event: Event) => {
@@ -126,7 +143,7 @@ export default function ReactBitsBackground({ effect, paused = false, speed = 1,
     canvas.addEventListener('webglcontextlost', onLost)
     canvas.addEventListener('webglcontextrestored', onRestored)
     return () => {
-      refresh.current = () => {}
+      refresh.current = () => undefined
       cancelAnimationFrame(frame)
       resize.disconnect()
       observer.disconnect()

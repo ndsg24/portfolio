@@ -1,275 +1,253 @@
-import type { TranslationResource } from "../i18n.types";
+import type { TranslationResource } from '../i18n.types'
 
 const es = {
   nav: {
-    home: "Inicio",
-    work: "Trayectoria",
-    projects: "Proyectos",
-    workflow: "Cómo trabajo",
-    principles: "Criterio",
-    sectionNavigation: "Navegación de secciones",
-    stack: "Stack",
-    contact: "Contacto",
-    menuOpen: "Abrir menú",
-    menuClose: "Cerrar menú",
-    languageSelector: "Seleccionar idioma",
-    mobileNavigation: "Navegación móvil",
-    primaryNavigation: "Navegación principal",
-    skipContent: "Saltar al contenido",
-    themeSelector: "Tema de color",
-    themeDark: "Usar tema oscuro",
-    themeLight: "Usar tema claro",
+    home: 'Inicio',
+    work: 'Trayectoria',
+    projects: 'Proyectos',
+    workflow: 'Cómo trabajo',
+    principles: 'Criterio',
+    sectionNavigation: 'Navegación de secciones',
+    stack: 'Stack',
+    contact: 'Contacto',
+    menuOpen: 'Abrir menú',
+    menuClose: 'Cerrar menú',
+    languageSelector: 'Seleccionar idioma',
+    mobileNavigation: 'Navegación móvil',
+    primaryNavigation: 'Navegación principal',
+    skipContent: 'Saltar al contenido',
+    themeSelector: 'Tema de color',
+    themeDark: 'Usar tema oscuro',
+    themeLight: 'Usar tema claro',
   },
   projects: {
-    legado: "Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.",
-    conceoutlet: "Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.",
-    site: "Visitar sitio",
-    pause: "Pausar presentación",
-    play: "Reproducir presentación",
-    demo: "Ver demo",
+    legado:
+      'Explora la carta de una banquetería familiar de Concepción, elige una mesa y solicita una cotización para tu evento.',
+    conceoutlet:
+      'Propuesta de tienda mayorista de ropa y calzado con catálogo por marca y pedidos por WhatsApp.',
+    site: 'Visitar sitio',
+    pause: 'Pausar presentación',
+    play: 'Reproducir presentación',
+    demo: 'Ver demo',
   },
   hero: {
-    title: "Daniel Silva",
-    statement: "<focus>Creo software</focus> a medida para tu negocio, desde la idea hasta la puesta en marcha.",
-    ctaPrimary: "Hablemos",
-    ctaSecondary: "Ver trayectoria",
+    title: 'Daniel Silva',
+    statement:
+      '<focus>Creo software</focus> a medida para tu negocio, desde la idea hasta la puesta en marcha.',
+    ctaPrimary: 'Hablemos',
+    ctaSecondary: 'Ver trayectoria',
   },
   work: {
-    title: "Experiencia profesional",
-    client: "Cliente",
-    previous: "Cargo anterior",
-    latest: "Cargo más reciente",
-    next: "Cargo siguiente",
-    role: "Cargo y aportes",
+    title: 'Experiencia profesional',
+    client: 'Cliente',
+    previous: 'Cargo anterior',
+    latest: 'Cargo más reciente',
+    next: 'Cargo siguiente',
+    role: 'Cargo y aportes',
   },
   roles: [
     {
-      companyId: "amaris",
-      company: "Amaris Consulting",
-      period: "ago 2022 – oct 2026",
-      title: "Senior Consultant",
+      companyId: 'amaris',
+      company: 'Amaris Consulting',
+      period: 'ago 2022 – oct 2026',
+      title: 'Senior Consultant',
       stages: [
         {
-          id: "esmax-benefits",
+          id: 'esmax-benefits',
           contributions: [
-            "Desarrollé microservicios en NestJS para procesar beneficios de fidelización. Integré sistemas externos por eventos con Azure Service Bus y separé las consultas de las escrituras con CQRS.",
+            'Desarrollé microservicios en NestJS para procesar beneficios de fidelización. Integré sistemas externos por eventos con Azure Service Bus y separé las consultas de las escrituras con CQRS.',
           ],
           assignment: {
-            client: "esmax",
-            period: "dic 2024 – oct 2026",
-            title: "Senior Full Stack Engineer · Referente técnico"
-          }
+            client: 'esmax',
+            period: 'dic 2024 – oct 2026',
+            title: 'Senior Full Stack Engineer · Referente técnico',
+          },
         },
         {
-          id: "itx-lead",
+          id: 'itx-lead',
           contributions: [
-            "Definí criterios de arquitectura y calidad para aplicaciones en React y NestJS. Revisé código y ayudé a resolver bloqueos de implementación.",
+            'Definí criterios de arquitectura y calidad para aplicaciones en React y NestJS. Revisé código y ayudé a resolver bloqueos de implementación.',
           ],
           assignment: {
-            client: "cencosud-itx",
-            period: "ene 2024 – dic 2024",
-            title: "Technical Lead"
-          }
+            client: 'cencosud-itx',
+            period: 'ene 2024 – dic 2024',
+            title: 'Technical Lead',
+          },
         },
         {
-          id: "itx-store-operations",
+          id: 'itx-store-operations',
           contributions: [
-            "Implementé capacitación autoguiada para quienes ingresaban a TI en Chile. Desarrollé funciones en React y NestJS para la operación diaria de supermercados.",
+            'Implementé capacitación autoguiada para quienes ingresaban a TI en Chile. Desarrollé funciones en React y NestJS para la operación diaria de supermercados.',
           ],
           assignment: {
-            client: "cencosud-itx",
-            period: "oct 2023 – ene 2024",
-            title: "Senior Software Engineer"
-          }
+            client: 'cencosud-itx',
+            period: 'oct 2023 – ene 2024',
+            title: 'Senior Software Engineer',
+          },
         },
         {
-          id: "cencosud-unify",
+          id: 'cencosud-unify',
           contributions: [
-            "Dirigí el desarrollo del backend regional de precios y promociones. Conecté las cajas y el comercio electrónico mediante Kafka, NCR Regional POS y VTEX.",
+            'Dirigí el desarrollo del backend regional de precios y promociones. Conecté las cajas y el comercio electrónico mediante Kafka, NCR Regional POS y VTEX.',
           ],
           assignment: {
-            client: "cencosud",
-            period: "ago 2022 – sep 2023",
-            title: "Senior Software Engineer · Suplente del Tech Lead"
-          }
-        }
-      ]
+            client: 'cencosud',
+            period: 'ago 2022 – sep 2023',
+            title: 'Senior Software Engineer · Suplente del Tech Lead',
+          },
+        },
+      ],
     },
     {
-      companyId: "ripley",
-      company: "Ripley Chile",
-      period: "nov 2021 – ago 2022",
-      title: "Senior Software Engineer",
+      companyId: 'ripley',
+      company: 'Ripley Chile',
+      period: 'nov 2021 – ago 2022',
+      title: 'Senior Software Engineer',
       stages: [
         {
-          id: "ripley-marketplace",
-          aliases: ["ripley-loyalty"],
+          id: 'ripley-marketplace',
+          aliases: ['ripley-loyalty'],
           contributions: [
-            "Desarrollé el alta de vendedores y la gestión del catálogo. Dirigí la integración con IBM Commerce y Mirakl.",
-            "Implementé tarjetas de regalo y cupones en el backend de fidelización.",
-          ]
+            'Desarrollé el alta de vendedores y la gestión del catálogo. Dirigí la integración con IBM Commerce y Mirakl.',
+            'Implementé tarjetas de regalo y cupones en el backend de fidelización.',
+          ],
         },
-      ]
+      ],
     },
     {
-      companyId: "falabella-logistics",
-      company: "Logística Falabella",
-      period: "ene 2021 – nov 2021",
-      title: "Senior Software Engineer",
+      companyId: 'falabella-logistics',
+      company: 'Logística Falabella',
+      period: 'ene 2021 – nov 2021',
+      title: 'Senior Software Engineer',
       stages: [
         {
-          id: "falabella-atlas",
+          id: 'falabella-atlas',
           contributions: [
-            "Dirigí la migración de un sistema logístico de C# a TypeScript, tanto en el frontend como en el backend. Construí herramientas de operación con React, Next.js y Node.js.",
-          ]
-        }
-      ]
+            'Dirigí la migración de un sistema logístico de C# a TypeScript, tanto en el frontend como en el backend. Construí herramientas de operación con React, Next.js y Node.js.',
+          ],
+        },
+      ],
     },
     {
-      companyId: "kti",
-      company: "KTI Ingeniería",
-      period: "jul 2019 – ene 2021",
-      title: "Web & Mobile Developer / IT Project Manager",
+      companyId: 'kti',
+      company: 'KTI Ingeniería',
+      period: 'jul 2019 – ene 2021',
+      title: 'Web & Mobile Developer / IT Project Manager',
       stages: [
         {
-          id: "kti-apps",
+          id: 'kti-apps',
           contributions: [
-            "Desarrollé aplicaciones web y móviles para salud y seguros con React, Laravel y React Native. Planifiqué los entregables con cada cliente y coordiné las entregas.",
-          ]
-        }
-      ]
-    }
+            'Desarrollé aplicaciones web y móviles para salud y seguros con React, Laravel y React Native. Planifiqué los entregables con cada cliente y coordiné las entregas.',
+          ],
+        },
+      ],
+    },
   ],
   principles: {
-    title: "Cómo trabajamos juntos",
-    cta: "Hablemos de tu proyecto",
+    title: 'Cómo trabajamos juntos',
+    cta: 'Hablemos de tu proyecto',
     items: [
       {
-        id: "discover",
-        title: "Entender el problema",
-        description: "Me muestras cómo trabajas hoy y dónde se atasca el proceso.",
+        id: 'discover',
+        title: 'Entender el problema',
+        description: 'Me muestras cómo trabajas hoy y dónde se atasca el proceso.',
       },
       {
-        id: "plan",
-        title: "Elegir el primer paso",
-        description: "Te propongo opciones y decidimos qué vale la pena construir primero.",
+        id: 'plan',
+        title: 'Elegir el primer paso',
+        description: 'Te propongo opciones y decidimos qué vale la pena construir primero.',
       },
       {
-        id: "build",
-        title: "Probar una versión",
-        description: "Construyo una primera versión. La pruebas con un caso real y ajustamos lo que haga falta.",
+        id: 'build',
+        title: 'Probar una versión',
+        description:
+          'Construyo una primera versión. La pruebas con un caso real y ajustamos lo que haga falta.',
       },
       {
-        id: "deliver",
-        title: "Ponerla en marcha",
-        description: "Revisamos cómo funciona en tu entorno y qué necesita tu equipo para mantenerla.",
+        id: 'deliver',
+        title: 'Ponerla en marcha',
+        description: 'Revisamos cómo funciona en tu entorno y qué necesita tu equipo para mantenerla.',
       },
     ],
   },
   stack: {
-    title: "Stack",
-    previousLayer: "Capa anterior",
-    nextLayer: "Capa siguiente",
+    title: 'Stack',
+    previousLayer: 'Capa anterior',
+    nextLayer: 'Capa siguiente',
     stages: {
-      infrastructure: "Desplegar la base",
-      architecture: "Dar estructura",
-      data: "Persistir y comunicar",
-      backend: "Ejecutar la lógica",
-      frontend: "Dar acceso",
-      quality: "Verificar y observar",
+      infrastructure: 'Desplegar la base',
+      architecture: 'Dar estructura',
+      data: 'Persistir y comunicar',
+      backend: 'Ejecutar la lógica',
+      frontend: 'Dar acceso',
+      quality: 'Verificar y observar',
     },
-    pauseTour: "Pausar recorrido",
-    playTour: "Reproducir recorrido",
-    toolsLabel: "Herramientas del área",
-    areaLabel: "Área de conocimiento",
+    pauseTour: 'Pausar recorrido',
+    playTour: 'Reproducir recorrido',
+    toolsLabel: 'Herramientas del área',
+    areaLabel: 'Área de conocimiento',
     groups: [
       {
-        id: "frontend",
-        label: "Interfaces",
+        id: 'frontend',
+        label: 'Interfaces',
+        items: ['React', 'Next.js', 'React Native', 'Redux', 'JavaScript', 'TypeScript'],
+      },
+      {
+        id: 'backend',
+        label: 'Backend',
+        items: ['Node.js', 'NestJS', 'Express', 'Go', 'C#', '.NET', 'Laravel'],
+      },
+      {
+        id: 'architecture',
+        label: 'Arquitectura',
+        items: ['Microservicios', 'DDD', 'CQRS', 'Arquitectura hexagonal'],
+      },
+      {
+        id: 'data',
+        label: 'Datos',
         items: [
-          "React",
-          "Next.js",
-          "React Native",
-          "Redux",
-          "JavaScript",
-          "TypeScript",
+          'PostgreSQL',
+          'MongoDB',
+          'MySQL',
+          'SQL Server',
+          'MariaDB',
+          'Redis',
+          'Kafka',
+          'Azure Service Bus',
         ],
       },
       {
-        id: "backend",
-        label: "Backend",
-        items: [
-          "Node.js",
-          "NestJS",
-          "Express",
-          "Go",
-          "C#",
-          ".NET",
-          "Laravel",
-        ],
+        id: 'infrastructure',
+        label: 'Infraestructura',
+        items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
       {
-        id: "architecture",
-        label: "Arquitectura",
+        id: 'quality',
+        label: 'Calidad',
         items: [
-          "Microservicios",
-          "DDD",
-          "CQRS",
-          "Arquitectura hexagonal",
-        ],
-      },
-      {
-        id: "data",
-        label: "Datos",
-        items: [
-          "PostgreSQL",
-          "MongoDB",
-          "MySQL",
-          "SQL Server",
-          "MariaDB",
-          "Redis",
-          "Kafka",
-          "Azure Service Bus",
-        ],
-      },
-      {
-        id: "infrastructure",
-        label: "Infraestructura",
-        items: [
-          "Docker",
-          "Kubernetes",
-          "AWS",
-          "Google Cloud (GCP)",
-          "Azure",
-        ],
-      },
-      {
-        id: "quality",
-        label: "Calidad",
-        items: [
-          "TDD",
-          "Jest",
-          "Pruebas unitarias",
-          "Pruebas de integración",
-          "Pruebas de extremo a extremo",
-          "Elasticsearch",
-          "Grafana",
+          'TDD',
+          'Jest',
+          'Pruebas unitarias',
+          'Pruebas de integración',
+          'Pruebas de extremo a extremo',
+          'Elasticsearch',
+          'Grafana',
         ],
       },
     ],
   },
   contact: {
-    title: "Hablemos",
-    text: "Disponible para roles de Senior Full Stack Engineer y Tech Lead, y para consultoría en arquitectura de software e integración de sistemas.",
-    cta: "Escríbeme en LinkedIn",
-    languagesLabel: "Idiomas",
-    languages: "Español nativo · Portugués C1 · Inglés B2",
+    title: 'Hablemos',
+    text: 'Disponible para roles de Senior Full Stack Engineer y Tech Lead, y para consultoría en arquitectura de software e integración de sistemas.',
+    cta: 'Escríbeme en LinkedIn',
+    languagesLabel: 'Idiomas',
+    languages: 'Español nativo · Portugués C1 · Inglés B2',
   },
   footer: {
-    copyright: "© 2026 Daniel Silva",
-    meta: "Chile · ES / EN / PT",
-    backToTop: "Volver arriba",
+    copyright: '© 2026 Daniel Silva',
+    meta: 'Chile · ES / EN / PT',
+    backToTop: 'Volver arriba',
   },
-} satisfies TranslationResource;
+} satisfies TranslationResource
 
-export default es;
+export default es

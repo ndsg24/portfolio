@@ -1,5 +1,9 @@
-.language-switcher { position: relative; }
-.language-current, .language-menu a {
+.language-switcher {
+  position: relative;
+}
+
+.language-current,
+.language-menu a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -9,19 +13,27 @@
   background: transparent;
   cursor: pointer;
 }
+
 .language-current {
   gap: 7px;
   padding-inline: 10px;
   font: var(--type-label);
-  letter-spacing: .03em;
+  letter-spacing: 0.03em;
 }
-.language-current:hover, .language-current[aria-expanded="true"] { background: var(--panel-strong); }
-.language-chevron { color: var(--muted); }
-.language-current[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
-.language-current:focus-visible, .language-menu a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+
+.language-current:hover,
+.language-current[aria-expanded='true'] {
+  background: var(--panel-strong);
 }
+
+.language-chevron {
+  color: var(--muted);
+}
+
+.language-current[aria-expanded='true'] .language-chevron {
+  transform: rotate(180deg);
+}
+
 .language-menu {
   position: absolute;
   z-index: 1;
@@ -36,13 +48,38 @@
   box-shadow: 0 10px 32px rgb(0 0 0 / 16%);
   backdrop-filter: blur(18px);
 }
+
 .language-menu a {
   justify-content: space-between;
   padding: 8px 12px;
-  font: 500 .95rem/1.35 var(--sans);
+  font: 500 0.95rem/1.35 var(--sans);
 }
-.language-menu a:hover, .language-menu a[aria-checked="true"] { background: var(--panel-strong); }
-.language-menu a svg { color: var(--glass-accent); }
-[data-theme="light"] .language-menu a[aria-checked="true"] { color: var(--carbon); background: var(--brand-lime); }
-[data-theme="light"] .language-menu a[aria-checked="true"] svg { color: currentColor; }
-.mobile-menu-controls .language-menu { top: auto; bottom: calc(100% + 10px); }
+
+.language-menu a:hover,
+.language-menu a[aria-checked='true'] {
+  background: var(--panel-strong);
+}
+
+.language-menu a svg {
+  color: var(--glass-accent);
+}
+
+[data-theme='light'] .language-menu a[aria-checked='true'] {
+  color: var(--carbon);
+  background: var(--brand-lime);
+}
+
+[data-theme='light'] .language-menu a[aria-checked='true'] svg {
+  color: currentcolor;
+}
+
+.mobile-menu-controls .language-menu {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
+.language-current:focus-visible,
+.language-menu a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
