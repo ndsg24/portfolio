@@ -1,5 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Monitor, Smartphone } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Maximize2,
+  Minimize2,
+  Monitor,
+  Smartphone,
+  X,
+} from 'lucide-react'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import { content } from '../../i18n/content'
 import Header from '../navigation/Header'
@@ -66,7 +75,10 @@ export default function CaseDialog({ project, close }: { project: Project; close
         else close()
       }}
     >
-      <Header onCloseCase={close} />
+      <Header forceCompact />
+      <button type="button" className="case-close" aria-label={cases.close} onClick={close}>
+        <X size={22} aria-hidden="true" />
+      </button>
       <main
         className="case-viewer"
         data-preview={preview}

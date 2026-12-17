@@ -737,9 +737,17 @@ test('Should lock scrolling in the full-screen case and restore the calling sect
 }) => {
   await page.goto('/es/#services')
   const link = page.locator('.service-example')
+  await expect(link).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  const positions = () =>
+    page
+      .locator('.topbar .brand, .topbar .nav-links a, .topbar .topbar-actions')
+      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().left))
+  const before = await positions()
   await link.click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toHaveAccessibleName('Legado Banquetería')
+  expect(await positions()).toEqual(before)
   const y = await page.evaluate(() => scrollY)
   await page.mouse.move(480, 400)
   await page.mouse.wheel(0, 840)
