@@ -75,14 +75,22 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
     float radius = mix(0.059, min(0.034, aspect * 0.074), mobile);
     vec2 delta = (uv - sun) * vec2(aspect, 1.0) / radius;
     float r = length(delta);
-    float angle = atan(delta.y, delta.x);
-    float rays = 0.5 + 0.25 * sin(18.0 * angle + t) + 0.25 * cos(29.0 * angle - 0.8 * t);
     float warmth = exp(-0.12 * r * r);
     sunlight = exp(-0.45 * r * r);
     vec3 daylight = mix(vec3(1.0, 0.82, 0.66), vec3(0.52, 0.76, 0.98), smoothstep(0.28, 0.90, y));
     color = mix(color, daylight, 0.69 * east);
     color = mix(color, vec3(1.0, 0.70, 0.32), warmth * 0.87);
-    color += vec3(1.0, 0.84, 0.48) * (0.16 + 0.045 * sin(t * 3.0) + 0.16 * rays) * warmth;
+    color += vec3(1.0, 0.84, 0.48) * 0.15 * warmth;
+    if (r > 0.98 && r < 5.0) {
+      // Two layers sway independently while light travels out from the fixed disc.
+      float angle = atan(delta.y, delta.x);
+      float sway = 0.10 * sin(4.0 * t) + 0.035 * sin(5.0 * angle + 2.7 * t);
+      float beams = pow(0.5 + 0.5 * cos(16.0 * (angle + sway)), 3.0);
+      float fine = pow(0.5 + 0.5 * cos(31.0 * angle - 1.7 * sin(3.1 * t)), 5.0);
+      float reach = 0.5 + 0.5 * sin(1.6 * (r - 1.0) - 7.0 * t + 3.0 * angle);
+      float rays = (0.30 * beams + 0.13 * fine) * (0.60 + 0.40 * reach);
+      color += vec3(1.0, 0.91, 0.62) * rays * (1.0 - smoothstep(1.0, 4.1 + 0.9 * reach, r));
+    }
     float disc = 1.0 - smoothstep(0.98, 1.02, r);
     color = mix(color, vec3(1.0, 1.0, 0.93), disc);
   } else {
