@@ -2,12 +2,14 @@ import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
+import { useActiveSection } from '../navigation/useActiveSection'
 import HeroIntro from './HeroIntro'
 import { useHeroDeparture } from './useHeroDeparture'
 import './Hero.css'
 
 export default function Hero() {
   const { t } = usePortfolio()
+  const { activeSection } = useActiveSection()
   const heroRef = useHeroDeparture()
   const copyRef = useRef<HTMLDivElement>(null)
   const seen = useInView(copyRef, { once: true, amount: 0.5 })
@@ -24,7 +26,7 @@ export default function Hero() {
             speed={background === 'grainient' ? 0.7 : 0.12}
           />
           <div className="hero-layout">
-            <div className="hero-copy" ref={copyRef} data-seen={seen}>
+            <div className="hero-copy" ref={copyRef} data-seen={seen} data-active={activeSection === '#home'}>
               <HeroIntro
                 title={t('hero.title')}
                 years={t('hero.years')}

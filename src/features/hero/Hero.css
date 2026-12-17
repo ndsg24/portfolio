@@ -147,6 +147,20 @@
   }
 }
 
+.hero-glint {
+  display: none;
+}
+
+[data-theme='light'] .hero-glint {
+  opacity: 0.55;
+}
+
+@keyframes sweep-monogram {
+  to {
+    transform: translateX(560px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy .hero-monogram {
     stroke: currentcolor;
@@ -160,7 +174,12 @@
     animation: slide-underline 340ms 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
-  .hero-copy[data-seen='false'] .hero-watermark path {
+  .hero-copy .hero-glint {
+    display: block;
+    animation: sweep-monogram 2.6s 820ms linear infinite;
+  }
+
+  .hero-copy:is([data-seen='false'], [data-active='false']) .hero-watermark :is(path, rect) {
     animation-play-state: paused;
   }
 }
