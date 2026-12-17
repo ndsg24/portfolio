@@ -13,7 +13,7 @@ import './Header.css'
 const darkLogoSrc = `${import.meta.env.BASE_URL}logo-mark.svg`
 const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`
 
-function Header() {
+function Header({ onCloseCase }: { onCloseCase?: () => void }) {
   const { t } = usePortfolio()
   const { theme } = useTheme()
   const { activeSection } = useActiveSection()
@@ -25,14 +25,19 @@ function Header() {
   return (
     <>
       <header
-        data-glass={activeSection !== '#home'}
-        className={`topbar ${isCompact ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
+        data-glass={!!onCloseCase || activeSection !== '#home'}
+        className={`topbar ${isCompact || onCloseCase ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
       >
         <a className="brand" href="#home" aria-label={`Dani Silva, ${t('nav.home')}`}>
           <img alt="" src={theme === 'light' ? lightLogoSrc : darkLogoSrc} width={120} height={42} />
         </a>
         <DesktopNavigation activeSection={activeSection} />
         <HeaderActions />
+        {onCloseCase && (
+          <button type="button" className="case-close" aria-label={t('cases.close')} onClick={onCloseCase}>
+            <X size={22} aria-hidden="true" />
+          </button>
+        )}
         <button
           aria-controls="mobile-navigation"
           aria-expanded={menu.isOpen}

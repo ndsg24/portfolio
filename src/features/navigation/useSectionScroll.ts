@@ -3,8 +3,9 @@ import { isSectionCutActive } from './sectionCut'
 import { createSectionNavigator } from './sectionNavigator'
 import { createWheelGesture } from './wheelGesture'
 
-export function useSectionScroll() {
+export function useSectionScroll(paused = false) {
   useEffect(() => {
+    if (paused) return
     const { findDestination, navigate, settle } = createSectionNavigator()
     const wheel = createWheelGesture()
     let touch: { x: number; y: number; native: boolean; jumped: boolean } | null = null
@@ -88,5 +89,5 @@ export function useSectionScroll() {
     window.addEventListener('touchstart', start, { ...options, passive: true })
     window.addEventListener('touchmove', move, options)
     return () => controller.abort()
-  }, [])
+  }, [paused])
 }

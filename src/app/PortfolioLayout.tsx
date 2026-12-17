@@ -10,6 +10,8 @@ import { About } from '../features/profile/ProfileSections'
 import '../features/profile/ProfileSections.css'
 import Hero from '../features/hero/Hero'
 import Experience from '../features/experience/Experience'
+import CaseDialog from '../features/projects/CaseDialog'
+import { useProjectCase } from '../features/projects/useProjectCase'
 import Projects from '../features/projects/Projects'
 import Principles from '../features/principles/Principles'
 import ReactBitsBackground from '../shared/components/ReactBitsBackground/ReactBitsBackground'
@@ -24,6 +26,7 @@ const StackSection = lazy(() => import('../features/stack/StackSection'))
 
 export default function PortfolioLayout() {
   const { t, currentLanguage } = usePortfolio()
+  const { project, close, follow } = useProjectCase(currentLanguage)
   const { theme } = useTheme()
   const [backdropPaused, setBackdropPaused] = useState(false)
 
@@ -44,17 +47,23 @@ export default function PortfolioLayout() {
   }, [loadStack])
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" onClick={follow}>
       <a className="skip-link" href="#main-content">
         {t('nav.skipContent')}
       </a>
       <div aria-hidden="true" className="ambient-background" />
-      <NavigationProvider>
-        <ScrollProgress />
-        <Header />
+      <NavigationProvider caseOpen={!!project}>
+        {project ? (
+          <CaseDialog project={project} close={close} />
+        ) : (
+          <>
+            <ScrollProgress />
+            <Header />
+          </>
+        )}
         <main id="main-content" tabIndex={-1}>
           <Hero />
-          <Projects />
+          <Projects caseOpen={!!project} />
           <Experience />
           <Services language={currentLanguage} />
           <div className="bruma-sections">

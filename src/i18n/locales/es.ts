@@ -83,6 +83,7 @@ const es = {
     },
   },
   cases: {
+    close: 'Cerrar caso',
     decision: 'Decisión de diseño',
     journey: 'Recorrido del usuario',
     next: 'Siguiente caso',

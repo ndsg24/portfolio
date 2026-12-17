@@ -83,6 +83,7 @@ const en = {
     },
   },
   cases: {
+    close: 'Close case study',
     decision: 'Design decision',
     journey: 'User journey',
     next: 'Next case',

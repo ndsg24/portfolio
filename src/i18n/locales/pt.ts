@@ -83,6 +83,7 @@ const pt = {
     },
   },
   cases: {
+    close: 'Fechar estudo de caso',
     decision: 'Decisão de design',
     journey: 'Jornada do usuário',
     next: 'Próximo caso',

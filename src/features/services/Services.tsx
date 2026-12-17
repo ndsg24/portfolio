@@ -47,6 +47,7 @@ export function Services({ language }: { language: LanguageCode }) {
                   </a>
                   <a
                     className="service-example"
+                    aria-haspopup={selected.id === 'web' ? 'dialog' : undefined}
                     href={examples[selected.id]}
                     data-event={selected.id === 'web' ? 'view_project' : 'view_experience'}
                   >

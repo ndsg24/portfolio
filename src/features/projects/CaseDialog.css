@@ -1,0 +1,156 @@
+html:has(.case-dialog[open]) {
+  overflow: hidden;
+}
+
+.case-dialog {
+  --case-bar: calc(72px + env(safe-area-inset-top));
+
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.case-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 64%, transparent);
+  backdrop-filter: blur(26px) saturate(125%);
+}
+
+.case-dialog .topbar {
+  grid-template-columns: 1fr auto auto auto;
+  height: var(--case-bar);
+  padding-top: calc(8px + env(safe-area-inset-top));
+  column-gap: clamp(12px, 1.35vw, 24px);
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+}
+
+.case-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.case-close:hover {
+  color: var(--carbon);
+  background: var(--brand-lime);
+}
+
+.case-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: var(--case-bar);
+  padding-top: var(--case-bar);
+}
+
+.case-dialog .case-intro::before {
+  opacity: 0.32;
+}
+
+.case-dialog .case-intro {
+  padding-block: clamp(54px, 11dvh, 124px);
+}
+
+.case-dialog .case-story {
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.case-dialog .case-flow {
+  padding-top: clamp(40px, 6vw, 92px);
+}
+
+.case-dialog .case-mobile {
+  background: var(--panel-strong);
+  border: 1px solid var(--line-strong);
+}
+
+.case-dialog .case-page footer {
+  background: var(--panel);
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (1210px < width <= 1660px) {
+  .case-dialog .topbar {
+    padding-inline: clamp(22px, 15vw - 156px, var(--page-gutter));
+    column-gap: 12px;
+  }
+
+  .case-dialog .brand img {
+    width: clamp(92px, 20vw - 150px, 120px);
+  }
+
+  .case-dialog .nav-links a {
+    padding-inline: clamp(4px, 2vw - 20px, 12px);
+    white-space: nowrap;
+  }
+}
+
+@media (width <= 1210px) {
+  .case-dialog .topbar {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .case-dialog .menu-toggle {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .case-close {
+    grid-column: 3;
+  }
+
+  .case-dialog .menu-open .case-close {
+    visibility: hidden;
+  }
+}
+
+@media (width <= 800px) {
+  .case-dialog .case-intro {
+    padding-block: 36px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-dialog[open]::backdrop {
+    animation: case-glass 220ms ease-out;
+  }
+
+  .case-dialog .case-page {
+    animation: case-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes case-glass {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes case-enter {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .case-dialog::backdrop {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+}

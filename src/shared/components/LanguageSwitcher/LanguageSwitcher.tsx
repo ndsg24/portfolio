@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Check, ChevronDown, Languages } from 'lucide-react'
 import { languages } from '../../../i18n/languages'
 import type { LanguageCode } from '../../types'
+import { caseUrl, findCase } from '../../../features/projects/catalog'
 import { localLanguageUrl } from '../../../i18n/profile'
 import { setStoredLanguage } from '../../lib/storage'
 import './LanguageSwitcher.css'
@@ -18,6 +19,7 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
   const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
+  const detail = findCase(window.location.pathname)
   const activeLanguage = languages.find((language) => language.code === currentLanguage) ?? languages[0]
 
   useEffect(() => {
@@ -33,6 +35,7 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
 
   function onMenuKey(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {
+      event.preventDefault()
       event.stopPropagation()
       setIsOpen(false)
       triggerRef.current?.focus()
@@ -101,7 +104,11 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
               key={language.code}
               role="menuitemradio"
               hrefLang={language.code}
-              href={localLanguageUrl(language.code, new URL(window.location.href)).href}
+              href={
+                detail
+                  ? caseUrl(language.code, detail.project).pathname
+                  : localLanguageUrl(language.code, new URL(window.location.href)).href
+              }
               aria-checked={language.code === currentLanguage}
               tabIndex={-1}
               lang={language.code}

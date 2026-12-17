@@ -3,7 +3,7 @@ import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
 import { dwellTime, useSectionPlayback } from '../../shared/lib/useSectionPlayback'
-import { caseUrl, projects, type Project } from './catalog'
+import { caseUrl, findCase, projects, type Project } from './catalog'
 import './Projects.css'
 
 function ProjectPreview({ project }: { project: Project }) {
@@ -23,10 +23,12 @@ function ProjectPreview({ project }: { project: Project }) {
   )
 }
 
-export default function Projects() {
+export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
   const { t, currentLanguage } = usePortfolio()
   const [activeIndex, setActiveIndex] = useState(() => {
-    const id = new URLSearchParams(window.location.search).get('project')
+    const id =
+      findCase(window.location.pathname)?.project.id ??
+      new URLSearchParams(window.location.search).get('project')
     return Math.max(
       0,
       projects.findIndex((project) => project.id === id),
@@ -35,7 +37,7 @@ export default function Projects() {
   const selected = projects[activeIndex] ?? projects[0]
   const { layoutRef, playing, running, setPlaying } = useSectionPlayback()
   const [hoveringLink, setHoveringLink] = useState(false)
-  const rotating = running && !hoveringLink
+  const rotating = running && !hoveringLink && !caseOpen
   const playbackLabel = t(playing ? 'projects.pause' : 'projects.play')
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="projects-section" tabIndex={-1} aria-labelledby="projects-title">
-      <ReactBitsBackground effect="chrome" speed={0.32} paused={!playing} />
+      <ReactBitsBackground effect="chrome" speed={0.32} paused={!playing || caseOpen} />
       <div className="projects-layout" ref={layoutRef}>
         <h2 id="projects-title">{t('nav.projects')}</h2>
         <article className="project-detail" aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
@@ -76,6 +78,7 @@ export default function Projects() {
               </a>
               <a
                 className="case-link"
+                aria-haspopup="dialog"
                 href={caseUrl(currentLanguage, selected).pathname}
                 data-event="view_project"
               >

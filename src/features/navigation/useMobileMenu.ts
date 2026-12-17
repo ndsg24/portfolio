@@ -36,6 +36,7 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault()
         trigger?.focus({ preventScroll: true })
         close()
         return
@@ -59,7 +60,7 @@ export function useMobileMenu({ menuRef, triggerRef }: MobileMenuOptions) {
     }
 
     const background = document.querySelectorAll<HTMLElement>(
-      '.skip-link:not([inert]), .section-rail:not([inert]), .brand:not([inert]), main:not([inert])',
+      '.case-close:not([inert]), .skip-link:not([inert]), .section-rail:not([inert]), .brand:not([inert]), main:not([inert])',
     )
     background.forEach((element) => {
       element.inert = true
