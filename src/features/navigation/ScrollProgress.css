@@ -132,6 +132,27 @@
   }
 }
 
+@media (max-width: 680px) and (orientation: portrait) {
+  .section-rail:has([href="#home"].active) {
+    top: auto;
+    right: 50%;
+    bottom: calc(clamp(12px, 4svh, 40px) + env(safe-area-inset-bottom));
+    transform: translateX(50%);
+    grid-auto-flow: column;
+    padding: 0;
+    gap: 0;
+  }
+  .section-rail:has([href="#home"].active) .section-rail-line {
+    inset: 50% 22px auto;
+    width: auto;
+    height: 1px;
+  }
+  .section-rail-link[href="#home"].active .section-rail-marker {
+    width: 18px;
+    height: 7px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-rail-marker,
   .section-rail-label {

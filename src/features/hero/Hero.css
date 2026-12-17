@@ -150,12 +150,22 @@
 .hero-work:hover { background: #d3ff48; }
 .hero-contact:hover { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 680px) and (orientation: portrait) {
-  .hero-scene { padding: 76px 20px clamp(64px, 10dvh, 90px); }
-  .hero-byline { font-size: .75rem; margin-bottom: 5px; }
-  .hero h1 { font-size: clamp(3.4rem, 15vw, 6.2rem); }
-  .hero-statement { margin: 12px auto 18px; }
-  .hero-actions { gap: 8px 14px; }
-  .hero-actions a { font-size: .93rem; }
+  .hero-scene {
+    padding: max(80px, calc(72px + env(safe-area-inset-top))) var(--page-gutter)
+      calc(clamp(76px, 12svh, 112px) + env(safe-area-inset-bottom));
+  }
+  .hero-watermark { margin-bottom: clamp(22px, 4svh, 38px); }
+  .hero-byline { font-size: .75rem; margin-bottom: clamp(8px, 1.5svh, 14px); }
+  .hero h1 { font-size: clamp(2.75rem, 16vw, 6.2rem); }
+  .hero-statement {
+    max-width: min(31ch, 85vw);
+    margin: clamp(14px, 2.4svh, 22px) auto clamp(22px, 4svh, 38px);
+    font-size: clamp(1.05rem, 4.65vw, 1.2rem);
+    line-height: 1.5;
+  }
+  .hero-actions { gap: 6px clamp(16px, 5vw, 26px); }
+  .hero-actions a { min-height: 48px; font-size: .9375rem; gap: 8px; }
+  .hero-work { padding-inline: 16px; }
 }
 @media (orientation: landscape) and (max-height: 560px) {
   .hero-scene { padding-block: 68px 55px; }
