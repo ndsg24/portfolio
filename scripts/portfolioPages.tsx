@@ -12,20 +12,22 @@ import { brandMark } from '../src/shared/brand/mark.ts'
 
 // Keep the entrance outside the React root so it can paint while the bundle loads.
 const loader = renderToStaticMarkup(
-  <svg id="brand-loader" aria-hidden="true" focusable="false" viewBox="-500 -500 1000 1000">
-    <defs>
-      <mask id="brand-window" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000">
-        <rect x="-4000" y="-4000" width="8000" height="8000" fill="white" />
-        <g className="brand-zoom">
-          <path className="brand-shape" d={brandMark} fill="black" />
-        </g>
-      </mask>
-    </defs>
-    <rect x="-4000" y="-4000" width="8000" height="8000" fill="currentColor" mask="url(#brand-window)" />
-    <g className="brand-zoom">
-      <path className="brand-shape brand-flash" d={brandMark} />
-    </g>
-  </svg>,
+  <div id="brand-loader" aria-hidden="true">
+    <svg focusable="false" viewBox="-500 -500 1000 1000">
+      <defs>
+        <mask id="brand-window" maskUnits="userSpaceOnUse" x="-4000" y="-4000" width="8000" height="8000">
+          <rect x="-4000" y="-4000" width="8000" height="8000" fill="white" />
+          <g className="brand-zoom">
+            <path className="brand-shape" d={brandMark} fill="black" />
+          </g>
+        </mask>
+      </defs>
+      <rect x="-4000" y="-4000" width="8000" height="8000" fill="currentColor" mask="url(#brand-window)" />
+      <g className="brand-zoom">
+        <path className="brand-shape brand-flash" d={brandMark} />
+      </g>
+    </svg>
+  </div>,
 )
 
 const alternates: { lang: LanguageCode | 'x-default'; href: string }[] = [

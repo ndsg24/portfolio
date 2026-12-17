@@ -42,11 +42,17 @@ flushSync(() => {
   )
 })
 
-const loader = document.getElementById('brand-loader')
-if (loader && rootElement.isConnected) {
-  loader.dataset.ready = ''
-  // Remove the overlay immediately for reduced motion, or when its exit ends or is cancelled.
-  void Promise.allSettled(loader.getAnimations().map((animation) => animation.finished)).then(() =>
-    loader.remove(),
-  )
+async function revealPage(loader: HTMLElement) {
+  // The mark starts before React mounts. Finish its arrival even on a cached reload.
+  loader.dataset.phase = 'arriving'
+  const waitForMotion = () =>
+    Promise.allSettled(loader.getAnimations({ subtree: true }).map((animation) => animation.finished))
+  await waitForMotion()
+  if (!loader.isConnected) return
+  loader.dataset.phase = 'revealing'
+  await waitForMotion()
+  loader.remove()
 }
+
+const loader = document.getElementById('brand-loader')
+if (loader && rootElement.isConnected) void revealPage(loader)

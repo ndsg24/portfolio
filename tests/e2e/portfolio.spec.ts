@@ -170,6 +170,45 @@ for (const colorScheme of ['dark', 'light'] as const) {
   })
 }
 
+test('Should hold the full mark before opening a synchronized window onto the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const loader = document.querySelector('#brand-loader[data-phase="revealing"]')
+      if (!loader) return
+      observer.disconnect()
+      for (const animation of loader.getAnimations({ subtree: true })) animation.pause()
+    })
+    observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['data-phase'] })
+  })
+  await page.goto('/es/')
+  const loader = page.locator('#brand-loader')
+  await expect(loader).toHaveAttribute('data-phase', 'revealing')
+  const frames = await loader.evaluate((element) => {
+    const animations = element.getAnimations({ subtree: true })
+    const flash = element.querySelector('.brand-flash')
+    const mask = element.querySelector('mask .brand-zoom')
+    if (!flash?.parentElement || !mask) throw new Error('Missing brand window')
+    const mark = flash.parentElement
+    return [0, 230, 540, 800].map((time) => {
+      for (const animation of animations) animation.currentTime = time
+      const transform = getComputedStyle(mark).transform
+      return {
+        solid: getComputedStyle(flash).fillOpacity === '1',
+        scale: new DOMMatrix(transform).a,
+        aligned: transform === getComputedStyle(mask).transform,
+      }
+    })
+  })
+  expect(frames[1]).toEqual(frames[0])
+  expect(frames.map(({ solid }) => solid)).toEqual([true, true, false, false])
+  expect(frames.every(({ aligned }) => aligned)).toBe(true)
+  expect(frames[3]?.scale).toBeGreaterThan(frames[2]?.scale ?? Infinity)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(loader).toHaveCount(0)
+})
+
 test('Should open through the brand mark and cut between sections in both directions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => {
