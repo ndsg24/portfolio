@@ -1,6 +1,6 @@
 import { highlightText } from '../../shared/lib/highlightText.tsx'
 import type { PointerEvent } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
 import { profile } from '../../i18n/profile.ts'
 import HeroWatermark from './HeroWatermark.tsx'
 
@@ -45,14 +45,19 @@ export default function HeroIntro({ title, statement, contact, work, years, late
           {contact} <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
-      <a
-        className="hero-proof"
-        data-event="view_experience"
-        href="#esmax-benefits"
-        aria-label={years + ' · Chile · ' + latest}
-      >
-        {years} · Chile <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
+      <div className="hero-meta">
+        <a
+          className="hero-proof"
+          data-event="view_experience"
+          href="#esmax-benefits"
+          aria-label={years + ' · ' + latest}
+        >
+          {years} <ArrowUpRight aria-hidden="true" />
+        </a>
+        <span className="hero-location">
+          <MapPin aria-hidden="true" /> Chile
+        </span>
+      </div>
     </>
   )
 }

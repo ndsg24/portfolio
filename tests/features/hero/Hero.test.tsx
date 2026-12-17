@@ -4,6 +4,15 @@ import { fireEvent, screen } from '@testing-library/react'
 import { mount, copy } from '../../helpers/portfolio'
 import Hero from '../../../src/features/hero/Hero'
 
+it('Should link experience to the latest role and keep the location separate', () => {
+  stubGlobal('CSS', { ...CSS, supports: () => true })
+  mount(<Hero />)
+  const experience = screen.getByRole('link', { name: copy.hero.years + ' · ' + copy.work.latest })
+  expect(experience).toHaveTextContent(copy.hero.years)
+  expect(experience).toHaveAttribute('href', '#esmax-benefits')
+  expect(screen.getByText('Chile').closest('a')).toBeNull()
+})
+
 it('Should keep primary links usable without WebGL and fade the cover on scroll', () => {
   stubGlobal('CSS', { ...CSS, supports: () => false })
   mount(<Hero />)
@@ -11,10 +20,6 @@ it('Should keep primary links usable without WebGL and fade the cover on scroll'
   if (!home) throw new Error('Missing cover')
   expect(screen.getByRole('link', { name: copy.hero.ctaPrimary }).getAttribute('href')).toBe('#contact')
   expect(screen.getByRole('link', { name: copy.hero.ctaSecondary }).getAttribute('href')).toBe('#projects')
-  expect(screen.getByRole('link', { name: new RegExp(copy.work.latest) })).toHaveAttribute(
-    'href',
-    '#esmax-benefits',
-  )
   home.getBoundingClientRect = () => new DOMRect(0, -800, 390, 800)
   fireEvent.scroll(window)
   expect(home.style.getPropertyValue('--cover-visibility')).toBe('hidden')

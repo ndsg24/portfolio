@@ -192,6 +192,27 @@ test('Should preserve historical mobile language and section links', async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
+test('Should draw the hero mark once and show it immediately with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/es/')
+  const mark = page.locator('.hero-watermark')
+  const monogram = mark.locator('.hero-monogram')
+  const underline = mark.locator('.hero-underline')
+  await expect(page.locator('.hero-copy')).toHaveAttribute('data-seen', 'true')
+  await expect(monogram).toHaveCSS('animation-name', 'trace-monogram')
+  await expect(underline).toHaveCSS('animation-name', 'slide-underline')
+  await expect(monogram).toHaveCSS('animation-iteration-count', '1')
+  await expect(monogram).toHaveCSS('fill-opacity', '1')
+  await expect(underline).toHaveCSS('opacity', '1')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(monogram).toHaveCSS('animation-name', 'none')
+  await expect(underline).toHaveCSS('animation-name', 'none')
+  await expect(monogram).toHaveCSS('fill-opacity', '1')
+  await expect(underline).toHaveCSS('opacity', '1')
+})
+
 test('Should keep navigation clear of the name and actions in portrait mode', async ({ page }) => {
   for (const [width, height, code] of [
     [320, 568, 'pt'],
@@ -210,7 +231,7 @@ test('Should keep navigation clear of the name and actions in portrait mode', as
       }
       return {
         above: box('.hero-copy').top - box('.topbar').bottom,
-        below: box('.section-rail').top - box('.hero-actions').bottom,
+        below: box('.section-rail').top - box('.hero-meta').bottom,
         bottom: box('.section-rail').bottom,
         width: document.documentElement.scrollWidth,
       }
