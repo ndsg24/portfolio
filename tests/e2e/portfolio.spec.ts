@@ -237,6 +237,38 @@ test('Should open through the brand mark and cut between sections in both direct
   expect(motion).toEqual(['entrance', 'cut-back', 'cut-forward'])
 })
 
+test('Should keep the section rail clickable between markers and activate focused destinations', async ({
+  page,
+}) => {
+  await page.goto('/es/#home')
+  const rail = page.locator('.section-rail')
+  const links = rail.locator('a')
+  await expect(links).toHaveCount(8)
+  const gaps = await links.evaluateAll((items) => {
+    const first = items[0]?.getBoundingClientRect()
+    const last = items.at(-1)?.getBoundingClientRect()
+    if (!first || !last) throw new Error('Missing section links')
+    const x = first.left + first.width / 2
+    let missed = 0
+    for (let y = first.top; y < last.bottom; y++) {
+      if (!document.elementFromPoint(x, y)?.closest('.section-rail a')) missed++
+    }
+    return missed
+  })
+  expect(gaps).toBe(0)
+  const first = links.first()
+  await first.focus()
+  await page.keyboard.press('End')
+  await expect(links.last()).toBeFocused()
+  await expect(first).toHaveAttribute('aria-current', 'location')
+  await page.keyboard.press('Enter')
+  await expect(links.last()).toHaveAttribute('aria-current', 'location')
+  await expect(page.locator('#contact')).toBeInViewport()
+  await first.hover()
+  await first.locator('.section-rail-label').click()
+  await expect(first).toHaveAttribute('aria-current', 'location')
+})
+
 test('Should filter accidental trackpad input and keep the arrow keys aligned with the section rail', async ({
   page,
 }) => {

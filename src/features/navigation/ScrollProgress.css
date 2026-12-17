@@ -4,7 +4,9 @@
   right: clamp(10px, 1.8vw, 28px);
   z-index: 40;
   display: grid;
-  gap: 5px;
+
+  --rail-step: clamp(40px, 5dvh, 44px);
+
   padding: 8px 0;
   transform: translateY(-50%);
 }
@@ -12,7 +14,9 @@
 .section-rail-line {
   position: absolute;
   top: 18px;
-  right: 17px;
+  right: 50%;
+  transform: translateX(50%);
+  pointer-events: none;
   bottom: 18px;
   width: 1px;
   background: var(--line-strong);
@@ -28,8 +32,8 @@
 .section-rail-link {
   position: relative;
   display: flex;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: var(--rail-step);
   align-items: center;
   justify-content: center;
 }
@@ -65,7 +69,7 @@
 .section-rail-label {
   position: absolute;
   top: 50%;
-  right: 34px;
+  right: 40px;
   padding: 7px 10px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -90,6 +94,7 @@
 .section-rail-link:hover .section-rail-label,
 .section-rail-link:focus-visible .section-rail-label {
   opacity: 1;
+  pointer-events: auto;
   transform: translate(0, -50%);
 }
 
@@ -102,16 +107,8 @@
   .section-rail {
     top: calc(50% + 34px);
     right: 2px;
-    gap: 1px;
-  }
 
-  .section-rail-line {
-    right: 21px;
-  }
-
-  .section-rail-link {
-    width: 44px;
-    height: 44px;
+    --rail-step: 44px;
   }
 
   .section-rail-link.active .section-rail-marker {
@@ -151,6 +148,7 @@
     inset: 50% 22px auto;
     width: auto;
     height: 1px;
+    transform: none;
   }
 
   .section-rail-link[href='#home'].active .section-rail-marker {

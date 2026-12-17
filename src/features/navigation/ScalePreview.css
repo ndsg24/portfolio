@@ -1,0 +1,132 @@
+/* Local indicator study. Each major tick keeps the original link and its hit area. */
+.section-rail {
+  --rail-reach: 58px;
+  --pointer-length: 28px;
+
+  padding: 0;
+}
+
+.section-rail .section-rail-link {
+  width: var(--rail-reach);
+  justify-content: flex-end;
+}
+
+.section-rail-link:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 5px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+  opacity: 0.27;
+}
+
+.section-rail .section-rail-link .section-rail-marker {
+  width: 14px;
+  height: 2px;
+  background: var(--ink);
+  border: 0;
+  box-shadow: none;
+  opacity: 0.64;
+  transform: skewX(-31deg);
+  transition:
+    width 180ms ease-out,
+    opacity 140ms ease-out;
+}
+
+.section-rail .section-rail-link:is(:hover, :focus-visible) .section-rail-marker {
+  width: var(--pointer-length);
+  opacity: 1;
+}
+
+.section-rail .section-rail-link.active .section-rail-marker {
+  opacity: 0;
+}
+
+.section-rail .section-rail-line {
+  z-index: 2;
+  inset: 0 0 auto auto;
+  width: var(--rail-reach);
+  height: var(--rail-step);
+  background: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+  opacity: 1;
+  transform: translateY(calc(var(--rail-index) * 100%));
+}
+
+.section-rail-line::before {
+  content: attr(data-number);
+  color: var(--accent-text);
+  font: 500 0.875rem/1 var(--mono);
+}
+
+.section-rail-line::after {
+  content: '';
+  width: var(--pointer-length);
+  height: 7px;
+  background: var(--accent-text);
+  transform: skewX(-31deg);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb), 0.22);
+}
+
+.section-rail-link .section-rail-label {
+  right: calc(100% - 1px);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-rail .section-rail-line {
+    transition: transform 460ms cubic-bezier(0.65, 0, 0.16, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-rail .section-rail-link .section-rail-marker {
+    transition: none;
+  }
+}
+
+@media (width <= 860px) {
+  .section-rail {
+    --rail-reach: 44px;
+    --pointer-length: 18px;
+  }
+
+  .section-rail-line::before,
+  .section-rail-link:not(:last-child)::after {
+    display: none;
+  }
+
+  .section-rail .section-rail-link,
+  .section-rail .section-rail-line {
+    justify-content: center;
+  }
+
+  .section-rail .section-rail-link .section-rail-marker {
+    width: 9px;
+  }
+}
+
+@media (width <= 680px) and (orientation: portrait) {
+  .section-rail:has([href='#home'].active) .section-rail-line {
+    inset: 0 auto auto 0;
+    width: min(11.5vw, 44px);
+    height: var(--rail-step);
+    transform: none;
+    transition: none;
+  }
+
+  .section-rail:has([href='#home'].active) .section-rail-marker {
+    width: 6px;
+    height: 10px;
+  }
+}

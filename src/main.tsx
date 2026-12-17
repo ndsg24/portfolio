@@ -29,8 +29,10 @@ async function startPage() {
 
     // Mount during the still frame, so layout cannot interrupt either zoom.
     const { mount } = await import('./app/mount')
-    if (import.meta.env.DEV && new URLSearchParams(location.search).get('scroll') === 'vertical') {
-      await import('./features/navigation/VerticalPreview.css')
+    if (import.meta.env.DEV) {
+      const preview = new URLSearchParams(location.search)
+      if (preview.get('scroll') === 'vertical') await import('./features/navigation/VerticalPreview.css')
+      if (preview.get('rail') === 'scale') await import('./features/navigation/ScalePreview.css')
     }
     mount(rootElement)
     if (loader?.isConnected && rootElement.isConnected) {
