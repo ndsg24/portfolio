@@ -23,7 +23,6 @@
   text-wrap: balance;
 }
 
-.profile-link,
 .resume-link {
   display: inline-flex;
   align-items: center;
@@ -35,70 +34,14 @@
   border-bottom: 2px solid var(--accent-text);
 }
 
-.profile-link:hover,
 .resume-link:hover {
   border-color: var(--ink);
 }
 
-.service-item {
-  display: grid;
-  grid-template-columns: 38% 1fr;
-  gap: 18px;
-  padding: clamp(14px, 2.5dvh, 34px) 0;
-  border-top: 1px solid var(--line-strong);
-}
-
-.service-item h3 {
-  margin: 0;
-  font-size: clamp(1.2rem, 1.65vw, 2rem);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.04em;
-}
-
-.service-list p,
-.about-story p {
-  margin: 0;
-  color: var(--soft);
-  font-size: clamp(1rem, 1.1vw, 1.25rem);
-  line-height: 1.52;
-  text-wrap: pretty;
-}
-
-.service-faq,
 .about-brands p {
   font: var(--type-label);
   color: var(--muted);
   margin: 1.8em 0 1em;
-}
-
-.service-list details {
-  border-top: 1px solid var(--line);
-}
-
-.service-list summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  cursor: pointer;
-  font-weight: 550;
-  min-height: 48px;
-  padding: 9px 0;
-  font-size: clamp(1rem, 1.16vw, 1.35rem);
-}
-
-.service-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.service-list summary svg {
-  flex-shrink: 0;
-}
-
-.service-list details[open] svg {
-  transform: rotate(45deg);
-  color: var(--accent-text);
 }
 
 #about {
@@ -123,13 +66,12 @@
 }
 
 .about-story p {
+  margin: 0;
+  color: var(--soft);
+  text-wrap: pretty;
   font-size: clamp(1rem, 1.45vw, 1.6rem);
   line-height: 1.45;
   letter-spacing: -0.02em;
-}
-
-.service-list details p {
-  padding: 0 24px 20px 0;
 }
 
 .about-story p + p {
@@ -183,7 +125,6 @@
     font-size: clamp(2.3rem, 8.6vw, 4.5rem);
   }
 
-  .profile-link,
   .resume-link {
     margin-top: 12px;
   }
@@ -198,16 +139,6 @@
 }
 
 @media (width <= 600px) {
-  .service-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .service-item h3 {
-    font-size: 1.35rem;
-  }
-
-  .service-list p,
   .about-story p {
     font-size: 1rem;
   }

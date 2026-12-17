@@ -2,24 +2,25 @@ import type { TranslationResource } from '../i18n.types'
 
 const en = {
   services: {
+    contact: 'Discuss your project',
     title: 'What we can build together',
     faq: 'Common questions',
     offers: [
       [
         'Web development',
-        'Websites and stores where customers can explore your products and place an order from their phone.',
+        'I build sites and stores where customers can explore, request quotes and buy from their phones.',
       ],
       [
         'Custom software',
-        'Internal tools for orders, catalogs and operations that currently depend on spreadsheets.',
+        'I turn spreadsheets into tools for managing orders, catalogs and day-to-day operations.',
       ],
       [
         'Integrations',
-        'I connect storefronts, inventory and sales systems so your team can stop entering the same data twice.',
+        'I connect your store, sales and inventory so your team only needs to enter data once.',
       ],
       [
         'Technical consulting',
-        'I review the architecture with your team and map out changes to modernize your systems while keeping operations running.',
+        'I review your architecture with your team and help decide what to modernize first and how.',
       ],
     ],
     questions: [

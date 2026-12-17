@@ -1,4 +1,5 @@
-import { Services, About, ResumeLink } from '../src/features/profile/ProfileSections.tsx'
+import { ServiceDocument } from '../src/features/services/Services.tsx'
+import { About, ResumeLink } from '../src/features/profile/ProfileSections.tsx'
 import { projects, caseUrl } from '../src/features/projects/catalog.ts'
 import { content } from '../src/i18n/content.ts'
 import { companyMarks } from '../src/features/experience/companyMarks.ts'
@@ -91,7 +92,7 @@ export default function ProfileDocument({ language }: { language: LanguageCode }
             </section>
           ))}
         </section>
-        <Services language={language} />
+        <ServiceDocument language={language} />
         <section id="principles">
           <h2>{copy.principles.title}</h2>
           <ol>

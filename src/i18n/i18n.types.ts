@@ -4,7 +4,13 @@ import type { StackGroup, StackGroupId } from '../features/stack/stack.types'
 import type { Project } from '../features/projects/catalog'
 
 export type TranslationResource = {
-  services: { title: string; faq: string; offers: [string, string][]; questions: [string, string][] }
+  services: {
+    contact: string
+    title: string
+    faq: string
+    offers: [string, string][]
+    questions: [string, string][]
+  }
   about: { brands: string; lead: string; bio: string; approach: string }
   cases: Record<Project['id'], [string, string]> & { read: string; challenge: string; solution: string }
   projects: Record<Project['id'] | Project['action'] | 'pause' | 'play', string>

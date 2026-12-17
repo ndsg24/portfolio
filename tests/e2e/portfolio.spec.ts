@@ -237,8 +237,31 @@ test('Should preserve project selection across translated case pages', async ({ 
 test('Should bring a newly opened answer into view on a small screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/es/#services')
+  await page.locator('.services-switch').click()
   const last = page.locator('#services details').last()
   await last.locator('summary').click()
   await expect(last.locator('p')).toBeInViewport({ ratio: 0.99 })
   await expect(page.locator('#services')).toBeInViewport({ ratio: 0.99 })
+})
+
+test('Should switch service art by keyboard and preserve the selection after reading the FAQ', async ({
+  page,
+}) => {
+  await page.goto('/es/#services')
+  const section = page.locator('#services')
+  const button = section.getByRole('button', { name: 'Integraciones' })
+  await button.press('Enter')
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await expect(section.locator('.service-description:visible p')).toHaveCount(1)
+  const art = section.locator('img[data-current=true]')
+  await expect(art).toHaveAttribute('src', '/services/integration.webp')
+  await expect.poll(() => art.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(1200)
+  const toggle = section.getByRole('button', { name: 'Preguntas frecuentes' })
+  await toggle.click()
+  await section.locator('summary').first().click()
+  await expect(section.locator('details[open] p')).toBeVisible()
+  await toggle.click()
+  await expect(button).toHaveAttribute('aria-expanded', 'true')
+  await section.locator('.services-contact').click()
+  await expect(page.locator('#contact')).toBeInViewport()
 })

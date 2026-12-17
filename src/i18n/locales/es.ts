@@ -2,24 +2,25 @@ import type { TranslationResource } from '../i18n.types'
 
 const es = {
   services: {
+    contact: 'Hablemos de tu proyecto',
     title: 'Qué puedo construir contigo',
     faq: 'Preguntas frecuentes',
     offers: [
       [
         'Desarrollo web',
-        'Sitios y tiendas que ayudan a tus clientes a explorar tu oferta y hacer un pedido desde el teléfono.',
+        'Diseño sitios y tiendas donde tus clientes pueden explorar, cotizar y comprar desde el teléfono.',
       ],
       [
         'Software a medida',
-        'Herramientas internas para gestionar pedidos, catálogos y operaciones que hoy dependen de planillas.',
+        'Transformo tus planillas en herramientas para gestionar pedidos, catálogos y operaciones.',
       ],
       [
         'Integraciones',
-        'Conecto tu tienda, inventario y sistemas de venta para que tu equipo no tenga que ingresar los mismos datos dos veces.',
+        'Conecto tu tienda con ventas e inventario para que tu equipo ingrese cada dato una sola vez.',
       ],
       [
         'Consultoría técnica',
-        'Reviso la arquitectura con tu equipo y propongo una secuencia de cambios para modernizar el sistema sin detener la operación.',
+        'Reviso la arquitectura con tu equipo y definimos qué modernizar primero y cómo hacerlo.',
       ],
     ],
     questions: [
