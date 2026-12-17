@@ -60,9 +60,9 @@ const en = {
   about: {
     brands: 'My work at',
     lead: 'I’m Daniel',
-    bio: '<focus>I build web apps</focus> and connect the systems behind them. When something catches my eye, I want to know how it was made and how I’d do it myself.',
+    bio: 'I’m a <focus>software engineer</focus> who builds web apps. I enjoy designing how a store looks on your phone as much as writing the code that runs when you tap “Buy.”',
     approach:
-      'I live in Chile and wanted to bring <focus>a little bit of home</focus> to this page. That’s what gave me the idea to draw the Andes in code.',
+      'I also love drawing with code. I live in Chile, so I brought <focus>a little bit of home</focus> to this page with the Andes and a sky where each star twinkles at its own pace.',
   },
   cases: {
     read: 'View case',

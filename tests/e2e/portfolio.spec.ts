@@ -304,7 +304,7 @@ test('Should stagger the biography and show it immediately with reduced motion',
   const paragraphs = page.locator('#about .blur-text')
   await expect(paragraphs).toHaveCount(2)
   const highlights = paragraphs.locator('mark')
-  await expect(highlights).toHaveText(['Desarrollo aplicaciones web', 'un pedacito de casa'])
+  await expect(highlights).toHaveText(['ingeniero de software', 'un pedacito de casa'])
   await expect(highlights.last()).toHaveCSS('animation-name', 'text-marker')
   const words = paragraphs.locator('span')
   await expect(words.last()).toHaveCSS('animation-name', 'word-focus')

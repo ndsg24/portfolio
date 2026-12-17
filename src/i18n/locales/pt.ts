@@ -60,9 +60,9 @@ const pt = {
   about: {
     brands: 'Meu trabalho na',
     lead: 'Sou Daniel',
-    bio: '<focus>Desenvolvo aplicações web</focus> e conecto os sistemas por trás delas. Quando algo chama minha atenção, quero saber como fizeram e como eu faria do meu jeito.',
+    bio: 'Sou <focus>engenheiro de software</focus> e desenvolvo aplicações web. Gosto tanto de desenhar a loja que você vê no celular quanto de programar o que acontece quando você toca em “Comprar”.',
     approach:
-      'Moro no Chile e queria trazer <focus>um pedacinho de casa</focus> para esta página. Daí veio a ideia de desenhar a Cordilheira dos Andes com código.',
+      'Também me divirto desenhando com código. Moro no Chile e quis trazer <focus>um pedacinho de casa</focus> para esta página, com a Cordilheira dos Andes e um céu onde cada estrela pisca no seu ritmo.',
   },
   cases: {
     read: 'Ver caso',

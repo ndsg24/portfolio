@@ -99,7 +99,7 @@ vec3 landscape(vec2 uv, vec3 sky, float flow) {
   float aspect = uResolution.x / uResolution.y;
   float width = mix(0.368, min(0.78, 0.41 / aspect), mobile);
   vec2 size = vec2(width, min(width * aspect / 3.64, mix(0.21, 0.085, mobile)));
-  vec2 baseline = vec2(mix(0.760, 0.503, mobile), foothills + mix(0.5, 0.178, mobile));
+  vec2 baseline = vec2(mix(0.760, 0.503, mobile), foothills + mix(0.48, 0.167, mobile));
   vec2 letters = (uv - baseline) / size * vec2(3.64, 1.0) + vec2(1.82, -0.5);
   float horizon = max(peak, max(farRidge, nearRidge));
   float watermark = chile(letters) * smoothstep(horizon, horizon + 0.002, y);
