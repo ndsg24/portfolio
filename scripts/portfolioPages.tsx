@@ -245,7 +245,11 @@ export function portfolioPages(): Plugin {
         const entry = bundle['index.html']
         if (entry?.type !== 'asset' || typeof entry.source !== 'string')
           throw new Error('Missing portfolio HTML template')
-        const template = entry.source
+        // Vite rebuilds the module tag and drops the render-blocking hint from index.html.
+        const template = entry.source.replace(
+          '<script type="module"',
+          '<script type="module" blocking="render"',
+        )
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')
         }

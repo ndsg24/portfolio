@@ -103,11 +103,62 @@ test('Should reject external redirects from invalid preferences', async ({ page 
   await expect(page).toHaveURL('http://127.0.0.1:4173/en/#unknown')
 })
 
-test('Should restore the static document when the contact chunk fails', async ({ page }) => {
-  await page.route('**/assets/Contact-*.js', (route) => route.abort())
+test('Should reload contact without flashing the static page, another theme or other sections', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'light' })
   await page.goto('/es/')
+  await expect(page.locator('.hero-work')).toBeInViewport()
+  // Reproduce a reload after the URL updates but before the scroll reaches its target.
+  await page.evaluate(() => history.replaceState(null, '', '#contact'))
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-theme-v2', 'dark')
+    let frames = 0
+    const sample = () => {
+      if (document.querySelector('.profile-document')?.getClientRects().length) {
+        performance.mark('static-flash')
+      }
+      if (document.querySelector('.site-shell')) {
+        const contact = document.querySelector('#contact')
+        if (
+          !contact ||
+          Math.abs(contact.getBoundingClientRect().top) > 1 ||
+          !contact.querySelector('.contact-invitation') ||
+          !document.querySelector('.section-rail a[href="#contact"][aria-current="location"]') ||
+          document.documentElement.dataset.theme !== 'dark'
+        ) {
+          performance.mark('wrong-frame')
+        }
+        frames += 1
+      }
+      if (frames < 8) requestAnimationFrame(sample)
+      else performance.mark('frames-checked')
+    }
+    requestAnimationFrame(sample)
+  })
+  await page.reload()
+  await page.waitForFunction(() => performance.getEntriesByName('frames-checked').length > 0)
+  const flashes = await page.evaluate(() =>
+    performance
+      .getEntriesByType('mark')
+      .map(({ name }) => name)
+      .filter((name) => name === 'static-flash' || name === 'wrong-frame'),
+  )
+  expect(flashes).toEqual([])
+})
+
+test('Should reveal the static profile if the entry script cannot load', async ({ page }) => {
+  await page.route('**/assets/index-*.js', (route) => route.abort())
+  await page.goto('/es/#contact')
+  await expect(page.locator('.profile-document')).toBeVisible()
+})
+
+test('Should restore the static document when the stack chunk fails', async ({ page }) => {
+  await page.route('**/assets/StackSection-*.js', (route) => route.abort())
+  await page.goto('/es/#stack')
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/)
   await expect(page.locator('.profile-document #contact a').first()).toHaveAttribute('href', profile.linkedIn)
+  await expect(page.locator('.profile-document')).toBeVisible()
 })
 
 test('Should preserve historical mobile language and section links', async ({ page }) => {

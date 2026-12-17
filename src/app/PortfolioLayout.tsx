@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../features/navigation/Header'
 import { Services } from '../features/services/Services'
 import '../features/services/Services.css'
+import Contact from '../features/contact/Contact'
+import Footer from '../shared/components/Footer/Footer'
 import { About } from '../features/profile/ProfileSections'
 import '../features/profile/ProfileSections.css'
 import Hero from '../features/hero/Hero'
@@ -17,8 +19,6 @@ import { usePortfolio } from './providers/usePortfolio'
 import { useTheme } from './providers/useTheme'
 
 const StackSection = lazy(() => import('../features/stack/StackSection'))
-const Contact = lazy(() => import('../features/contact/Contact'))
-const Footer = lazy(() => import('../shared/components/Footer/Footer'))
 
 export default function PortfolioLayout() {
   const { t, currentLanguage } = usePortfolio()
@@ -81,12 +81,8 @@ export default function PortfolioLayout() {
             <ReactBitsBackground effect="andes" speed={0.5} />
           </About>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
-            <Suspense fallback={<LazySectionFallback />}>
-              <Contact />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Footer />
-            </Suspense>
+            <Contact />
+            <Footer />
           </section>
         </main>
       </NavigationProvider>

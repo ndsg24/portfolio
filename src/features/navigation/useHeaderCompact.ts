@@ -4,10 +4,10 @@ import { useMotionValueEvent, useScroll } from 'framer-motion'
 const COMPACT_SCROLL_THRESHOLD = 132
 const EXPANDED_SCROLL_THRESHOLD = 72
 
-export function useHeaderCompact(): boolean {
+export function useHeaderCompact(initialCompact: boolean): boolean {
   const { scrollY } = useScroll()
-  const [isCompact, setIsCompact] = useState(false)
-  const isCompactRef = useRef(false)
+  const [isCompact, setIsCompact] = useState(initialCompact)
+  const isCompactRef = useRef(isCompact)
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const nextIsCompact = isCompactRef.current

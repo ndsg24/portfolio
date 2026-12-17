@@ -7,6 +7,11 @@ html {
   scroll-snap-type: y mandatory;
 }
 
+/* The static profile has different anchor positions from the interactive sections. */
+html[data-starting] #root > main {
+  display: none;
+}
+
 .profile-document section {
   margin-block: 2.5rem;
 }
@@ -171,7 +176,7 @@ button:focus-visible {
 
 /* Let the document ease between snap points while project lists scroll independently. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not([data-starting]) {
     scroll-behavior: smooth;
   }
 

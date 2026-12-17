@@ -16,8 +16,8 @@ const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`
 function Header() {
   const { t } = usePortfolio()
   const { theme } = useTheme()
-  const isCompact = useHeaderCompact()
   const { activeSection } = useActiveSection()
+  const isCompact = useHeaderCompact(activeSection !== '#home')
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const menu = useMobileMenu({ menuRef: mobileMenuRef, triggerRef: menuButtonRef })

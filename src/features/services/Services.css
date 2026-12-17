@@ -1,9 +1,13 @@
 .services-section {
   position: relative;
   isolation: isolate;
-  background: var(--bg);
+  background: var(--effect-poster);
 
-  --effect-poster: var(--wave-poster);
+  --effect-poster: linear-gradient(110deg, #244368, #111728 45%, #202039 65%, #513b62);
+}
+
+[data-theme='light'] .services-section {
+  --effect-poster: linear-gradient(110deg, #bfd4ea, #f2f3fa 46%, #d6c4e3);
 }
 
 .services-stage {

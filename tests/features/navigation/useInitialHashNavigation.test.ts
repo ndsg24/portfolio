@@ -3,6 +3,15 @@ import { fireEvent, renderHook } from '@testing-library/react'
 import { section } from '../../helpers/sections'
 import { useInitialHashNavigation } from '../../../src/features/navigation/useInitialHashNavigation'
 
+it('Should align the home fragment before the first animation frame', () => {
+  const home = section('home')
+  history.replaceState(null, '', '#home')
+  renderHook(() => {
+    useInitialHashNavigation(jest.fn())
+  })
+  expect(home.scrollIntoView.mock.calls).toEqual([[{ behavior: 'instant', block: 'start' }]])
+})
+
 it('Should resolve historic experience links and ignore unrelated hashes', () => {
   jest.useFakeTimers()
   const work = section('work')

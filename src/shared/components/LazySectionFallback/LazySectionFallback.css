@@ -2,6 +2,13 @@
   display: grid;
   gap: 16px;
   min-height: 360px;
+  animation: reveal-placeholder 160ms 600ms backwards;
+}
+
+@keyframes reveal-placeholder {
+  from {
+    opacity: 0;
+  }
 }
 
 .lazy-section-fallback div {

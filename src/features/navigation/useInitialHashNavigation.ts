@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { isNavigationTarget, type NavigationTarget } from './navigation'
 
 export function useInitialHashNavigation(setActiveSection: (target: NavigationTarget) => void) {
@@ -27,22 +27,23 @@ export function useInitialHashNavigation(setActiveSection: (target: NavigationTa
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hash = window.location.hash
-    if (!hash || hash === '#home') return
+    if (!hash) return
 
     const id = hash.slice(1)
     const target = isNavigationTarget(hash) ? hash : '#work'
     if (target !== hash && !document.getElementById(id)?.closest('#work')) return
+
+    // A reload during smooth scrolling can otherwise restore a position between sections.
+    window.history.scrollRestoration = 'manual'
 
     const scrollToTarget = () => {
       const element = document.getElementById(id)
       if (!element) return false
 
       setActiveSection(target)
-      window.requestAnimationFrame(() => {
-        element.scrollIntoView({ behavior: 'instant', block: 'start' })
-      })
+      element.scrollIntoView({ behavior: 'instant', block: 'start' })
       return true
     }
 

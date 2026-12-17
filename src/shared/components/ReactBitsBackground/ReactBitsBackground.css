@@ -11,3 +11,16 @@
 .react-bits-background:not([data-ready]) {
   background: var(--effect-poster) center / cover no-repeat;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hero-scene, .services-section, .profile-landscape, .contact-section)
+    .react-bits-background[data-ready] {
+    animation: reveal-scenery 240ms ease-out;
+  }
+}
+
+@keyframes reveal-scenery {
+  from {
+    opacity: 0;
+  }
+}

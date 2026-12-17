@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import './i18n/config'
-import './shared/styles/index.css'
 import './shared/styles/wavePalettes.css'
 import App from './app/App'
 
@@ -25,13 +25,19 @@ if (!rootElement) {
 
 // Keep the original, localized document available if React or a lazy chunk fails.
 const fallback = rootElement.cloneNode(true) as HTMLElement
-createRoot(rootElement, {
+const root = createRoot(rootElement, {
   onUncaughtError() {
     console.error('Portfolio rendering failed. Restoring the static page.')
+    document.documentElement.removeAttribute('data-starting')
     rootElement.replaceWith(fallback)
   },
-}).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+})
+
+// Commit the real section positions before the browser resolves the initial fragment.
+flushSync(() => {
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+})
