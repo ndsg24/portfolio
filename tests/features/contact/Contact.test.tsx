@@ -2,12 +2,18 @@ import { expect, it, jest } from '@jest/globals'
 import { act, screen, fireEvent } from '@testing-library/react'
 import { mount, copy } from '../../helpers/portfolio'
 import Contact from '../../../src/features/contact/Contact'
+import { profile } from '../../../src/i18n/profile'
 
-it('Should keep external links isolated', () => {
+it('Should show decorative logos alongside the correct social profile links', () => {
   mount(<Contact />)
-  for (const name of [copy.contact.cta, 'GitHub']) {
+  for (const [name, url] of [
+    [copy.contact.cta, profile.linkedIn],
+    ['GitHub', profile.github],
+  ] as const) {
     const link = screen.getByRole('link', { name })
     expect(link.getAttribute('href')).toMatch(/^https:\/\//)
+    expect(link).toHaveAttribute('href', url)
+    expect(link.querySelector('svg.brand-logo')).toHaveAttribute('aria-hidden', 'true')
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toContain('noreferrer')
   }

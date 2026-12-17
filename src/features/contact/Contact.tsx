@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ResumeLink } from '../profile/ProfileSections'
 import { Copy, Check, ArrowUpRight, Languages } from 'lucide-react'
+import { GitHubLogo, LinkedInLogo } from '../../shared/components/BrandIcons/BrandIcons'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import { profile } from '../../i18n/profile'
@@ -62,10 +63,10 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              LinkedIn <ArrowUpRight size={17} aria-hidden="true" />
+              <LinkedInLogo /> LinkedIn <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
-              GitHub <ArrowUpRight size={17} aria-hidden="true" />
+              <GitHubLogo /> GitHub <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <ResumeLink language={currentLanguage} />
           </div>
