@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ndsg24.github.io/portfolio/"><img src="public/og-image.png" alt="Nelson Daniel Silva Gutiérrez · Senior Full Stack Engineer / Tech Lead" width="100%" /></a>
+<a href="https://ndsg24.github.io/portfolio/"><img src="public/daniel-silva-social.jpg" alt="Daniel Silva · Senior Full Stack Engineer" width="100%" /></a>
 
 # Portafolio · Nelson Daniel Silva Gutiérrez
 
