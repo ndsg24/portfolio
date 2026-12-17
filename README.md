@@ -87,6 +87,8 @@ Start each test title with **Should** and a verb in English. Run a single suite 
 
 Husky runs `npm run check` before each commit. Before each push, `npm run check:push` checks formatting and linting, runs Jest with coverage, type-checks and builds the site, then runs Playwright against that build. Any failure blocks the push. Install Chromium once using the command above and repeat after Playwright upgrades.
 
+Name work branches in English using a Conventional Commits type followed by a slash and a short kebab-case description, such as `feat/social-preview`, `fix/modal-controls` or `chore/remove-unused-code`. The pre-commit hook checks this format.
+
 Write messages in English using [Conventional Commits](commitlint.config.mjs), for example `test(navigation): cover keyboard focus`.
 
 [GitHub Actions](.github/workflows/pages.yml) checks commit messages, dependencies, formatting, linting, coverage, the build and browser tests. Successful pushes to `main` publish `dist/` to GitHub Pages.
