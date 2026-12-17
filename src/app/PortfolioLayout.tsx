@@ -74,7 +74,9 @@ export default function PortfolioLayout() {
               </Suspense>
             </section>
           </div>
-          <About language={currentLanguage} />
+          <About language={currentLanguage}>
+            <ReactBitsBackground effect="andes" speed={0.5} />
+          </About>
           <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
             <Suspense fallback={<LazySectionFallback />}>
               <Contact />

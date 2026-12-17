@@ -58,11 +58,11 @@ const es = {
     ],
   },
   about: {
-    brands: 'Proyectos en los que participé',
-    lead: 'Trabajo donde se cruzan el comercio y la tecnología.',
-    bio: 'Soy Daniel, ingeniero de software en Chile. He conectado las cajas de supermercados con sus tiendas en línea y he trabajado en sistemas de logística y fidelización.',
+    brands: 'Mi trabajo en',
+    lead: 'Soy Daniel',
+    bio: 'Llevo más de siete años desarrollando software. En Cencosud conecté las cajas del supermercado y la tienda en línea para que aplicaran las mismas ofertas.',
     approach:
-      'Cuando lidero un equipo, me gusta partir de un caso real, acordar cómo vamos a probarlo y dejar claras las decisiones que tomamos.',
+      'Me gusta seguir programando cuando lidero un equipo. Estoy disponible como Senior Full Stack Engineer, Tech Lead o consultor en arquitectura e integración de sistemas.',
   },
   cases: {
     read: 'Ver caso',

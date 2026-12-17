@@ -21,6 +21,57 @@ float noise(vec2 p) {
              mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1)), fade.x), fade.y);
 }
 
+#ifdef ANDES
+// The ridgelines stay still while Grainient moves through the sky above them.
+float ridge(float x) {
+  float height = 0.0;
+  float scale = 0.09;
+  for (int i = 0; i < 8; i++) {
+    float cell = floor(x);
+    height += scale * (mix(hash(vec2(cell)), hash(vec2(cell+1.0)), fract(x)) - 0.5);
+    x *= 2.17;
+    scale *= 0.57;
+  }
+  return height;
+}
+
+vec3 landscape(vec2 uv, vec3 sky, float flow) {
+  float mobile = 1.0 - step(uResolution.y, uResolution.x);
+  float x = uv.x;
+  float y = (uv.y - 0.12) / mix(1.0, 0.37, mobile);
+  float summit = max(0.0, 1.0 - abs(x - 0.77) * 3.8);
+  float east = mix(smoothstep(0.26, 0.86, x), 1.0, mobile);
+  vec3 base = mix(vec3(0.034, 0.048, 0.096), vec3(0.975, 0.978, 0.987), uLight);
+  vec3 ice = mix(vec3(0.35, 0.57, 0.92), vec3(0.34, 0.50, 0.74), uLight);
+  vec3 dusk = mix(vec3(0.88, 0.59, 0.87), vec3(0.81, 0.60, 0.85), uLight);
+  vec3 haze = mix(ice, dusk, smoothstep(0.46, 0.94, x + flow * 0.15));
+  float glow = exp(-abs(y - 0.34 - flow * 0.1) * 4.0) * east;
+  vec3 color = mix(base, sky, 0.22 + 0.65 * east);
+  color = mix(color, haze, 0.86 * glow);
+  vec2 stars = gl_FragCoord.xy / 25.0;
+  float seed = hash(floor(stars));
+  float speck = length(fract(stars) - 0.15 - 0.7 * vec2(seed, fract(seed * 53.0)));
+  color += (1.0 - uLight) * step(0.82, seed) * (1.0 - smoothstep(0.0, 0.054, speck)) * 0.66;
+  float farRidge = 0.20 + 0.12 * east + ridge(23.0 * x + 2.0);
+  float peak = 0.12 + 0.13 * east + 0.29 * summit + ridge(x * 17.0 + 8.0);
+  float nearRidge = 0.07 + 0.11 * east + ridge(13.0 * x + 53.0);
+  vec3 shade = mix(base, ice, 0.48 * east);
+  color = mix(color, mix(shade, haze, 0.36), 1.0 - smoothstep(farRidge, farRidge + 0.002, y));
+  // Layer angular rock faces and snow over the summit, lit from the right.
+  vec2 slope = vec2(x + 0.33 * y, y * 0.55);
+  float rockNoise = noise(slope * 30.0) * 0.60 + noise(slope * 86.0) * 0.28 + noise(slope * 230.0) * 0.12;
+  float face = ridge(27.0 * slope.x + 1.4 * rockNoise) * 3.8 + 0.42 * (rockNoise - 0.5);
+  float light = smoothstep(0.20, 0.61, y + face) * east;
+  vec3 rock = mix(base, ice, (0.16 + 0.45 * light) * east);
+  float snow = smoothstep(0.42, 0.54, y + 0.48 * face + (rockNoise - 0.5) * 0.14);
+  rock = mix(rock, mix(ice, haze, 0.62), snow * 0.95);
+  color = mix(color, rock, 1.0 - smoothstep(peak, peak + 0.002, y));
+  color = mix(color, mix(base, shade, 0.34), 1.0 - smoothstep(nearRidge, nearRidge + 0.002, y));
+  float clearArea = (0.16 + east * 0.84) * smoothstep(0.0, 0.23, y);
+  return mix(base, color, clearArea * (1.0 - mobile * smoothstep(0.47, 0.83, y)));
+}
+#endif
+
 void main() {
   vec2 uv = gl_FragCoord.xy / uResolution;
   vec2 p = (uv - 0.5) * uResolution / max(uResolution.x, uResolution.y);
@@ -33,6 +84,9 @@ void main() {
   vec3 violet = mix(vec3(0.40, 0.29, 0.48), vec3(0.83, 0.75, 0.88), uLight);
   vec3 color = mix(blue, ink, smoothstep(-0.55, 0.01, band));
   color = mix(color, violet, smoothstep(-0.06, 0.55, band));
+#ifdef ANDES
+  color = landscape(uv, color, flow);
+#endif
 #ifdef FILAMENTS
   // Let Grainient's flow bend fine lines at the margins, leaving the reading area quiet.
   float edge = abs(uv.x - 0.5) * 2.0;

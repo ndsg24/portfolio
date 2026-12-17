@@ -64,6 +64,9 @@ test.describe('initial HTML without JavaScript', () => {
         'https://ndsg24.github.io/conceoutlet/designs/modern/',
       )
       await expect(page.locator('#stack')).toContainText('React')
+      const companies = page.locator('#about nav')
+      await expect(companies.getByRole('link')).toHaveCount(5)
+      expect(await companies.evaluate((row) => row.scrollWidth <= row.clientWidth)).toBe(true)
       await expect(page.locator('#contact a').first()).toHaveAttribute('href', profile.linkedIn)
     })
   }
@@ -278,4 +281,19 @@ test('Should link each service to the relevant case or role on mobile', async ({
     await page.locator('.service-example').click()
     await expect(page.locator(target)).toBeInViewport()
   }
+})
+
+test('Should offer the CV and link to experience and contact from the mobile biography', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/es/#about')
+  const section = page.locator('#about')
+  await expect(section.locator('canvas')).toHaveAttribute('data-effect', 'andes')
+  await expect(section.getByRole('link', { name: 'Descargar CV' })).toBeInViewport({ ratio: 1 })
+  const work = section.getByRole('link', { name: 'Cencosud' })
+  await expect(work).toBeInViewport({ ratio: 1 })
+  await work.click()
+  await expect(page.locator('#title-cencosud-unify')).toBeInViewport()
+  await page.goto('/es/#about')
+  await section.getByRole('link', { name: 'Hablemos' }).click()
+  await expect(page.locator('#contact')).toBeInViewport()
 })

@@ -1,4 +1,5 @@
-import { Download } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { ArrowUpRight, Download } from 'lucide-react'
 import { content } from '../../i18n/content.ts'
 import type { LanguageCode } from '../../shared/types.ts'
 import { companyMarks } from '../experience/companyMarks.ts'
@@ -27,30 +28,38 @@ export function ResumeLink({ language }: Props) {
   )
 }
 
-export function About({ language }: Props) {
-  const { about, nav, contact } = content[language]
+export function About({ language, children }: Props & { children?: ReactNode }) {
+  const { about, nav, hero } = content[language]
   return (
     <section id="about" className="profile-section" aria-labelledby="about-title" tabIndex={-1}>
-      <div className="profile-inner">
-        <header className="bento-heading">
-          <p>{nav.about}</p>
-          <h2 id="about-title">{about.lead}</h2>
-        </header>
-        <div className="about-story">
-          <p>{about.bio}</p>
-          <p>{about.approach}</p>
-          <p>{contact.text}</p>
-          <ResumeLink language={language} />
-        </div>
-        <div className="about-brands">
-          <p>{about.brands}</p>
-          <div>
-            {careerLinks.map(([id, anchor]) => (
-              <a key={id} href={'#' + anchor} data-event="view_experience">
-                <img src={companyMarks[id].logoPath} alt={companyMarks[id].label} loading="lazy" />
+      <div className="profile-landscape">
+        {children}
+        <div className="profile-inner">
+          <div className="about-story">
+            <div className="about-meta">
+              <p>{nav.about}</p>
+              <span className="about-location">Chile</span>
+            </div>
+            <h2 id="about-title">{about.lead}</h2>
+            <p>{about.bio}</p>
+            <p className="about-approach">{about.approach}</p>
+            <div className="about-actions">
+              <ResumeLink language={language} />
+              <a className="about-contact" href="#contact">
+                {hero.ctaPrimary} <ArrowUpRight size={18} aria-hidden="true" />
               </a>
-            ))}
+            </div>
           </div>
+          <nav className="about-brands" aria-labelledby="about-brands-title">
+            <p id="about-brands-title">{about.brands}</p>
+            <div>
+              {careerLinks.map(([id, anchor]) => (
+                <a key={id} href={'#' + anchor} data-event="view_experience">
+                  <img src={companyMarks[id].logoPath} alt={companyMarks[id].label} loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@ import './ReactBitsBackground.css'
 const fragments = {
   iridescence,
   grainient,
+  andes: grainient.replace('#version 300 es', '#version 300 es\n#define ANDES'),
   filaments: grainient.replace('#version 300 es', '#version 300 es\n#define FILAMENTS'),
   bruma,
   chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),

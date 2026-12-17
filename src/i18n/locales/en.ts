@@ -58,11 +58,11 @@ const en = {
     ],
   },
   about: {
-    brands: 'Projects I contributed to',
-    lead: 'I work where commerce meets technology.',
-    bio: 'I’m Daniel, a software engineer based in Chile. I’ve connected supermarket checkouts to online stores and worked on logistics and loyalty systems.',
+    brands: 'My work at',
+    lead: 'I’m Daniel',
+    bio: 'I’ve been building software for over seven years. At Cencosud, I connected supermarket checkouts and the online store so shoppers got the same deals in both places.',
     approach:
-      'When I lead a team, I like to start with a real scenario, agree on how to test it and explain the decisions we make.',
+      'I like to stay hands-on when I lead a team. I’m open to Senior Full Stack Engineer and Tech Lead roles, as well as consulting on architecture and systems integration.',
   },
   cases: {
     read: 'View case',
