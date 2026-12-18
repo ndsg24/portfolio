@@ -17,8 +17,8 @@ test('Should list only canonical translations with reciprocal links', async ({ p
       }),
     ),
   )
-  expect(records).toHaveLength(9)
-  for (const suffix of ['', 'projects/legado/', 'projects/conceoutlet/']) {
+  expect(records).toHaveLength(6)
+  for (const suffix of ['', 'projects/legado/']) {
     const translations = languages.map(({ code }) => [code, languageUrl(code).href + suffix])
     for (const [, url] of translations) {
       expect(records.find((record) => record.url === url)?.links).toEqual([
@@ -742,6 +742,10 @@ test('Should connect both case studies in the selected language', async ({ page 
   await expect(page).toHaveURL(/\/pt\/projects\/conceoutlet\/$/)
   await expect(page.locator('.case-picker button').first()).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.case-byline')).toContainText('Proposta de design')
+  const robots = page.locator('meta[name=robots]')
+  await expect(robots).toHaveAttribute('content', 'noindex, follow')
+  await page.locator('.case-close').click()
+  await expect(robots).toHaveAttribute('content', /^index,/)
 })
 
 test('Should descend from the latest role and return to the summit', async ({ page }) => {
