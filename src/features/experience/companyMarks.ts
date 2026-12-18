@@ -8,30 +8,37 @@ const cleanLogoBasePath = `${logoBasePath}clean/`
 export const companyMarks = {
   amaris: {
     label: 'Amaris Consulting',
+    size: { width: 300, height: 115 },
     logoPath: `${cleanLogoBasePath}amaris-300.webp`,
   },
   esmax: {
     label: 'Esmax',
+    size: { width: 300, height: 93 },
     logoPath: `${cleanLogoBasePath}esmax-300.webp`,
   },
   'cencosud-itx': {
     label: 'Cencosud ITX',
-    logoPath: `${logoBasePath}cencosud.png`,
+    size: { width: 300, height: 164 },
+    logoPath: `${logoBasePath}cencosud-300.webp`,
   },
   cencosud: {
     label: 'Cencosud',
-    logoPath: `${logoBasePath}cencosud.png`,
+    size: { width: 300, height: 164 },
+    logoPath: `${logoBasePath}cencosud-300.webp`,
   },
   ripley: {
     label: 'Ripley Chile',
+    size: { width: 160, height: 231 },
     logoPath: `${cleanLogoBasePath}ripley-160.webp`,
   },
   'falabella-logistics': {
     label: 'Logistica Falabella',
+    size: { width: 160, height: 32 },
     logoPath: `${cleanLogoBasePath}logistica-160.webp`,
   },
   kti: {
     label: 'KTI',
+    size: { width: 160, height: 129 },
     logoPath: `${cleanLogoBasePath}kti-160.webp`,
   },
-} satisfies Record<CompanyId, { label: string; logoPath: string }>
+} satisfies Record<CompanyId, { label: string; logoPath: string; size: { width: number; height: number } }>

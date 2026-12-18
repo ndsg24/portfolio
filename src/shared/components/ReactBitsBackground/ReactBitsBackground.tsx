@@ -45,9 +45,7 @@ function createProgram(gl: WebGL2RenderingContext, fragment: string) {
     gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program
-  gl.deleteProgram(program)
-  return null
+  return program
 }
 
 function createScene(canvas: HTMLCanvasElement, effect: keyof typeof fragments) {
@@ -58,16 +56,20 @@ function createScene(canvas: HTMLCanvasElement, effect: keyof typeof fragments) 
     powerPreference: 'low-power',
   })
   if (!gl) return null
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
   const program = createProgram(gl, fragments[effect])
   if (!program) return null
-  const locations = {
+  return { gl, program, parallel, locations: null as ReturnType<typeof uniformLocations> | null }
+}
+
+function uniformLocations(gl: WebGL2RenderingContext, program: WebGLProgram, effect: keyof typeof fragments) {
+  return {
     time: gl.getUniformLocation(program, 'uTime'),
     size: gl.getUniformLocation(program, 'uResolution'),
     viewport: gl.getUniformLocation(program, 'uViewport'),
     light: gl.getUniformLocation(program, 'uLight'),
     nightTime: effect === 'andes' ? gl.getUniformLocation(program, 'uNightTime') : null,
   }
-  return { gl, program, locations }
 }
 
 export default function ReactBitsBackground({
@@ -127,7 +129,21 @@ export default function ReactBitsBackground({
         frame = requestAnimationFrame(draw)
         return
       }
-      const { gl, program, locations } = scene
+      const { gl, program, parallel } = scene
+      if (!scene.locations) {
+        // Querying link status or uniforms too early blocks the UI until the driver finishes.
+        if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+          frame = requestAnimationFrame(draw)
+          return
+        }
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          gl.deleteProgram(program)
+          scene = null
+          return
+        }
+        scene.locations = uniformLocations(gl, program, effect)
+      }
+      const { locations } = scene
       const moving = !controls.current.paused && !reduced.matches
       if (!previous || now - previous >= 1000 / 32) {
         if (!previous) {

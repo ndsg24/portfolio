@@ -75,7 +75,7 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
         type="button"
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        aria-label={`${label} · ${activeLanguage.name}`}
+        aria-label={`${activeLanguage.label} · ${label} · ${activeLanguage.name}`}
         title={label}
         onClick={() => setIsOpen((value) => !value)}
         onKeyDown={(event) => {

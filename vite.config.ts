@@ -10,5 +10,6 @@ export default defineConfig({
   server: { host: '127.0.0.1', cors: false },
   preview: { host: '127.0.0.1', headers },
   base: siteUrl.pathname,
+  build: { cssCodeSplit: false },
   plugins: [react(), portfolioPages()],
 })

@@ -22,13 +22,10 @@ async function startPage() {
   if (!rootElement) throw new Error('Root element #root was not found.')
   const loader = document.getElementById('brand-loader')
   try {
-    if (loader) {
-      loader.dataset.phase = 'arriving'
-      await waitForMotion(loader)
-    }
+    if (loader) loader.dataset.phase = 'arriving'
 
-    // Mount during the still frame, so layout cannot interrupt either zoom.
-    const { mount } = await import('./app/mount')
+    // Download and evaluate the app during the zoom, then mount in the still frame.
+    const [{ mount }] = await Promise.all([import('./app/mount'), loader && waitForMotion(loader)])
     mount(rootElement)
     if (loader?.isConnected && rootElement.isConnected) {
       loader.dataset.phase = 'revealing'

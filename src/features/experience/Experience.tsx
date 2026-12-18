@@ -86,14 +86,13 @@ function Experience() {
             <button
               type="button"
               onClick={() => goTo(active - 1)}
-              aria-label={t('work.previous')}
+              aria-label={[t('work.previous'), previous?.title].filter(Boolean).join(' ')}
               disabled={!active}
             >
               <ArrowLeft aria-hidden="true" />
               {previous && (
                 <span className="neighbor-project">
-                  <small>{t('work.previous')}</small>
-                  {previous.title}
+                  <small>{t('work.previous')}</small> {previous.title}
                 </span>
               )}
             </button>
@@ -103,13 +102,12 @@ function Experience() {
             <button
               type="button"
               onClick={() => goTo(active + 1)}
-              aria-label={t('work.next')}
+              aria-label={[t('work.next'), next?.title].filter(Boolean).join(' ')}
               disabled={active === stops.length - 1}
             >
               {next && (
                 <span className="neighbor-project">
-                  <small>{t('work.next')}</small>
-                  {next.title}
+                  <small>{t('work.next')}</small> {next.title}
                 </span>
               )}
               <ArrowRight aria-hidden="true" />

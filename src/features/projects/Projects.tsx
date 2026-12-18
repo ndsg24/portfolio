@@ -1,3 +1,4 @@
+import { projectImages } from './projectImages.ts'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { usePortfolio } from '../../app/providers/usePortfolio'
@@ -8,14 +9,20 @@ import './Projects.css'
 
 function ProjectPreview({ project }: { project: Project }) {
   const base = import.meta.env.BASE_URL + 'projects/' + project.image
+  const images = projectImages(base)
   return (
     <>
-      <img className="project-desktop" src={base + '.jpg'} width="1280" height="800" alt="" loading="lazy" />
       <img
+        {...images.desktop}
+        sizes={'auto, ' + images.desktop.sizes}
+        className="project-desktop"
+        alt=""
+        loading="lazy"
+      />
+      <img
+        {...images.mobile}
+        sizes={'auto, ' + images.mobile.sizes}
         className="project-phone"
-        src={base + '-mobile.jpg'}
-        width="585"
-        height="1266"
         alt=""
         loading="lazy"
       />

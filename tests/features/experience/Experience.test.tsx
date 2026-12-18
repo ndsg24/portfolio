@@ -14,7 +14,11 @@ it('Should advance the timeline, update the accessible slide and ignore modified
   const scroll = jest.fn()
   work.scrollTo = scroll
   Object.defineProperties(work, { scrollHeight: { value: stops.length * 100 }, clientHeight: { value: 100 } })
-  expect(screen.getByRole('button', { name: copy.work.previous }).hasAttribute('disabled')).toBe(true)
+  expect(
+    screen
+      .getByRole('button', { name: (name) => name.startsWith(copy.work.previous) })
+      .hasAttribute('disabled'),
+  ).toBe(true)
   fireEvent.keyDown(work, { key: 'ArrowRight', altKey: true })
   expect(scroll).not.toHaveBeenCalled()
   fireEvent.keyDown(work, { key: 'ArrowRight' })
@@ -36,11 +40,11 @@ it('Should link map markers and next controls to the same career stop', () => {
   const work = screen.getByRole('region', { name: copy.nav.work })
   work.scrollTo = jest.fn()
   const stops = work.querySelectorAll('.timeline-anchor')
-  fireEvent.click(screen.getByRole('button', { name: /^2\. / }))
+  fireEvent.click(screen.getByRole('button', { name: /^02\. / }))
   expect(location.hash.slice(1)).toBe(stops[1]?.id)
-  fireEvent.click(screen.getByRole('button', { name: /^1\. / }))
+  fireEvent.click(screen.getByRole('button', { name: /^01\. / }))
   expect(location.hash.slice(1)).toBe(stops[0]?.id)
-  fireEvent.click(screen.getByRole('button', { name: copy.work.next }))
+  fireEvent.click(screen.getByRole('button', { name: (name) => name.startsWith(copy.work.next) }))
   expect(location.hash.slice(1)).toBe(stops[1]?.id)
 })
 
@@ -60,6 +64,6 @@ it('Should return to the previous stop and leave unrelated keys alone', () => {
   expect(fireEvent.keyDown(work, { key: 'ArrowLeft' })).toBe(false)
   expect(location.hash.slice(1)).toBe(stops[0]?.id)
   history.replaceState(null, '', '/')
-  fireEvent.click(screen.getByRole('button', { name: copy.work.previous }))
+  fireEvent.click(screen.getByRole('button', { name: (name) => name.startsWith(copy.work.previous) }))
   expect(location.hash.slice(1)).toBe(stops[0]?.id)
 })

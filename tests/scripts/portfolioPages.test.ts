@@ -76,6 +76,10 @@ it.each(casePages)('Should render the localized project at $path', ({ language, 
   expect(findCase(path + 'index.html')?.project).toBe(project)
   const doc = new DOMParser().parseFromString(renderCase(template, language, project), 'text/html')
   expect(doc.documentElement.lang).toBe(language)
+  const card = 'https://danisilva.dev/projects/' + project.image + '.jpg'
+  expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(card)
+  expect(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(card)
+  expect(doc.querySelector('.case-preview img')?.getAttribute('srcset')).toContain('-768.webp 768w')
   expect(doc.querySelector('h1')?.textContent).toBe(project.name)
   expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(caseUrl(language, project).href)
   expect(doc.querySelector('.project-action')?.getAttribute('href')).toBe(project.url)

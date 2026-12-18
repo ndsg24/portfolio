@@ -31,17 +31,18 @@ export default function ExperienceMap({ label, stops, employers, active, goTo }:
         <img className="journey-marker" src={`${import.meta.env.BASE_URL}dani-isotipo-carbon.svg`} alt="" />
       </div>
       {stops.map(({ stage, role, title }, index) => {
+        const number = String(index + 1).padStart(2, '0')
         const destination = [stage.assignment?.period ?? role.period, title].join(' · ')
         return (
           <button
             type="button"
             key={stage.id}
             onClick={() => goTo(index)}
-            aria-label={`${index + 1}. ${role.company} · ${destination}`}
+            aria-label={`${number}. ${role.company} · ${destination}`}
             data-destination={destination}
             aria-current={active === index ? 'step' : undefined}
           >
-            <span>{String(index + 1).padStart(2, '0')}</span>
+            <span>{number}</span>
           </button>
         )
       })}
@@ -52,7 +53,12 @@ export default function ExperienceMap({ label, stops, employers, active, goTo }:
           data-company={role.companyId}
           style={{ gridColumn: `span ${role.stages.length}` }}
         >
-          <img src={companyMarks[role.companyId].logoPath} alt={role.company} title={role.company} />
+          <img
+            {...companyMarks[role.companyId].size}
+            src={companyMarks[role.companyId].logoPath}
+            alt={role.company}
+            title={role.company}
+          />
         </span>
       ))}
     </nav>

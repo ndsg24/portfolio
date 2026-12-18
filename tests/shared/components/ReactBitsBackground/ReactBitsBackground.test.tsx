@@ -7,6 +7,7 @@ import ReactBitsBackground from '../../../../src/shared/components/ReactBitsBack
 
 function setup() {
   const gl = {
+    getExtension: jest.fn<() => { COMPLETION_STATUS_KHR: number } | null>(() => null),
     createProgram: jest.fn<() => WebGLProgram | null>(() => ({})),
     createShader: jest.fn<() => WebGLShader | null>(() => ({})),
     shaderSource: jest.fn(),
@@ -210,11 +211,26 @@ it('Should rebuild graphics resources after context loss', () => {
   expect(gl.createProgram).toHaveBeenCalledTimes(2)
   expect(canvas.dataset.ready).toBe('true')
 })
+it('Should wait for parallel shader compilation before reading uniforms and drawing a paused frame', () => {
+  const { view, gl } = setup()
+  gl.getExtension.mockReturnValue({ COMPLETION_STATUS_KHR: 0x91b1 })
+  gl.getProgramParameter.mockReturnValueOnce(false)
+  render(view(true))
+  visibility(true)
+  jest.advanceTimersToNextFrame()
+  expect(gl.getUniformLocation).not.toHaveBeenCalled()
+  expect(gl.drawArrays).not.toHaveBeenCalled()
+  jest.advanceTimersToNextFrame()
+  expect(gl.drawArrays).toHaveBeenCalledTimes(1)
+  expect(gl.createProgram).toHaveBeenCalledTimes(1)
+})
+
 it('Should leave the static background in place when linking fails', () => {
   const { view, gl } = setup()
   gl.getProgramParameter.mockReturnValue(false)
   render(view(false))
   visibility(true)
+  jest.advanceTimersToNextFrame()
   expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
   expect(gl.drawArrays).not.toHaveBeenCalled()
 })
@@ -232,6 +248,7 @@ it('Should release the program if shader allocation fails', () => {
   gl.createShader.mockReturnValue(null)
   render(view(false))
   visibility(true)
+  jest.advanceTimersToNextFrame()
   expect(gl.deleteProgram).toHaveBeenCalledTimes(1)
   expect(gl.linkProgram).not.toHaveBeenCalled()
 })
