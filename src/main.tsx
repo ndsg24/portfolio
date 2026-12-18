@@ -1,5 +1,4 @@
 import './i18n/config'
-import './shared/styles/wavePalettes.css'
 
 // Expose local interaction marks to the browser performance panel without sending visitor data.
 document.addEventListener('click', (event) => {
@@ -7,11 +6,6 @@ document.addEventListener('click', (event) => {
   const action = event.target.closest<HTMLElement>('[data-event]')?.dataset.event
   if (action) performance.mark('portfolio:' + action)
 })
-
-const palette = new URLSearchParams(window.location.search).get('paleta')
-if (palette && ['grafito', 'indigo', 'cobre'].includes(palette)) {
-  document.documentElement.dataset.wave = palette
-}
 
 function waitForMotion(loader: HTMLElement) {
   return Promise.allSettled(loader.getAnimations({ subtree: true }).map((animation) => animation.finished))
@@ -22,13 +16,10 @@ async function startPage() {
   if (!rootElement) throw new Error('Root element #root was not found.')
   const loader = document.getElementById('brand-loader')
   try {
-    if (loader) {
-      loader.dataset.phase = 'arriving'
-      await waitForMotion(loader)
-    }
+    if (loader) loader.dataset.phase = 'arriving'
 
-    // Mount during the still frame, so layout cannot interrupt either zoom.
-    const { mount } = await import('./app/mount')
+    // Download and evaluate the app during the zoom, then mount in the still frame.
+    const [{ mount }] = await Promise.all([import('./app/mount'), loader && waitForMotion(loader)])
     mount(rootElement)
     if (loader?.isConnected && rootElement.isConnected) {
       loader.dataset.phase = 'revealing'

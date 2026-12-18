@@ -232,7 +232,7 @@ const en = {
         {
           id: 'falabella-atlas',
           contributions: [
-            'Led the migration of a logistics system from C# to TypeScript across the frontend and backend. Built operations tools with React, Next.js and Node.js.',
+            'Led the migration of a logistics system to TypeScript across the frontend and backend. Built operations tools with React, Next.js and Node.js.',
           ],
         },
       ],
@@ -283,12 +283,15 @@ const en = {
     previousLayer: 'Previous layer',
     nextLayer: 'Next layer',
     stages: {
-      infrastructure: 'Deploy the foundation',
-      architecture: 'Define the structure',
+      methodologies: 'Plan the work',
+      architecture: 'Design the system',
+      repositories: 'Version the code',
       data: 'Store and exchange data',
-      backend: 'Run the logic',
+      backend: 'Implement business logic',
       frontend: 'Build the interface',
-      quality: 'Test and observe',
+      ai: 'Develop with AI assistance',
+      quality: 'Test and monitor',
+      infrastructure: 'Deploy and operate',
     },
     pauseTour: 'Pause tour',
     playTour: 'Play tour',
@@ -298,17 +301,17 @@ const en = {
       {
         id: 'frontend',
         label: 'Interfaces',
-        items: ['React', 'Next.js', 'React Native', 'Redux', 'JavaScript', 'TypeScript'],
+        items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'React Native', 'Redux'],
       },
       {
         id: 'backend',
         label: 'Backend',
-        items: ['Node.js', 'NestJS', 'Express', 'Go', 'C#', '.NET', 'Laravel'],
+        items: ['Node.js', 'Express', 'NestJS', 'Laravel', 'Go'],
       },
       {
         id: 'architecture',
         label: 'Architecture',
-        items: ['Microservices', 'DDD', 'CQRS', 'Hexagonal architecture'],
+        items: ['Microservices', 'DDD', 'CQRS', 'Hexagonal architecture', 'Event-driven architecture'],
       },
       {
         id: 'data',
@@ -327,14 +330,18 @@ const en = {
       {
         id: 'infrastructure',
         label: 'Infrastructure',
-        items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
+        items: ['Docker', 'Kubernetes', 'Rancher', 'Argo', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'repositories', label: 'Repositories', items: ['Bitbucket', 'GitLab', 'GitHub', 'Azure DevOps'] },
+      { id: 'methodologies', label: 'Methodologies', items: ['Scrum', 'Kanban'] },
+      { id: 'ai', label: 'AI', items: ['Codex', 'Claude'] },
       {
         id: 'quality',
         label: 'Quality',
         items: [
           'TDD',
           'Jest',
+          'Cypress',
           'Unit tests',
           'Integration tests',
           'End-to-end tests',

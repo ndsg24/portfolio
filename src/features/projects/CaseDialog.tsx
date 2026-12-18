@@ -1,3 +1,4 @@
+import { projectImages } from './projectImages.ts'
 import { useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -44,6 +45,7 @@ export default function CaseDialog({ project, close }: { project: Project; close
     else setIndex((value) => (value + panels.length + offset) % panels.length)
   }
   const base = '/projects/' + project.image
+  const images = projectImages(base)
   const dialog = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const element = dialog.current
@@ -101,8 +103,19 @@ export default function CaseDialog({ project, close }: { project: Project; close
         }}
       >
         <div className="case-visual" data-phone={highlightPhone}>
-          <img className="case-wide" src={base + '.jpg'} width="1280" height="800" alt="" />
-          <img className="case-phone" src={base + '-mobile.jpg'} width="585" height="1266" alt="" />
+          <img
+            {...images.desktop}
+            srcSet={preview === 'desktop' ? undefined : images.desktop.srcSet}
+            fetchPriority="high"
+            className="case-wide"
+            alt=""
+          />
+          <img
+            {...images.mobile}
+            srcSet={preview === 'mobile' ? undefined : images.mobile.srcSet}
+            className="case-phone"
+            alt=""
+          />
           <button
             type="button"
             className="case-zoom"

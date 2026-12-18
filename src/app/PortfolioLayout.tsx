@@ -51,7 +51,6 @@ export default function PortfolioLayout() {
       <a className="skip-link" href="#main-content">
         {t('nav.skipContent')}
       </a>
-      <div aria-hidden="true" className="ambient-background" />
       <NavigationProvider caseOpen={!!project}>
         {project ? (
           <CaseDialog key={project.id} project={project} close={close} />

@@ -1,3 +1,4 @@
+import { projectImages } from './projectImages.ts'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { content } from '../../i18n/content.ts'
 import { languages } from '../../i18n/languages.ts'
@@ -9,6 +10,8 @@ export default function ProjectCase({ language, project }: { language: LanguageC
   const { cases, caseDetails, projects, nav, principles } = content[language]
   const [challenge, solution] = cases[project.id]
   const detail = caseDetails[project.id]
+  const base = '/projects/' + project.image
+  const images = projectImages(base)
   const next = nextProject(project)
   const home = languageUrl(language).pathname
   return (
@@ -54,7 +57,7 @@ export default function ProjectCase({ language, project }: { language: LanguageC
             </a>
           </div>
           <div className="case-preview">
-            <img width="1280" height="800" src={'/projects/' + project.image + '.jpg'} alt={project.name} />
+            <img {...images.desktop} fetchPriority="high" alt={project.name} />
           </div>
         </div>
         <div className="case-story">
@@ -71,13 +74,7 @@ export default function ProjectCase({ language, project }: { language: LanguageC
             ))}
           </div>
           <div className="case-mobile">
-            <img
-              width="585"
-              height="1266"
-              loading="lazy"
-              src={'/projects/' + project.image + '-mobile.jpg'}
-              alt=""
-            />
+            <img {...images.mobile} loading="lazy" alt="" />
           </div>
         </div>
         <div className="case-flow">

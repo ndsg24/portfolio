@@ -29,6 +29,15 @@ html[data-starting] #root > main {
   scroll-padding-top: 72px;
 }
 
+/* The snap containers have a fixed viewport height even when their contents are skipped. */
+.site-shell main > #services,
+.site-shell main > #about,
+.site-shell main > #faq,
+.site-shell main > #contact,
+#main-content > .bruma-sections > section {
+  content-visibility: auto;
+}
+
 ::-webkit-scrollbar {
   display: none;
   width: 0;
@@ -95,15 +104,6 @@ a {
 .skip-link:focus-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-[data-wave] .ambient-background {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--wave-poster) center / cover no-repeat;
-  opacity: 0.32;
 }
 
 h1,
@@ -203,9 +203,13 @@ button:focus-visible {
   --arrival-sky: #dbe9ec;
 }
 
+.contact-reveal {
+  --arrival-opacity: 0.9;
+}
+
 @keyframes section-arrival {
   0% {
-    opacity: 0.3;
+    opacity: var(--arrival-opacity, 0.3);
     translate: 0 22px;
   }
 
@@ -216,7 +220,7 @@ button:focus-visible {
   }
 
   100% {
-    opacity: 0.3;
+    opacity: var(--arrival-opacity, 0.3);
     translate: 0 -22px;
   }
 }

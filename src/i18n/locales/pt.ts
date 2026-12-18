@@ -232,7 +232,7 @@ const pt = {
         {
           id: 'falabella-atlas',
           contributions: [
-            'Conduzi a migração de um sistema logístico de C# para TypeScript no frontend e no backend. Desenvolvi ferramentas de operação com React, Next.js e Node.js.',
+            'Conduzi a migração de um sistema logístico para TypeScript no frontend e no backend. Desenvolvi ferramentas de operação com React, Next.js e Node.js.',
           ],
         },
       ],
@@ -285,12 +285,15 @@ const pt = {
     previousLayer: 'Camada anterior',
     nextLayer: 'Próxima camada',
     stages: {
-      infrastructure: 'Implantar a base',
-      architecture: 'Definir a estrutura',
-      data: 'Persistir e comunicar',
-      backend: 'Executar a lógica',
-      frontend: 'Dar acesso',
-      quality: 'Verificar e observar',
+      methodologies: 'Planejar o trabalho',
+      architecture: 'Projetar o sistema',
+      repositories: 'Versionar o código',
+      data: 'Armazenar e trocar dados',
+      backend: 'Implementar a lógica',
+      frontend: 'Construir a interface',
+      ai: 'Programar com assistência',
+      quality: 'Testar e monitorar',
+      infrastructure: 'Implantar e operar',
     },
     pauseTour: 'Pausar percurso',
     playTour: 'Reproduzir percurso',
@@ -300,17 +303,17 @@ const pt = {
       {
         id: 'frontend',
         label: 'Interfaces',
-        items: ['React', 'Next.js', 'React Native', 'Redux', 'JavaScript', 'TypeScript'],
+        items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'React Native', 'Redux'],
       },
       {
         id: 'backend',
         label: 'Backend',
-        items: ['Node.js', 'NestJS', 'Express', 'Go', 'C#', '.NET', 'Laravel'],
+        items: ['Node.js', 'Express', 'NestJS', 'Laravel', 'Go'],
       },
       {
         id: 'architecture',
         label: 'Arquitetura',
-        items: ['Microsserviços', 'DDD', 'CQRS', 'Arquitetura hexagonal'],
+        items: ['Microsserviços', 'DDD', 'CQRS', 'Arquitetura hexagonal', 'Arquitetura orientada a eventos'],
       },
       {
         id: 'data',
@@ -329,14 +332,18 @@ const pt = {
       {
         id: 'infrastructure',
         label: 'Infraestrutura',
-        items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
+        items: ['Docker', 'Kubernetes', 'Rancher', 'Argo', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'repositories', label: 'Repositórios', items: ['Bitbucket', 'GitLab', 'GitHub', 'Azure DevOps'] },
+      { id: 'methodologies', label: 'Metodologias', items: ['Scrum', 'Kanban'] },
+      { id: 'ai', label: 'IA', items: ['Codex', 'Claude'] },
       {
         id: 'quality',
         label: 'Qualidade',
         items: [
           'TDD',
           'Jest',
+          'Cypress',
           'Testes unitários',
           'Testes de integração',
           'Testes de ponta a ponta',

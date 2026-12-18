@@ -29,6 +29,8 @@ export default function StackPlates({
   running,
   onDisassembled,
 }: Props) {
+  // Keep the top and bottom plates aligned with the guides as layers change.
+  const spacing = 260 / Math.max(1, groups.length - 1)
   return (
     <svg
       className="stack-plates"
@@ -41,7 +43,7 @@ export default function StackPlates({
       {groups.map(({ id, label }, index) => {
         const state = index === activeIndex ? 'active' : index < activeIndex ? 'built' : 'future'
         const lift = state === 'future' ? 40 : state === 'active' ? 16 : 0
-        const offset = 325 - index * 52 - (disassembling ? 40 : lift)
+        const offset = 325 - index * spacing - (disassembling ? 40 : lift)
         const Icon = areaIcons[id]
         return (
           <g
@@ -81,7 +83,7 @@ export default function StackPlates({
                   <path d={traces} />
                   <rect x="61" y="54" width="76" height="79" rx="9" />
                 </g>
-                {id === 'quality' ? (
+                {index === groups.length - 1 ? (
                   <image
                     href={`${import.meta.env.BASE_URL}dani-isotipo-carbon.svg`}
                     x="67"

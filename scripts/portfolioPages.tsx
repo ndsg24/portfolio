@@ -124,6 +124,7 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
   const title = project.name + ' · ' + profile.name
   const url = caseUrl(language, project).href
   const description = copy.projects[project.id]
+  const image = new URL('projects/' + project.image + '.jpg', siteUrl).href
   const head = renderToStaticMarkup(
     <>
       <title>{title}</title>
@@ -153,7 +154,7 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
               name: profile.name,
               url: languageUrl(language).href,
             },
-            image: new URL('projects/' + project.image + '.jpg', siteUrl).href,
+            image,
             articleBody: [...copy.cases[project.id], copy.caseDetails[project.id].decision].join(' '),
           }).replace(/</g, '\\u003c'),
         }}
@@ -162,7 +163,16 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
       <meta property="og:title" content={title} />
       <meta property="og:url" content={url} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={new URL('projects/' + project.image + '.jpg', siteUrl).href} />
+      <meta property="og:image" content={image} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1280" />
+      <meta property="og:image:height" content="800" />
+      <meta property="og:image:alt" content={project.name} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={project.name} />
     </>,
   )
   return template
@@ -268,19 +278,14 @@ export function portfolioPages(): Plugin {
         const entry = bundle['index.html']
         if (entry?.type !== 'asset' || typeof entry.source !== 'string')
           throw new Error('Missing portfolio HTML template')
-        // Fetch the interactive bundle during the arrival, without evaluating it mid-animation.
+        // Start fetching the interactive bundle before the entry module executes.
         const mount = Object.values(bundle).find(
           (item) => item.type === 'chunk' && item.facadeModuleId?.endsWith('/app/mount.tsx'),
         )
         if (mount?.type !== 'chunk') throw new Error('Missing portfolio mount bundle')
-        // The server-rendered profile shares styles with the interactive components.
-        const styles = Array.from(
-          mount.viteMetadata?.importedCss ?? [],
-          (file) => `<link rel="stylesheet" href="${siteUrl.pathname}${file}">`,
-        )
         const template = entry.source.replace(
           '</head>',
-          `${styles.join('')}<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
+          `<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
         )
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')

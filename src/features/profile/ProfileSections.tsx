@@ -59,7 +59,12 @@ export function About({ language, children, theme = 'dark', Paragraph = 'p' }: A
             <div>
               {careerLinks.map(([id, anchor]) => (
                 <a key={id} href={'#' + anchor} data-event="view_experience">
-                  <img src={companyMarks[id].logoPath} alt={companyMarks[id].label} loading="lazy" />
+                  <img
+                    {...companyMarks[id].size}
+                    src={companyMarks[id].logoPath}
+                    alt={companyMarks[id].label}
+                    loading="lazy"
+                  />
                 </a>
               ))}
             </div>

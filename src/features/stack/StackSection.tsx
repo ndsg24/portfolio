@@ -3,10 +3,12 @@ import {
   ArrowLeft,
   ArrowRight,
   GitBranch,
+  IterationCw,
   Layers,
   Mail,
   Pause,
   Play,
+  SquareTerminal,
   TestTubeDiagonal,
   type Workflow,
 } from 'lucide-react'
@@ -18,15 +20,9 @@ import { stackLayerOrder } from './stack.types'
 import { useStackTour } from './useStackTour'
 import './StackSection.css'
 
-const examples: Record<string, [string, string]> = {
-  Kafka: ['cencosud-unify', 'Cencosud'],
-  'Azure Service Bus': ['esmax-benefits', 'Esmax'],
-  TypeScript: ['falabella-atlas', 'Logística Falabella'],
-  React: ['itx-store-operations', 'Cencosud ITX'],
-  NestJS: ['esmax-benefits', 'Esmax'],
-  CQRS: ['esmax-benefits', 'Esmax'],
-}
 const conceptIcons: Record<string, typeof Workflow> = {
+  Scrum: IterationCw,
+  Codex: SquareTerminal,
   DDD: Layers,
   CQRS: GitBranch,
   TDD: TestTubeDiagonal,
@@ -59,11 +55,14 @@ export default function StackSection({
   useEffect(() => {
     const strip = stepsRef.current
     const step = strip?.querySelector<HTMLElement>('.stack-step:has(:checked)')
-    if (!visible || !strip || !step || strip.scrollWidth <= strip.clientWidth) return
-    const left = step.offsetLeft
-    const right = left + step.offsetWidth
-    if (left < strip.scrollLeft) strip.scrollLeft = left
-    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth
+    if (!visible || !strip || !step) return
+    const center = () => {
+      if (strip.scrollWidth <= strip.clientWidth) return
+      strip.scrollLeft = step.offsetLeft - (strip.clientWidth - step.offsetWidth) / 2
+    }
+    center()
+    window.addEventListener('resize', center)
+    return () => window.removeEventListener('resize', center)
   }, [index, visible, groups])
   const selected = groups[index]
   if (!selected) return null
@@ -113,7 +112,6 @@ export default function StackSection({
           <h3>{selected.label}</h3>
           <ul aria-label={t('stack.toolsLabel')}>
             {selected.items.map((name) => {
-              const example = examples[name]
               const logo = techLogos[name]
               const Icon = conceptIcons[name] ?? areaIcons[selected.id]
               return (
@@ -125,19 +123,7 @@ export default function StackSection({
                   ) : (
                     <Icon aria-hidden="true" />
                   )}
-                  {example ? (
-                    <a
-                      className="stack-example"
-                      data-event="view_experience"
-                      href={'#' + example[0]}
-                      title={example[1]}
-                    >
-                      {name}
-                      <small>{example[1]} ↗</small>
-                    </a>
-                  ) : (
-                    <span>{name}</span>
-                  )}
+                  <span>{name}</span>
                 </li>
               )
             })}

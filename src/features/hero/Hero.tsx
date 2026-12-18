@@ -13,18 +13,11 @@ export default function Hero() {
   const heroRef = useHeroDeparture()
   const copyRef = useRef<HTMLDivElement>(null)
   const seen = useInView(copyRef, { once: true, amount: 0.5 })
-  const background =
-    new URLSearchParams(window.location.search).get('fondo') === 'iridescence' ? 'iridescence' : 'grainient'
-
   return (
     <section ref={heroRef} className="hero" id="home" tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero-runway">
         <div className="hero-scene">
-          <ReactBitsBackground
-            effect={background}
-            visibilityRef={heroRef}
-            speed={background === 'grainient' ? 0.7 : 0.12}
-          />
+          <ReactBitsBackground effect="grainient" visibilityRef={heroRef} speed={0.7} />
           <div className="hero-layout">
             <div className="hero-copy" ref={copyRef} data-seen={seen} data-active={activeSection === '#home'}>
               <HeroIntro

@@ -78,8 +78,8 @@ test('Should support localized navigation, theme and lazy modules under CSP', as
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())
   })
-  await page.goto('/?lang=es&paleta=invalid')
-  await expect(page.locator('html')).not.toHaveAttribute('data-wave')
+  await page.goto('/?lang=es')
+  await expect(page.locator('#home canvas')).toHaveAttribute('data-effect', 'grainient')
   await page.locator('.language-current:visible').first().click()
   await page.locator('a[lang=en]:visible').first().click()
   await expect(page).toHaveURL(/\/en\//)
@@ -848,4 +848,55 @@ test('Should inspect both screenshots and return to the selected case panel', as
   await expect(viewer.locator('.case-wide')).toBeInViewport({ ratio: 1 })
   await viewer.getByRole('button', { name: 'Volver al caso' }).click()
   await expect(solution).toHaveAttribute('aria-pressed', 'true')
+})
+
+test.describe('Stack navigation', () => {
+  test.use({ hasTouch: true, isMobile: true })
+
+  test('Should keep controls and tools in view on small touch screens', async ({ page }) => {
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/es/#stack')
+      const steps = page.locator('.stack-step input')
+      await expect(steps).toHaveCount(9)
+      await page.evaluate(() => document.fonts.ready.then(() => undefined))
+      for (const [index, step] of (await steps.all()).entries()) {
+        await step.tap()
+        await expect(step).toBeChecked()
+        await expect(step).toBeInViewport({ ratio: 0.99 })
+        if (width < height) {
+          const position = await step.evaluate((input) => {
+            const strip = input.closest('fieldset')
+            if (!strip) throw new Error('Missing stack navigation')
+            const rail = strip.getBoundingClientRect()
+            const item = input.getBoundingClientRect()
+            return (item.left + item.width / 2 - rail.left) / rail.width
+          })
+          expect(position).toBeCloseTo(index === 0 ? 1 / 6 : index === 8 ? 5 / 6 : 0.5, 2)
+        }
+        const fits = await page.locator('#stack').evaluate((section) => {
+          const bounds = (selector: string) => {
+            const element = document.querySelector(selector)
+            if (!element) throw new Error('Missing ' + selector)
+            return element.getBoundingClientRect()
+          }
+          const tools = bounds('.stack-tools')
+          const controls = bounds('.stack-controls')
+          const strip = bounds('.stack-steps')
+          return (
+            controls.top >= bounds('.topbar').bottom &&
+            (controls.bottom <= tools.top || controls.right <= tools.left) &&
+            tools.bottom <= strip.top &&
+            strip.bottom <= window.innerHeight &&
+            section.scrollHeight <= section.clientHeight + 1
+          )
+        })
+        expect(fits).toBe(true)
+      }
+    }
+  })
 })

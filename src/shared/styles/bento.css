@@ -1,10 +1,5 @@
 :root {
-  --wave-poster: url('/wave-dark.webp');
   --glass-accent: var(--brand-lime);
-}
-
-:root[data-theme='light'] {
-  --wave-poster: url('/wave-light.webp');
 }
 
 .bruma-sections {
