@@ -94,18 +94,6 @@
   z-index: -2;
 }
 
-.hero-scene:has([data-effect='iridescence']) {
-  --effect-poster:
-    radial-gradient(ellipse at 85% 80%, #665075, transparent 42%),
-    linear-gradient(118deg, #314b70, #121b30 36%, #202c47 67%, #514768);
-}
-
-[data-theme='light'] .hero-scene:has([data-effect='iridescence']) {
-  --effect-poster:
-    radial-gradient(ellipse at 85% 80%, #cec1e0, transparent 42%),
-    linear-gradient(118deg, #bacde4, #f1f2fa 36%, #e6eaf4 67%, #d5cbdf);
-}
-
 .hero-layout {
   width: min(100%, 960px);
   text-align: center;

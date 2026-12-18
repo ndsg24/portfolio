@@ -10,14 +10,13 @@ const minMotionPixels = 1920 * 1080
 const visibilityThreshold = 0.001
 
 const fragments = {
-  iridescence,
   grainient,
   andes: grainient.replace('#version 300 es', '#version 300 es\n#define ANDES'),
   orbit: grainient.replace('#version 300 es', '#version 300 es\n#define ORBIT'),
   filaments: grainient.replace('#version 300 es', '#version 300 es\n#define FILAMENTS'),
   bruma,
+  chrome: iridescence,
   ribbons: iridescence.replace('#version 300 es', '#version 300 es\n#define RIBBONS'),
-  chrome: iridescence.replace('#version 300 es', '#version 300 es\n#define CHROME'),
 }
 
 // Adapted from React Bits by David Haz. Each fragment identifies its upstream effect.

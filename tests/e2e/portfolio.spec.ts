@@ -78,8 +78,8 @@ test('Should support localized navigation, theme and lazy modules under CSP', as
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())
   })
-  await page.goto('/?lang=es&paleta=invalid')
-  await expect(page.locator('html')).not.toHaveAttribute('data-wave')
+  await page.goto('/?lang=es')
+  await expect(page.locator('#home canvas')).toHaveAttribute('data-effect', 'grainient')
   await page.locator('.language-current:visible').first().click()
   await page.locator('a[lang=en]:visible').first().click()
   await expect(page).toHaveURL(/\/en\//)

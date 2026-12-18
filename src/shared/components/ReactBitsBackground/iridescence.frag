@@ -58,7 +58,7 @@ void main() {
   float intensity = 0.15 * glow + 0.56 * wave + (1.0 - edge) * (0.4 * glint + 0.19 * fresnel);
   vec3 color = mix(base, sheen, visible * clamp(intensity, 0.0, 1.0));
   fragColor = vec4(color + grain * 0.028, 1.0);
-#elif defined(CHROME)
+#else
   // Glancing highlights along the folds, with a subtle grain like the cover.
   float t = uTime - 8.0;
   float x = st.x - 0.58 * st.y + 0.18 * sin(3.4 * st.y + t * 0.7)
@@ -74,13 +74,5 @@ void main() {
   float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(0.06711, 0.00584)))) - 0.5;
   float shine = (0.12 * fold + 0.62 * edge) * smoothstep(0.02, 0.62, st.x);
   fragColor = vec4(mix(ink, metal, shine) + grain * 0.026, 1.0);
-#else
-  float reflection = smoothstep(0.80, 1.0, fold) * smoothstep(0.0, 0.17, film.g - film.r);
-  vec3 base = mix(vec3(0.067, 0.090, 0.158), vec3(0.950, 0.952, 0.979), uLight);
-  vec3 blue = mix(vec3(0.17, 0.31, 0.46), vec3(0.72, 0.82, 0.91), uLight);
-  vec3 violet = mix(vec3(0.40, 0.29, 0.48), vec3(0.83, 0.75, 0.88), uLight);
-  vec3 reflectionColor = mix(blue, violet, smoothstep(0.14, 0.90, st.x) * (0.48 + 0.52 * reflection));
-  float margin = smoothstep(0.08, 0.55, length((st - vec2(0.5, 0.54)) * vec2(1.25, 1.0)));
-  fragColor = vec4(mix(base, reflectionColor, fold * mix(0.30, 1.0, margin)), 1.0);
 #endif
 }

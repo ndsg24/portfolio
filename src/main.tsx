@@ -1,5 +1,4 @@
 import './i18n/config'
-import './shared/styles/wavePalettes.css'
 
 // Expose local interaction marks to the browser performance panel without sending visitor data.
 document.addEventListener('click', (event) => {
@@ -7,11 +6,6 @@ document.addEventListener('click', (event) => {
   const action = event.target.closest<HTMLElement>('[data-event]')?.dataset.event
   if (action) performance.mark('portfolio:' + action)
 })
-
-const palette = new URLSearchParams(window.location.search).get('paleta')
-if (palette && ['grafito', 'indigo', 'cobre'].includes(palette)) {
-  document.documentElement.dataset.wave = palette
-}
 
 function waitForMotion(loader: HTMLElement) {
   return Promise.allSettled(loader.getAnimations({ subtree: true }).map((animation) => animation.finished))
