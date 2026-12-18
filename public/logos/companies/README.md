@@ -1,1 +1,0 @@
-El portafolio carga los logos WebP de `clean/` y `cencosud-300.webp` para Cencosud y Cencosud ITX. El archivo `cencosud.png` es el original. La correspondencia está en `src/features/experience/companyMarks.ts`.
