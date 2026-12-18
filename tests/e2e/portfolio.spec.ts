@@ -864,10 +864,20 @@ test.describe('Stack navigation', () => {
       const steps = page.locator('.stack-step input')
       await expect(steps).toHaveCount(9)
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
-      for (const step of await steps.all()) {
+      for (const [index, step] of (await steps.all()).entries()) {
         await step.tap()
         await expect(step).toBeChecked()
         await expect(step).toBeInViewport({ ratio: 0.99 })
+        if (width < height) {
+          const position = await step.evaluate((input) => {
+            const strip = input.closest('fieldset')
+            if (!strip) throw new Error('Missing stack navigation')
+            const rail = strip.getBoundingClientRect()
+            const item = input.getBoundingClientRect()
+            return (item.left + item.width / 2 - rail.left) / rail.width
+          })
+          expect(position).toBeCloseTo(index === 0 ? 1 / 6 : index === 8 ? 5 / 6 : 0.5, 2)
+        }
         const fits = await page.locator('#stack').evaluate((section) => {
           const bounds = (selector: string) => {
             const element = document.querySelector(selector)

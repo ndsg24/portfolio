@@ -532,22 +532,75 @@
   }
 
   .stack-steps {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 6px;
-    min-height: 152px;
-    margin-top: 6px;
-    padding-bottom: 2px;
+    grid-auto-columns: calc(100% / 3);
+    scroll-snap-type: x mandatory;
+    padding-block: 0 max(8px, 1.5dvh);
+    margin-top: 8px;
   }
 
   .stack-step {
-    padding: 9px 0 2px 4px;
-    white-space: normal;
-    font-size: clamp(0.7rem, 3.25vw, 0.95rem);
+    scroll-snap-align: center;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    padding: 0 0 4px;
+    border: 0;
+    font-size: clamp(0.7rem, 3.4vw, 0.95rem);
+    letter-spacing: -0.025em;
+  }
+
+  .stack-step::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--line-strong);
+    pointer-events: none;
+  }
+
+  .stack-step[data-built='true']::after {
+    background: var(--glass-accent);
+  }
+
+  .stack-step:has(:checked)::after {
+    background: linear-gradient(to right, var(--glass-accent) 50%, var(--line-strong) 50%);
+  }
+
+  .stack-step:first-child::after {
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .stack-step:last-child::after {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .stack-step::before,
+  .stack-step:has(:checked)::before {
+    z-index: 1;
+    top: 25px;
+    left: calc(50% - 3.5px);
+    pointer-events: none;
+  }
+
+  .stack-step:has(:checked) {
+    background: none;
+  }
+
+  .stack-step:has(:checked)::before {
+    box-shadow:
+      0 0 0 3px var(--bg),
+      0 0 0 4px var(--accent-text);
   }
 
   .stack-step small {
-    font-size: 0.66rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack-steps {
+    scroll-behavior: smooth;
   }
 }
 
