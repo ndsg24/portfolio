@@ -1,25 +1,6 @@
-import { isLanguageCode } from '../../i18n/languages'
-import type { LanguageCode, ThemeCode } from '../types'
+import type { ThemeCode } from '../types'
 
-const LANGUAGE_STORAGE_KEY = 'language'
 const THEME_STORAGE_KEY = 'portfolio-theme-v2'
-
-export function getStoredLanguagePreference(): LanguageCode | null {
-  try {
-    const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-    return isLanguageCode(storedLanguage) ? storedLanguage : null
-  } catch {
-    return null
-  }
-}
-
-export function setStoredLanguage(language: LanguageCode): void {
-  try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
-  } catch {
-    // Storage can be unavailable in restricted browser contexts.
-  }
-}
 
 export function getStoredTheme(): ThemeCode | null {
   try {

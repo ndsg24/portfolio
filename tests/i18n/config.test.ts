@@ -7,12 +7,14 @@ afterEach(() => {
 it.each([
   ['/pt/?lang=en#work', 'es', ['en-US'], 'pt', '/pt/#work'],
   ['/?lang=pt&ref=abc#contact', 'en', ['es-CL'], 'pt', '/pt/?ref=abc#contact'],
-  ['/index.html', 'en', ['pt-BR'], 'en', '/en/'],
-  ['/?lang=invalid', 'invalid', ['fr-FR', 'en-GB'], 'en', '/en/'],
-  ['/', 'invalid', ['fr-FR'], 'es', '/es/'],
-  ['/other/', 'en', ['es-CL'], 'en', '/other/'],
+  ['/index.html', 'en', ['pt-BR'], 'es', '/es/'],
+  ['/?lang=invalid', 'invalid', ['fr-FR', 'en-GB'], 'es', '/es/'],
+  ['/', 'en', ['en-US'], 'es', '/es/'],
+  ['/en/', 'es', ['es-CL'], 'en', '/en/'],
+  ['/pt/projects/legado/', 'en', [], 'pt', '/pt/projects/legado/'],
+  ['/other/', 'en', ['es-CL'], 'es', '/other/'],
 ] as const)(
-  'Should resolve language preferences for %s',
+  'Should use the URL or Spanish regardless of browser preferences for %s',
   async (path, saved, languages, expected, destination) => {
     history.replaceState(null, '', path)
     document.documentElement.lang = expected
@@ -23,12 +25,3 @@ it.each([
     expect(location.pathname + location.search + location.hash).toBe(destination)
   },
 )
-
-it('Should use the primary browser locale when the language list is empty', async () => {
-  history.replaceState(null, '', '/')
-  document.documentElement.lang = 'pt'
-  jest.spyOn(navigator, 'languages', 'get').mockReturnValue([])
-  jest.spyOn(navigator, 'language', 'get').mockReturnValue('pt-BR')
-  await import('../../src/i18n/config')
-  expect(location.pathname).toBe('/pt/')
-})

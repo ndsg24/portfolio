@@ -65,6 +65,11 @@ it('Should publish all translations in crawler discovery files', () => {
   expect(files['robots.txt']).toContain('Sitemap: https://danisilva.dev/sitemap.xml')
   const xml = new DOMParser().parseFromString(files['sitemap.xml'], 'application/xml')
   expect(xml.querySelectorAll('url')).toHaveLength(9)
+  for (const entry of xml.querySelectorAll('url')) {
+    const date = entry.querySelector('lastmod')?.textContent
+    expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(Date.parse(date ?? '')).toBeLessThanOrEqual(Date.now())
+  }
   for (const code of codes) {
     const href = languageUrl(code).href
     expect(files['llms.txt']).toContain('(' + href + ')')
