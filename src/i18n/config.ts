@@ -1,4 +1,3 @@
-import { getStoredLanguagePreference } from '../shared/lib/storage'
 import { findCase } from '../features/projects/catalog'
 import { defaultLanguage, isLanguageCode } from './languages'
 import { localLanguageUrl, pathLanguage, siteUrl } from './profile'
@@ -6,15 +5,9 @@ import { localLanguageUrl, pathLanguage, siteUrl } from './profile'
 const url = new URL(window.location.href)
 const legacy = url.searchParams.get('lang')
 const explicitLanguage = pathLanguage(url.pathname)
+// The root must match its static Spanish profile even for English-speaking crawlers.
 export const language =
-  findCase(url.pathname)?.language ??
-  explicitLanguage ??
-  (isLanguageCode(legacy) ? legacy : null) ??
-  getStoredLanguagePreference() ??
-  (navigator.languages.length ? navigator.languages : [navigator.language])
-    .map((tag) => tag.split('-')[0])
-    .find(isLanguageCode) ??
-  defaultLanguage
+  findCase(url.pathname)?.language ?? explicitLanguage ?? (isLanguageCode(legacy) ? legacy : defaultLanguage)
 
 // Preserve explicit language URLs and historical ?lang= links.
 const destination = localLanguageUrl(language, url)

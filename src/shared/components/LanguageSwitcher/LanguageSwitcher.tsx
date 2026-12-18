@@ -4,7 +4,6 @@ import { languages } from '../../../i18n/languages'
 import type { LanguageCode } from '../../types'
 import { caseUrl, findCase } from '../../../features/projects/catalog'
 import { localLanguageUrl } from '../../../i18n/profile'
-import { setStoredLanguage } from '../../lib/storage'
 import './LanguageSwitcher.css'
 
 type LanguageSwitcherProps = {
@@ -54,10 +53,9 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
     items[(next + items.length) % items.length]?.focus()
   }
 
-  function select(language: LanguageCode) {
+  function select() {
     triggerRef.current?.focus()
     setIsOpen(false)
-    setStoredLanguage(language)
     onSelect?.()
   }
 
@@ -115,7 +113,7 @@ export default function LanguageSwitcher({ currentLanguage, label, onSelect }: L
               onClick={(event) => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
                 if (currentLanguage === language.code) event.preventDefault()
-                select(language.code)
+                select()
               }}
             >
               {language.name}

@@ -188,6 +188,13 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
     )
 }
 
+// Update only when the corresponding content or search metadata changes significantly.
+const lastModified = {
+  profile: '2026-12-18',
+  legado: '2026-12-17',
+  conceoutlet: '2026-12-17',
+}
+
 function sitemap() {
   const records = [undefined, ...projects].flatMap((project) => {
     const suffix = project ? 'projects/' + project.id + '/' : ''
@@ -198,6 +205,7 @@ function sitemap() {
     return languages.flatMap(({ code }) => [
       '  <url>',
       '    <loc>' + languageUrl(code).href + suffix + '</loc>',
+      '    <lastmod>' + lastModified[project?.id ?? 'profile'] + '</lastmod>',
       ...links,
       '  </url>',
     ])

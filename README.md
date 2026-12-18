@@ -95,7 +95,9 @@ Write messages in English using [Conventional Commits](commitlint.config.mjs), f
 
 The [daily monitor](.github/workflows/monitor.yml) checks the public site and audits dependencies. Run `npm run check:site` to check the live domain against the [expected Cloudflare headers](scripts/securityHeaders.json). See [SECURITY.md](SECURITY.md) for the controls and their limits.
 
-The build generates a [sitemap](https://danisilva.dev/sitemap.xml), [crawler rules](https://danisilva.dev/robots.txt) and a [plain-text profile index](https://danisilva.dev/llms.txt). Each language page includes its own canonical URL, alternate links and JSON-LD profile.
+The build generates a [sitemap](https://danisilva.dev/sitemap.xml), [crawler rules](https://danisilva.dev/robots.txt) and a [plain-text profile index](https://danisilva.dev/llms.txt). The root serves Spanish and points to `/es/` as its canonical URL and `x-default`. Explicit links to English and Portuguese retain their own canonical URLs. The language switcher preserves the current section.
+
+Update the corresponding `lastModified` date in [portfolioPages.tsx](scripts/portfolioPages.tsx) when page content or search metadata changes significantly. Routine builds keep these dates stable.
 
 </details>
 

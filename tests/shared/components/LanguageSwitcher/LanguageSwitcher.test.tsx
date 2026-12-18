@@ -1,7 +1,6 @@
 import { expect, it, jest } from '@jest/globals'
 import { fireEvent, render, screen } from '@testing-library/react'
 import LanguageSwitcher from '../../../../src/shared/components/LanguageSwitcher/LanguageSwitcher'
-import { getStoredLanguagePreference } from '../../../../src/shared/lib/storage'
 
 it('Should wrap keyboard focus and restore it to the language trigger on Escape', () => {
   render(<LanguageSwitcher label="Language" currentLanguage="es" />)
@@ -19,7 +18,7 @@ it('Should wrap keyboard focus and restore it to the language trigger on Escape'
   expect(trigger).toHaveFocus()
 })
 
-it('Should preserve deep links and only store an explicit selection', () => {
+it('Should preserve deep links and notify only on an explicit selection', () => {
   history.replaceState(null, '', '/en/?lang=en&ref=work#stack')
   const select = jest.fn()
   render(<LanguageSwitcher label="Language" currentLanguage="en" onSelect={select} />)
@@ -33,7 +32,6 @@ it('Should preserve deep links and only store an explicit selection', () => {
   expect(select).not.toHaveBeenCalled()
   fireEvent.click(trigger)
   fireEvent.click(screen.getByRole('menuitemradio', { checked: true }))
-  expect(getStoredLanguagePreference()).toBe('en')
   expect(select).toHaveBeenCalledTimes(1)
 })
 
@@ -50,7 +48,7 @@ it('Should open with ArrowUp and support Home, End and Space without losing focu
   fireEvent.keyDown(current, { key: 'Enter' })
   expect(screen.getByRole('menu')).toBeInTheDocument()
   fireEvent.keyDown(current, { key: ' ' })
-  expect(getStoredLanguagePreference()).toBe('en')
+  expect(screen.queryByRole('menu')).toBeNull()
   expect(trigger).toHaveFocus()
 })
 
@@ -65,6 +63,6 @@ it('Should preserve the selected language on a modified click', () => {
     event.preventDefault()
   })
   fireEvent.click(link, { ctrlKey: true })
-  expect(getStoredLanguagePreference()).toBeNull()
+  expect(screen.getByRole('menuitemradio', { checked: true })).toHaveAttribute('lang', 'en')
   expect(screen.getByRole('menu')).toBeInTheDocument()
 })

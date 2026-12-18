@@ -31,6 +31,20 @@ test('Should list only canonical translations with reciprocal links', async ({ p
 
 test.describe('initial HTML without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
+  test('Should serve Spanish metadata and a crawlable square favicon at the root', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+    for (const selector of ['link[rel=canonical]', 'link[hreflang=x-default]']) {
+      await expect(page.locator(selector)).toHaveAttribute('href', languageUrl('es').href)
+    }
+    const icon = page.locator('link[rel=icon][type="image/png"]')
+    await expect(icon).toHaveAttribute('sizes', '180x180')
+    await expect(icon).toHaveAttribute('href', '/apple-touch-icon.png')
+    const response = await page.request.get('/apple-touch-icon.png')
+    expect(response.headers()['content-type']).toContain('image/png')
+    const png = await response.body()
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180])
+  })
   for (const { code } of languages) {
     test(`Should render the static profile in ${code}`, async ({ page }) => {
       const url = languageUrl(code)
@@ -90,6 +104,17 @@ test('Should support localized navigation, theme and lazy modules under CSP', as
   expect(errors).toEqual([])
 })
 
+test('Should keep Spanish as the default after an English visit', async ({ page }) => {
+  await page.goto('/en/')
+  await expect(page.locator('.site-shell')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', languageUrl('en').href)
+  await page.evaluate(() => localStorage.setItem('language', 'en'))
+  await page.goto('/?ref=search#contact')
+  await expect(page).toHaveURL(/\/es\/\?ref=search#contact$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+})
+
 test('Should reject external redirects from invalid preferences', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
@@ -100,7 +125,7 @@ test('Should reject external redirects from invalid preferences', async ({ page 
   })
   await page.goto('/?lang=invalid#unknown')
   await expect(page.locator('.site-shell')).toBeVisible()
-  await expect(page).toHaveURL('http://127.0.0.1:4173/en/#unknown')
+  await expect(page).toHaveURL('http://127.0.0.1:4173/es/#unknown')
 })
 
 test('Should reload contact without flashing the static page, another theme or other sections', async ({

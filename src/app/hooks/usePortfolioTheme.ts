@@ -4,7 +4,7 @@ import type { ThemeCode } from '../../shared/types'
 
 function applyTheme(theme: ThemeCode) {
   const root = document.documentElement
-  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+  const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]')
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
 
   root.dataset.theme = theme
