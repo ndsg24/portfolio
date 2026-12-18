@@ -289,6 +289,7 @@ const es = {
       data: 'Persistir y comunicar',
       backend: 'Ejecutar la lógica',
       frontend: 'Dar acceso',
+      ai: 'Asistentes de desarrollo',
       quality: 'Verificar y observar',
     },
     pauseTour: 'Pausar recorrido',
@@ -309,7 +310,13 @@ const es = {
       {
         id: 'architecture',
         label: 'Arquitectura',
-        items: ['Microservicios', 'DDD', 'CQRS', 'Arquitectura hexagonal'],
+        items: [
+          'Microservicios',
+          'DDD',
+          'CQRS',
+          'Arquitectura hexagonal',
+          'Arquitectura orientada a eventos',
+        ],
       },
       {
         id: 'data',
@@ -330,12 +337,14 @@ const es = {
         label: 'Infraestructura',
         items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'ai', label: 'IA', items: ['Codex', 'Claude'] },
       {
         id: 'quality',
         label: 'Calidad',
         items: [
           'TDD',
           'Jest',
+          'Cypress',
           'Pruebas unitarias',
           'Pruebas de integración',
           'Pruebas de extremo a extremo',

@@ -288,6 +288,7 @@ const en = {
       data: 'Store and exchange data',
       backend: 'Run the logic',
       frontend: 'Build the interface',
+      ai: 'Coding assistants',
       quality: 'Test and observe',
     },
     pauseTour: 'Pause tour',
@@ -308,7 +309,7 @@ const en = {
       {
         id: 'architecture',
         label: 'Architecture',
-        items: ['Microservices', 'DDD', 'CQRS', 'Hexagonal architecture'],
+        items: ['Microservices', 'DDD', 'CQRS', 'Hexagonal architecture', 'Event-driven architecture'],
       },
       {
         id: 'data',
@@ -329,12 +330,14 @@ const en = {
         label: 'Infrastructure',
         items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'ai', label: 'AI', items: ['Codex', 'Claude'] },
       {
         id: 'quality',
         label: 'Quality',
         items: [
           'TDD',
           'Jest',
+          'Cypress',
           'Unit tests',
           'Integration tests',
           'End-to-end tests',

@@ -4,6 +4,7 @@ export const stackLayerOrder = [
   'data',
   'backend',
   'frontend',
+  'ai',
   'quality',
 ] as const
 export type StackGroupId = (typeof stackLayerOrder)[number]

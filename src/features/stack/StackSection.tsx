@@ -7,6 +7,7 @@ import {
   Mail,
   Pause,
   Play,
+  SquareTerminal,
   TestTubeDiagonal,
   type Workflow,
 } from 'lucide-react'
@@ -19,6 +20,7 @@ import { useStackTour } from './useStackTour'
 import './StackSection.css'
 
 const conceptIcons: Record<string, typeof Workflow> = {
+  Codex: SquareTerminal,
   DDD: Layers,
   CQRS: GitBranch,
   TDD: TestTubeDiagonal,

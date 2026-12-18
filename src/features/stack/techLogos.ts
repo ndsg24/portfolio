@@ -1,5 +1,7 @@
 import {
   siApachekafka,
+  siClaude,
+  siCypress,
   siDocker,
   siElasticsearch,
   siExpress,
@@ -55,6 +57,8 @@ export const techLogos: Partial<Record<string, Pick<SimpleIcon, 'path'>>> = {
   'Google Cloud (GCP)': siGooglecloud,
   Docker: siDocker,
   Kubernetes: siKubernetes,
+  Claude: siClaude,
+  Cypress: siCypress,
   Jest: siJest,
   Elasticsearch: siElasticsearch,
   Grafana: siGrafana,
