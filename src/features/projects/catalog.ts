@@ -5,6 +5,7 @@ import type { LanguageCode } from '../../shared/types.ts'
 export const projects = [
   {
     id: 'legado',
+    indexable: true,
     name: 'Legado Banquetería',
     image: 'legado-banqueteria',
     url: 'https://ndsg24.github.io/legado-banqueteria/',
@@ -12,6 +13,7 @@ export const projects = [
   },
   {
     id: 'conceoutlet',
+    indexable: false,
     name: 'ConceOutlet',
     image: 'conceoutlet',
     url: 'https://ndsg24.github.io/conceoutlet/designs/modern/',
@@ -20,6 +22,10 @@ export const projects = [
 ] as const
 
 export type Project = (typeof projects)[number]
+
+export function robotsDirective(project?: Project) {
+  return project?.indexable === false ? 'noindex, follow' : 'index, follow, max-image-preview:large'
+}
 
 export function nextProject(project: Project) {
   const index = projects.findIndex(({ id }) => id === project.id)

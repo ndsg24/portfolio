@@ -97,6 +97,8 @@ The [daily monitor](.github/workflows/monitor.yml) checks the public site and au
 
 The build generates a [sitemap](https://danisilva.dev/sitemap.xml), [crawler rules](https://danisilva.dev/robots.txt) and a [plain-text profile index](https://danisilva.dev/llms.txt). The root serves Spanish and points to `/es/` as its canonical URL and `x-default`. Explicit links to English and Portuguese retain their own canonical URLs. The language switcher preserves the current section.
 
+ConceOutlet remains available in the portfolio. Its three case pages use `noindex` and are excluded from the sitemap and `llms.txt`. Keep the pages crawlable so search engines can read the directive.
+
 Update the corresponding `lastModified` date in [portfolioPages.tsx](scripts/portfolioPages.tsx) when page content or search metadata changes significantly. Routine builds keep these dates stable.
 
 </details>

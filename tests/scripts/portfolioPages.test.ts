@@ -60,11 +60,15 @@ it.each(codes)(
   },
 )
 
-it('Should publish all translations in crawler discovery files', () => {
+it('Should publish only indexable translations in crawler discovery files', () => {
   const files = discoveryFiles()
   expect(files['robots.txt']).toContain('Sitemap: https://danisilva.dev/sitemap.xml')
   const xml = new DOMParser().parseFromString(files['sitemap.xml'], 'application/xml')
-  expect(xml.querySelectorAll('url')).toHaveLength(9)
+  expect(xml.querySelectorAll('url')).toHaveLength(6)
+  for (const file of [files['sitemap.xml'], files['llms.txt']]) {
+    expect(file).not.toContain('conceoutlet')
+    for (const code of codes) expect(file).toContain(languageUrl(code).href + 'projects/legado/')
+  }
   for (const entry of xml.querySelectorAll('url')) {
     const date = entry.querySelector('lastmod')?.textContent
     expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
@@ -81,6 +85,11 @@ it.each(casePages)('Should render the localized project at $path', ({ language, 
   expect(findCase(path + 'index.html')?.project).toBe(project)
   const doc = new DOMParser().parseFromString(renderCase(template, language, project), 'text/html')
   expect(doc.documentElement.lang).toBe(language)
+  const robots = doc.querySelectorAll('meta[name="robots"]')
+  expect(robots).toHaveLength(1)
+  expect(robots[0]?.getAttribute('content')).toBe(
+    project.id === 'conceoutlet' ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+  )
   const card = 'https://danisilva.dev/projects/' + project.image + '.jpg'
   expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(card)
   expect(doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(card)

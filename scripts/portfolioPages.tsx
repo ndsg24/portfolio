@@ -1,5 +1,12 @@
 import ProjectCase from '../src/features/projects/ProjectCase.tsx'
-import { casePages, findCase, projects, caseUrl, type Project } from '../src/features/projects/catalog.ts'
+import {
+  casePages,
+  findCase,
+  projects,
+  caseUrl,
+  robotsDirective,
+  type Project,
+} from '../src/features/projects/catalog.ts'
 import ProfileDocument from './ProfileDocument.tsx'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Plugin } from 'vite'
@@ -74,6 +81,7 @@ function profileHead(language: LanguageCode) {
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
+      <meta name="robots" content={robotsDirective()} />
       <meta name="author" content={profile.fullName} />
       <link rel="canonical" href={url} />
       {alternates.map(({ lang, href }) => (
@@ -127,6 +135,7 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
   const image = new URL('projects/' + project.image + '.jpg', siteUrl).href
   const head = renderToStaticMarkup(
     <>
+      <meta name="robots" content={robotsDirective(project)} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
@@ -192,11 +201,10 @@ export function renderCase(template: string, language: LanguageCode, project: Pr
 const lastModified = {
   profile: '2026-12-18',
   legado: '2026-12-17',
-  conceoutlet: '2026-12-17',
 }
 
 function sitemap() {
-  const records = [undefined, ...projects].flatMap((project) => {
+  const records = [undefined, ...projects.filter((project) => project.indexable)].flatMap((project) => {
     const suffix = project ? 'projects/' + project.id + '/' : ''
     const links = alternates.map(
       ({ lang, href }) =>
@@ -242,10 +250,12 @@ export function discoveryFiles() {
       ),
       '',
       '## Projects',
-      ...casePages.map(
-        ({ project, language }) =>
-          '- [' + project.name + ' (' + language + ')](' + caseUrl(language, project).href + ')',
-      ),
+      ...casePages
+        .filter(({ project }) => project.indexable)
+        .map(
+          ({ project, language }) =>
+            '- [' + project.name + ' (' + language + ')](' + caseUrl(language, project).href + ')',
+        ),
       '',
       '## Profiles',
       '',

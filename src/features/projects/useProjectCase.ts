@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { languageUrl, profile } from '../../i18n/profile'
 import { seoContent } from '../../i18n/seo'
 import type { LanguageCode } from '../../shared/types'
-import { caseUrl, findCase } from './catalog'
+import { caseUrl, findCase, robotsDirective } from './catalog'
 
 function currentCase() {
   return findCase(location.pathname)?.project
@@ -27,6 +27,8 @@ export function useProjectCase(language: LanguageCode) {
 
   useLayoutEffect(() => {
     document.title = project ? project.name + ' · ' + profile.name : seoContent[language].title
+    const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    if (robots) robots.content = robotsDirective(project)
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canonical) canonical.href = project ? caseUrl(language, project).href : languageUrl(language).href
     if (project || !destination.current) return
