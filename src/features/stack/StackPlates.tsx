@@ -83,7 +83,7 @@ export default function StackPlates({
                   <path d={traces} />
                   <rect x="61" y="54" width="76" height="79" rx="9" />
                 </g>
-                {id === 'quality' ? (
+                {index === groups.length - 1 ? (
                   <image
                     href={`${import.meta.env.BASE_URL}dani-isotipo-carbon.svg`}
                     x="67"

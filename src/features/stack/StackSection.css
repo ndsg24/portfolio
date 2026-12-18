@@ -425,17 +425,59 @@
   }
 }
 
-@media (width <= 760px) {
+@media (width <= 1140px) {
+  .stack-steps {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-block: 6px 0;
+  }
+
+  .stack-step {
+    padding: 7px 12px 4px 4px;
+    gap: 1px;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .stack-step:has(:checked) {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--glass-accent) 14%, transparent),
+      transparent
+    );
+  }
+
+  .stack-step:has(:checked)::before {
+    box-shadow:
+      0 0 0 1px var(--bg),
+      0 0 0 2px var(--accent-text);
+    left: 6px;
+  }
+
+  .stack-step:has(:focus-visible) {
+    outline-offset: -2px;
+  }
+}
+
+@media (width <= 760px), (height <= 540px) and (width <= 1140px) {
   .bento-section.stack-section {
-    padding: 78px max(32px, var(--page-gutter)) 24px var(--page-gutter);
+    padding: 80px max(32px, var(--page-gutter)) max(10px, env(safe-area-inset-bottom)) var(--page-gutter);
+  }
+
+  .stack-layout {
+    height: 100%;
+    flex: none;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stack-heading h2 {
-    font-size: clamp(2.25rem, 9vw, 3.4rem);
-  }
-
-  .stack-heading {
-    flex-wrap: wrap;
+    font-size: clamp(1.75rem, 9vw, 2.75rem);
   }
 
   .stack-controls {
@@ -448,12 +490,14 @@
   }
 
   .stack-scene {
-    display: block;
+    display: contents;
   }
 
   .stack-plates {
-    height: clamp(170px, 31dvh, 315px);
-    margin: 4px auto;
+    contain: size;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
   }
 
   .stack-tools {
@@ -465,12 +509,13 @@
   }
 
   .stack-tools h3 {
-    margin: 5px 0 12px;
-    font-size: clamp(1.9rem, 8vw, 2.7rem);
+    margin: 4px 0 10px;
+    font-size: clamp(1.75rem, 8vw, 2.7rem);
   }
 
   .stack-tools li {
-    min-height: 38px;
+    min-height: clamp(32px, 4.8dvh, 48px);
+    padding-block: 4px;
     gap: 7px;
   }
 
@@ -480,61 +525,99 @@
   }
 }
 
-@media (width <= 760px) and (height < 710px) {
-  .stack-plates {
-    height: clamp(108px, 100dvh - 530px, 180px);
+/* Keep the controls in the same place as the tool lists change. */
+@media (width <= 540px), (width <= 760px) and (height > 540px) {
+  .stack-layout {
+    grid-template-rows: auto minmax(62px, 1fr) minmax(clamp(196px, 31dvh, 280px), auto) auto;
   }
 
-  .stack-tools li {
-    min-height: 34px;
-    padding-block: 4px;
-  }
-}
-
-@media (width <= 1140px) {
   .stack-steps {
-    position: relative;
-    display: flex;
-    width: 100%;
-    margin-top: 16px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 6px;
+    min-height: 152px;
+    margin-top: 6px;
+    padding-bottom: 2px;
   }
 
   .stack-step {
-    flex: 1 0 auto;
-    gap: 2px;
-    padding: 8px 12px 5px;
-    border-top: 2px solid var(--line);
-    white-space: nowrap;
+    padding: 9px 0 2px 4px;
+    white-space: normal;
+    font-size: clamp(0.7rem, 3.25vw, 0.95rem);
   }
 
-  .stack-step::before {
+  .stack-step small {
+    font-size: 0.66rem;
+  }
+}
+
+@media (height <= 540px) and (540px < width <= 1140px) {
+  .stack-layout {
+    grid-template-columns: 44% minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .stack-heading h2 {
+    font-size: 1.8rem;
+  }
+
+  .stack-tools {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+
+  .stack-plates {
+    grid-area: 2 / 1;
+  }
+
+  .stack-steps {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  .stack-tools h3 {
+    font-size: 1.6rem;
+    margin: 2px 0 6px;
+  }
+}
+
+@media (width <= 360px), (height <= 540px) and (width <= 1140px) {
+  .stack-tools li {
+    font-size: 0.78rem;
+    gap: 5px;
+    padding-block: 3px;
+  }
+
+  .stack-tools li svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (height <= 540px) and (width > 540px) and (width <= 680px) {
+  .stack-count {
     display: none;
   }
 
-  .stack-step:has(:checked) {
-    border-color: var(--accent-text);
-  }
-
-  .stack-step:has(:focus-visible) {
-    outline-offset: -2px;
+  .stack-step {
+    font-size: 0.75rem;
+    padding-right: 7px;
   }
 }
 
-@media (width <= 680px) and (height >= 810px) {
-  .stack-steps {
-    display: grid;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+@media (height <= 355px) and (540px < width <= 1140px) {
+  .bento-section.stack-section {
+    padding-block: 74px 4px;
   }
 
-  .stack-step {
-    padding: 6px 0;
-    min-height: 44px;
-    white-space: normal;
-    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+  .stack-tools li {
+    min-height: 26px;
+    padding-block: 2px;
+    line-height: 1.15;
+  }
+
+  .stack-tools h3 {
+    font-size: 1.35rem;
+    margin-block: 0 4px;
   }
 }

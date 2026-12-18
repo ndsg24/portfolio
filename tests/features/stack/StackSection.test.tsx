@@ -17,12 +17,12 @@ it('Should advance only in view, pause on demand and respect reduced motion chan
       jest.advanceTimersByTime(8000)
     })
   }
-  expect(selected()).toBe('infrastructure')
+  expect(selected()).toBe('methodologies')
   act(() => {
     visibility(0.3)
   })
   wait()
-  expect(selected()).toBe('infrastructure')
+  expect(selected()).toBe('methodologies')
   act(() => {
     visibility(1)
   })
@@ -33,14 +33,14 @@ it('Should advance only in view, pause on demand and respect reduced motion chan
   wait()
   expect(selected()).toBe('architecture')
   fireEvent.click(screen.getByRole('button', { name: copy.stack.nextLayer }))
-  expect(selected()).toBe('data')
+  expect(selected()).toBe('repositories')
   fireEvent.click(screen.getByRole('button', { name: copy.stack.playTour }))
   motion.matches = true
   act(() => {
     motion.dispatchEvent(new Event('change'))
   })
   wait()
-  expect(selected()).toBe('data')
+  expect(selected()).toBe('repositories')
   expect(pause).toHaveBeenLastCalledWith(true)
 })
 
@@ -73,13 +73,16 @@ it('Should keep layer controls, tools and diagram selection in sync', () => {
   expect(screen.getByText('Claude')).toBeInTheDocument()
   fireEvent.click(next)
   expect(screen.getByText('Cypress')).toBeInTheDocument()
+  fireEvent.click(next)
+  expect(screen.getByText('Rancher')).toBeInTheDocument()
   expect(next).toBeDisabled()
+  fireEvent.click(previous)
   fireEvent.click(previous)
   expect(screen.getByText('Codex')).toBeInTheDocument()
   fireEvent.click(previous)
   expect(frontend).toBeChecked()
-  const base = container.querySelector('[data-layer="infrastructure"]')
-  if (!base) throw new Error('Missing infrastructure plate')
+  const base = container.querySelector('[data-layer="methodologies"]')
+  if (!base) throw new Error('Missing methodology plate')
   fireEvent.click(base)
   expect(previous).toBeDisabled()
   expect(screen.queryByText('React')).not.toBeInTheDocument()
@@ -111,14 +114,14 @@ it('Should restart only after the base plate completes its release animation', (
     jest.advanceTimersByTime(6000)
   })
   expect(container.querySelector('.stack-plates')).toHaveAttribute('data-disassembling', 'true')
-  const base = container.querySelector('[data-layer="infrastructure"]')
+  const base = container.querySelector('[data-layer="methodologies"]')
   if (!base) throw new Error('Missing first layer')
   const finish = (animationName: string) =>
     fireEvent(base, Object.assign(new Event('animationend', { bubbles: true }), { animationName }))
   finish('unrelated')
   expect(last).toBeChecked()
   finish('stack-release')
-  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('methodologies')
 })
 
 it('Should cancel a running release immediately when reduced motion is enabled', () => {
@@ -130,7 +133,7 @@ it('Should cancel a running release immediately when reduced motion is enabled',
   act(() => {
     motion.dispatchEvent(new Event('change'))
   })
-  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('methodologies')
   expect(screen.getByRole('button', { name: copy.stack.playTour })).toBeInTheDocument()
 })
 
@@ -141,6 +144,6 @@ it('Should wrap without animation when playback is explicitly enabled in reduced
   act(() => {
     jest.advanceTimersByTime(8000)
   })
-  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('infrastructure')
+  expect(screen.getByRole<HTMLInputElement>('radio', { checked: true }).value).toBe('methodologies')
   expect(container.querySelector('.stack-plates')).toHaveAttribute('data-disassembling', 'false')
 })

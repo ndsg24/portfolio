@@ -849,3 +849,44 @@ test('Should inspect both screenshots and return to the selected case panel', as
   await viewer.getByRole('button', { name: 'Volver al caso' }).click()
   await expect(solution).toHaveAttribute('aria-pressed', 'true')
 })
+
+test.describe('Stack navigation', () => {
+  test.use({ hasTouch: true, isMobile: true })
+
+  test('Should keep controls and tools in view on small touch screens', async ({ page }) => {
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.goto('/es/#stack')
+      const steps = page.locator('.stack-step input')
+      await expect(steps).toHaveCount(9)
+      await page.evaluate(() => document.fonts.ready.then(() => undefined))
+      for (const step of await steps.all()) {
+        await step.tap()
+        await expect(step).toBeChecked()
+        await expect(step).toBeInViewport({ ratio: 0.99 })
+        const fits = await page.locator('#stack').evaluate((section) => {
+          const bounds = (selector: string) => {
+            const element = document.querySelector(selector)
+            if (!element) throw new Error('Missing ' + selector)
+            return element.getBoundingClientRect()
+          }
+          const tools = bounds('.stack-tools')
+          const controls = bounds('.stack-controls')
+          const strip = bounds('.stack-steps')
+          return (
+            controls.top >= bounds('.topbar').bottom &&
+            (controls.bottom <= tools.top || controls.right <= tools.left) &&
+            tools.bottom <= strip.top &&
+            strip.bottom <= window.innerHeight &&
+            section.scrollHeight <= section.clientHeight + 1
+          )
+        })
+        expect(fits).toBe(true)
+      }
+    }
+  })
+})
