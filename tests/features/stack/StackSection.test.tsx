@@ -44,6 +44,16 @@ it('Should advance only in view, pause on demand and respect reduced motion chan
   expect(pause).toHaveBeenLastCalledWith(true)
 })
 
+it('Should list only tool names without employer links in every layer', () => {
+  mount(<StackSection onBackdropPauseChange={jest.fn()} />)
+  for (const group of copy.stack.groups) {
+    fireEvent.click(screen.getByRole('radio', { name: group.label }))
+    const list = screen.getByRole('list', { name: copy.stack.toolsLabel })
+    expect(Array.from(list.children, (item) => item.textContent)).toEqual(group.items)
+    expect(list.querySelector('a, [title]')).toBeNull()
+  }
+})
+
 it('Should keep layer controls, tools and diagram selection in sync', () => {
   const { container } = mount(
     <section>
