@@ -14,7 +14,7 @@ const darkLogoSrc = `${import.meta.env.BASE_URL}logo-mark.svg`
 const lightLogoSrc = `${import.meta.env.BASE_URL}logo-mark-light.svg`
 
 function Header({ forceCompact = false }: { forceCompact?: boolean }) {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
   const { theme } = useTheme()
   const { activeSection } = useActiveSection()
   const isCompact = useHeaderCompact(activeSection !== '#home')
@@ -28,7 +28,7 @@ function Header({ forceCompact = false }: { forceCompact?: boolean }) {
         data-glass={forceCompact || activeSection !== '#home'}
         className={`topbar ${isCompact || forceCompact ? 'compact' : 'full'} ${menu.isOpen ? 'menu-open' : ''}`}
       >
-        <a className="brand" href="#home" aria-label={`Dani Silva, ${t('nav.home')}`}>
+        <a className="brand" href="#home" aria-label={`Dani Silva, ${copy.nav.home}`}>
           <img alt="" src={theme === 'light' ? lightLogoSrc : darkLogoSrc} width={120} height={42} />
         </a>
         <DesktopNavigation activeSection={activeSection} />
@@ -36,7 +36,7 @@ function Header({ forceCompact = false }: { forceCompact?: boolean }) {
         <button
           aria-controls="mobile-navigation"
           aria-expanded={menu.isOpen}
-          aria-label={t(menu.isOpen ? 'nav.menuClose' : 'nav.menuOpen')}
+          aria-label={menu.isOpen ? copy.nav.menuClose : copy.nav.menuOpen}
           className="menu-toggle"
           onClick={menu.toggle}
           ref={menuButtonRef}

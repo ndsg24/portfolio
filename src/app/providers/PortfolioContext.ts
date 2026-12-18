@@ -1,10 +1,10 @@
 import { createContext } from 'react'
 import type { LanguageCode } from '../../shared/types'
-import type { PortfolioContent, PortfolioTranslator } from '../portfolio.types'
+import type { TranslationResource } from '../../i18n/i18n.types'
 
-export type PortfolioContextValue = PortfolioContent & {
+export type PortfolioContextValue = {
   currentLanguage: LanguageCode
-  t: PortfolioTranslator
+  copy: TranslationResource
 }
 
 export const PortfolioContext = createContext<PortfolioContextValue | null>(null)

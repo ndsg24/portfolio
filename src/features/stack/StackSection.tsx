@@ -35,7 +35,8 @@ export default function StackSection({
 }: {
   onBackdropPauseChange: (paused: boolean) => void
 }) {
-  const { stackGroups, t } = usePortfolio()
+  const { copy } = usePortfolio()
+  const stackGroups = copy.stack.groups
   const groups = useMemo(
     () => [...stackGroups].sort((a, b) => stackLayerOrder.indexOf(a.id) - stackLayerOrder.indexOf(b.id)),
     [stackGroups],
@@ -67,12 +68,12 @@ export default function StackSection({
   const selected = groups[index]
   if (!selected) return null
   const PlaybackIcon = playing ? Pause : Play
-  const playbackLabel = t(playing ? 'stack.pauseTour' : 'stack.playTour')
+  const playbackLabel = playing ? copy.stack.pauseTour : copy.stack.playTour
 
   return (
     <div className="stack-layout" ref={layoutRef} data-visible={visible}>
       <header className="stack-heading">
-        <h2>{t('stack.title')}</h2>
+        <h2>{copy.stack.title}</h2>
         <div className="stack-controls">
           <span className="stack-count">
             {stepNumber(index)} / {stepNumber(groups.length - 1)}
@@ -81,7 +82,7 @@ export default function StackSection({
             type="button"
             disabled={index === 0}
             onClick={() => selectLayer(index - 1)}
-            aria-label={t('stack.previousLayer')}
+            aria-label={copy.stack.previousLayer}
           >
             <ArrowLeft />
           </button>
@@ -92,7 +93,7 @@ export default function StackSection({
             type="button"
             disabled={isLastLayer}
             onClick={() => selectLayer(index + 1)}
-            aria-label={t('stack.nextLayer')}
+            aria-label={copy.stack.nextLayer}
           >
             <ArrowRight />
           </button>
@@ -108,9 +109,9 @@ export default function StackSection({
           onDisassembled={() => selectLayer(0)}
         />
         <div className="stack-tools" id="stack-tools" key={selected.id}>
-          <p>{t(`stack.stages.${selected.id}`)}</p>
+          <p>{copy.stack.stages[selected.id]}</p>
           <h3>{selected.label}</h3>
-          <ul aria-label={t('stack.toolsLabel')}>
+          <ul aria-label={copy.stack.toolsLabel}>
             {selected.items.map((name) => {
               const logo = techLogos[name]
               const Icon = conceptIcons[name] ?? areaIcons[selected.id]
@@ -130,7 +131,7 @@ export default function StackSection({
           </ul>
         </div>
       </div>
-      <fieldset ref={stepsRef} className="stack-steps" aria-label={t('stack.areaLabel')}>
+      <fieldset ref={stepsRef} className="stack-steps" aria-label={copy.stack.areaLabel}>
         {groups.map((group, step) => (
           <label key={group.id} className="stack-step" data-built={step <= index}>
             <input

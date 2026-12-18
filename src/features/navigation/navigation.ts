@@ -1,13 +1,13 @@
 export const navigationItems = [
-  { href: '#home', labelKey: 'nav.home' },
-  { href: '#projects', labelKey: 'nav.projects' },
-  { href: '#work', labelKey: 'nav.work' },
-  { href: '#services', labelKey: 'nav.services' },
-  { href: '#principles', labelKey: 'nav.workflow' },
-  { href: '#stack', labelKey: 'nav.stack' },
-  { href: '#about', labelKey: 'nav.about' },
-  { href: '#faq', labelKey: 'nav.faq' },
-  { href: '#contact', labelKey: 'nav.contact' },
+  { href: '#home', labelKey: 'home' },
+  { href: '#projects', labelKey: 'projects' },
+  { href: '#work', labelKey: 'work' },
+  { href: '#services', labelKey: 'services' },
+  { href: '#principles', labelKey: 'workflow' },
+  { href: '#stack', labelKey: 'stack' },
+  { href: '#about', labelKey: 'about' },
+  { href: '#faq', labelKey: 'faq' },
+  { href: '#contact', labelKey: 'contact' },
 ] as const
 
 export type NavigationTarget = (typeof navigationItems)[number]['href']

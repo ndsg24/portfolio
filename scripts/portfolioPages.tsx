@@ -283,10 +283,17 @@ export function portfolioPages(): Plugin {
           (item) => item.type === 'chunk' && item.facadeModuleId?.endsWith('/app/mount.tsx'),
         )
         if (mount?.type !== 'chunk') throw new Error('Missing portfolio mount bundle')
-        const template = entry.source.replace(
-          '</head>',
-          `<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
-        )
+        // Fetch app styles early, but let the brand animation paint independently.
+        // A regular stylesheet before the profile also styles the no-script fallback.
+        const styles = Array.from(mount.viteMetadata?.importedCss ?? [], (file) => siteUrl.pathname + file)
+        const preloads = styles.map((url) => `<link rel="preload" as="style" href="${url}">`).join('')
+        const sheets = styles.map((url) => `<link rel="stylesheet" href="${url}">`).join('')
+        const template = entry.source
+          .replace(
+            '</head>',
+            `${preloads}<link rel="modulepreload" href="${siteUrl.pathname}${mount.fileName}"></head>`,
+          )
+          .replace('<!--brand-loader-->', `<!--brand-loader-->${sheets}`)
         if (!template.includes('<!--profile-head-->') || !template.includes('<div id="root"></div>')) {
           throw new Error('Missing static profile insertion point in index.html')
         }

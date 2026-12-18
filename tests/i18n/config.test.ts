@@ -18,9 +18,8 @@ it.each([
     document.documentElement.lang = expected
     localStorage.setItem('language', saved)
     jest.spyOn(navigator, 'languages', 'get').mockReturnValue(languages)
-    await import('../../src/i18n/config')
-    const { default: i18n } = await import('i18next')
-    expect(i18n.resolvedLanguage).toBe(expected)
+    const { language } = await import('../../src/i18n/config')
+    expect(language).toBe(expected)
     expect(location.pathname + location.search + location.hash).toBe(destination)
   },
 )

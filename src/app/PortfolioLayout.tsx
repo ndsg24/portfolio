@@ -25,7 +25,7 @@ import { useTheme } from './providers/useTheme'
 const StackSection = lazy(() => import('../features/stack/StackSection'))
 
 export default function PortfolioLayout() {
-  const { t, currentLanguage } = usePortfolio()
+  const { copy, currentLanguage } = usePortfolio()
   const { project, close, follow } = useProjectCase(currentLanguage)
   const { theme } = useTheme()
   const [backdropPaused, setBackdropPaused] = useState(false)
@@ -49,7 +49,7 @@ export default function PortfolioLayout() {
   return (
     <div className="site-shell" onClick={follow}>
       <a className="skip-link" href="#main-content">
-        {t('nav.skipContent')}
+        {copy.nav.skipContent}
       </a>
       <NavigationProvider caseOpen={!!project}>
         {project ? (
@@ -76,13 +76,13 @@ export default function PortfolioLayout() {
               ref={stackRef}
               tabIndex={loadStack ? -1 : 0}
               onFocus={() => setLoadStack(true)}
-              aria-label={t('nav.stack')}
+              aria-label={copy.nav.stack}
             >
               <Suspense fallback={<LazySectionFallback />}>
                 {loadStack ? (
                   <StackSection onBackdropPauseChange={setBackdropPaused} />
                 ) : (
-                  <h2>{t('stack.title')}</h2>
+                  <h2>{copy.stack.title}</h2>
                 )}
               </Suspense>
             </section>
@@ -93,7 +93,7 @@ export default function PortfolioLayout() {
           <Faq language={currentLanguage}>
             <ReactBitsBackground effect="ribbons" speed={0.78} />
           </Faq>
-          <section className="contact-section" id="contact" tabIndex={-1} aria-label={t('nav.contact')}>
+          <section className="contact-section" id="contact" tabIndex={-1} aria-label={copy.nav.contact}>
             <Contact />
             <Footer />
           </section>

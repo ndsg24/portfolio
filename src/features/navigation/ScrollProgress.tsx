@@ -25,14 +25,14 @@ function focusMarker(event: KeyboardEvent<HTMLAnchorElement>) {
 }
 
 function ScrollProgress() {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
   const { activeSection } = useActiveSection()
   const position = navigationItems.findIndex(({ href }) => href === activeSection)
   return (
     <nav
       data-surface={activeSection === '#work' ? 'journey' : undefined}
       className="section-rail"
-      aria-label={t('nav.sectionNavigation')}
+      aria-label={copy.nav.sectionNavigation}
     >
       <span
         className="section-rail-line"
@@ -41,7 +41,7 @@ function ScrollProgress() {
         style={{ '--rail-index': position } as CSSProperties}
       />
       {navigationItems.map(({ href, labelKey }) => {
-        const label = t(labelKey)
+        const label = copy.nav[labelKey]
         const isActive = activeSection === href
 
         return (

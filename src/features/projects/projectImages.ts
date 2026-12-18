@@ -3,7 +3,7 @@ export function projectImages(base: string) {
   return {
     desktop: {
       src: base + '.jpg',
-      srcSet: `${base}-480.webp 480w, ${base}-768.webp 768w, ${base}.jpg 1280w`,
+      srcSet: `${base}-480.webp 480w, ${base}-576.webp 576w, ${base}-768.webp 768w, ${base}.jpg 1280w`,
       sizes: '(max-width: 760px) 78vw, min(44vw, 860px)',
       width: 1280,
       height: 800,

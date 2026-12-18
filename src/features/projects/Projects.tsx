@@ -31,7 +31,7 @@ function ProjectPreview({ project }: { project: Project }) {
 }
 
 export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
-  const { t, currentLanguage } = usePortfolio()
+  const { copy, currentLanguage } = usePortfolio()
   const [activeIndex, setActiveIndex] = useState(() => {
     const id =
       findCase(window.location.pathname)?.project.id ??
@@ -45,7 +45,7 @@ export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
   const { layoutRef, playing, running, setPlaying } = useSectionPlayback()
   const [hoveringLink, setHoveringLink] = useState(false)
   const rotating = running && !hoveringLink && !caseOpen
-  const playbackLabel = t(playing ? 'projects.pause' : 'projects.play')
+  const playbackLabel = playing ? copy.projects.pause : copy.projects.play
 
   useEffect(() => {
     if (!rotating) return
@@ -59,14 +59,14 @@ export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
     <section id="projects" className="projects-section" tabIndex={-1} aria-labelledby="projects-title">
       <ReactBitsBackground effect="chrome" speed={0.32} paused={!playing || caseOpen} />
       <div className="projects-layout" ref={layoutRef}>
-        <h2 id="projects-title">{t('nav.projects')}</h2>
+        <h2 id="projects-title">{copy.nav.projects}</h2>
         <article className="project-detail" aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
           <div key={selected.id} className="project-cover" aria-hidden="true">
             <ProjectPreview project={selected} />
           </div>
           <div className="project-copy">
             <h3>{selected.name}</h3>
-            <p>{t('projects.' + selected.id)}</p>
+            <p>{copy.projects[selected.id]}</p>
             <div
               className="project-links"
               onFocus={() => setPlaying(false)}
@@ -79,9 +79,9 @@ export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
                 href={selected.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={selected.name + ' · ' + t('projects.' + selected.action)}
+                aria-label={selected.name + ' · ' + copy.projects[selected.action]}
               >
-                {t('projects.' + selected.action)} <ArrowUpRight aria-hidden="true" size={19} />
+                {copy.projects[selected.action]} <ArrowUpRight aria-hidden="true" size={19} />
               </a>
               <a
                 className="case-link"
@@ -89,7 +89,7 @@ export default function Projects({ caseOpen = false }: { caseOpen?: boolean }) {
                 href={caseUrl(currentLanguage, selected).pathname}
                 data-event="view_project"
               >
-                {t('cases.read')}
+                {copy.cases.read}
                 <ArrowUpRight aria-hidden="true" size={17} />
               </a>
             </div>

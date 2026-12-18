@@ -12,7 +12,8 @@ import { useExperienceTimeline } from './useExperienceTimeline'
 import './Experience.css'
 
 function Experience() {
-  const { roles: employers, t } = usePortfolio()
+  const { copy } = usePortfolio()
+  const employers = copy.roles
   const { theme } = useTheme()
   const stops = useMemo(
     () =>
@@ -71,7 +72,7 @@ function Experience() {
         {theme === 'dark' && <ReactBitsBackground effect="bruma" speed={0.24} />}
         <header className="timeline-heading">
           <div>
-            <h2 id="experience-title">{t('nav.work')}</h2>
+            <h2 id="experience-title">{copy.nav.work}</h2>
             <p className="timeline-range">2026 — 2019</p>
             <button
               type="button"
@@ -79,20 +80,20 @@ function Experience() {
               onClick={() => goTo(0)}
               disabled={active === 0}
             >
-              {t('work.latest')} <ArrowUpRight size={15} aria-hidden="true" />
+              {copy.work.latest} <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </div>
           <div className="timeline-controls">
             <button
               type="button"
               onClick={() => goTo(active - 1)}
-              aria-label={[t('work.previous'), previous?.title].filter(Boolean).join(' ')}
+              aria-label={[copy.work.previous, previous?.title].filter(Boolean).join(' ')}
               disabled={!active}
             >
               <ArrowLeft aria-hidden="true" />
               {previous && (
                 <span className="neighbor-project">
-                  <small>{t('work.previous')}</small> {previous.title}
+                  <small>{copy.work.previous}</small> {previous.title}
                 </span>
               )}
             </button>
@@ -102,12 +103,12 @@ function Experience() {
             <button
               type="button"
               onClick={() => goTo(active + 1)}
-              aria-label={[t('work.next'), next?.title].filter(Boolean).join(' ')}
+              aria-label={[copy.work.next, next?.title].filter(Boolean).join(' ')}
               disabled={active === stops.length - 1}
             >
               {next && (
                 <span className="neighbor-project">
-                  <small>{t('work.next')}</small> {next.title}
+                  <small>{copy.work.next}</small> {next.title}
                 </span>
               )}
               <ArrowRight aria-hidden="true" />
@@ -117,21 +118,21 @@ function Experience() {
 
         <CareerRoad roadRef={routeRef} stops={roadStops} />
 
-        <div className="timeline-window" role="region" aria-label={t('work.role')} tabIndex={0}>
+        <div className="timeline-window" role="region" aria-label={copy.work.role} tabIndex={0}>
           <div className="timeline-track" ref={trackRef}>
             {stops.map((stop, index) => (
               <ExperienceCard
                 key={stop.stage.id}
                 stop={stop}
                 active={index === active}
-                clientLabel={t('work.client')}
+                clientLabel={copy.work.client}
               />
             ))}
           </div>
         </div>
 
         <ExperienceMap
-          label={t('work.title')}
+          label={copy.work.title}
           stops={stops}
           employers={employers}
           active={active}

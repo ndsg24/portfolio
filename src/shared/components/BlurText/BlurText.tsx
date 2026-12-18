@@ -1,11 +1,11 @@
 import { Children, useRef, type ReactNode } from 'react'
-import { useInView } from 'framer-motion'
+import { useSeen } from '../../lib/useSeen'
 import './BlurText.css'
 
 // Word reveal adapted from David Haz's React Bits BlurText (public/react-bits-LICENSE.txt).
 export default function BlurText({ children, className = '' }: { children: ReactNode; className?: string }) {
   const paragraph = useRef<HTMLParagraphElement>(null)
-  const visible = useInView(paragraph, { once: true, amount: 0.35 })
+  const visible = useSeen(paragraph, 0.35)
   // Keep a marked phrase together, including its background, as the surrounding words come into focus.
   const pieces = Children.toArray(children).flatMap((part) =>
     typeof part === 'string' ? part.split(/(\s+)/).filter(Boolean) : part,

@@ -6,7 +6,8 @@ import WorkflowThread from './WorkflowThread'
 import './Principles.css'
 
 export default function Principles() {
-  const { principles, t } = usePortfolio()
+  const { copy } = usePortfolio()
+  const principles = copy.principles.items
   const { activeSection } = useActiveSection()
   const [paused, setPaused] = useState(false)
   const PlaybackIcon = paused ? Play : Pause
@@ -23,14 +24,14 @@ export default function Principles() {
       <div className="principles-layout">
         <div className="workflow-intro">
           <header className="bento-heading workflow-heading">
-            <p>{t('nav.principles')}</p>
-            <h2 id="principles-title">{t('principles.title')}</h2>
+            <p>{copy.nav.principles}</p>
+            <h2 id="principles-title">{copy.principles.title}</h2>
           </header>
           <button
             className="workflow-playback"
             type="button"
             onClick={() => setPaused((value) => !value)}
-            aria-label={t(paused ? 'stack.playTour' : 'stack.pauseTour')}
+            aria-label={paused ? copy.stack.playTour : copy.stack.pauseTour}
             aria-controls="workflow-steps"
           >
             <PlaybackIcon size={16} aria-hidden="true" />
@@ -55,7 +56,7 @@ export default function Principles() {
           ))}
         </ol>
         <a className="workflow-contact" href="#contact">
-          {t('principles.cta')} <ArrowUpRight size={18} aria-hidden="true" />
+          {copy.principles.cta} <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
     </section>

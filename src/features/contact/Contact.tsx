@@ -8,7 +8,7 @@ import { profile } from '../../i18n/profile'
 import './Contact.css'
 
 export default function Contact() {
-  const { t, currentLanguage } = usePortfolio()
+  const { copy, currentLanguage } = usePortfolio()
   const [status, setStatus] = useState<'copy' | 'copied' | 'manual'>('copy')
 
   useEffect(() => {
@@ -32,10 +32,10 @@ export default function Contact() {
       <div className="contact-reveal">
         <div className="contact-invitation">
           <header className="contact-heading">
-            <p>{t('nav.contact')}</p>
-            <h2>{t('contact.title')}</h2>
+            <p>{copy.nav.contact}</p>
+            <h2>{copy.contact.title}</h2>
           </header>
-          <p className="contact-copy">{t('contact.pitch')}</p>
+          <p className="contact-copy">{copy.contact.pitch}</p>
           <div className="contact-email">
             <a href={'mailto:' + profile.email} data-event="contact_email">
               {profile.email} <ArrowUpRight aria-hidden="true" />
@@ -43,8 +43,8 @@ export default function Contact() {
             <button
               type="button"
               onClick={() => void copyEmail()}
-              aria-label={t('contact.copy')}
-              title={t('contact.copy')}
+              aria-label={copy.contact.copy}
+              title={copy.contact.copy}
             >
               {status === 'copied' ? (
                 <Check aria-hidden="true" size={18} />
@@ -52,12 +52,12 @@ export default function Contact() {
                 <Copy aria-hidden="true" size={18} />
               )}
             </button>
-            <span role="status">{status === 'copy' ? '' : t('contact.' + status)}</span>
+            <span role="status">{status === 'copy' ? '' : copy.contact[status]}</span>
           </div>
           <div className="contact-actions">
             <a
               className="contact-primary"
-              aria-label={t('contact.cta')}
+              aria-label={copy.contact.cta}
               data-event="contact_linkedin"
               href={profile.linkedIn}
               target="_blank"
@@ -73,8 +73,8 @@ export default function Contact() {
         </div>
         <div className="contact-languages">
           <Languages size={18} aria-hidden="true" />
-          <span>{t('contact.languagesLabel')}</span>
-          <strong>{t('contact.languages')}</strong>
+          <span>{copy.contact.languagesLabel}</span>
+          <strong>{copy.contact.languages}</strong>
         </div>
       </div>
     </>

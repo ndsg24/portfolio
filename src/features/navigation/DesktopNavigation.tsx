@@ -6,10 +6,10 @@ type DesktopNavigationProps = {
 }
 
 export default function DesktopNavigation({ activeSection }: DesktopNavigationProps) {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
 
   return (
-    <nav className="nav-links" aria-label={t('nav.primaryNavigation')}>
+    <nav className="nav-links" aria-label={copy.nav.primaryNavigation}>
       {navigationItems.map((item) => (
         <a
           aria-current={activeSection === item.href ? 'location' : undefined}
@@ -17,7 +17,7 @@ export default function DesktopNavigation({ activeSection }: DesktopNavigationPr
           href={item.href === '#work' ? '#esmax-benefits' : item.href}
           key={item.href}
         >
-          {t(item.labelKey)}
+          {copy.nav[item.labelKey]}
         </a>
       ))}
     </nav>
