@@ -12,7 +12,7 @@ export default function HeaderActions({
   className = 'topbar-actions',
   onLanguageChanged,
 }: HeaderActionsProps) {
-  const { currentLanguage, t } = usePortfolio()
+  const { currentLanguage, copy } = usePortfolio()
   const { theme, toggleTheme } = useTheme()
 
   return (
@@ -20,7 +20,7 @@ export default function HeaderActions({
       <ThemeSwitcher onToggle={toggleTheme} theme={theme} />
       <LanguageSwitcher
         currentLanguage={currentLanguage}
-        label={t('nav.languageSelector')}
+        label={copy.nav.languageSelector}
         onSelect={onLanguageChanged}
       />
     </div>

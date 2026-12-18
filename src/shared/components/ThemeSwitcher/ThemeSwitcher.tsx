@@ -10,14 +10,14 @@ type ThemeSwitcherProps = {
 }
 
 export default function ThemeSwitcher({ onToggle, theme }: ThemeSwitcherProps) {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
   const group = useId()
 
   return (
-    <fieldset className="theme-switcher" aria-label={t('nav.themeSelector')}>
+    <fieldset className="theme-switcher" aria-label={copy.nav.themeSelector}>
       {(['light', 'dark'] as const).map((value) => {
         const Icon = value === 'light' ? Sun : Moon
-        const label = t(value === 'light' ? 'nav.themeLight' : 'nav.themeDark')
+        const label = value === 'light' ? copy.nav.themeLight : copy.nav.themeDark
         return (
           <label key={value} title={label}>
             <input

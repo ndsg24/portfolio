@@ -1,22 +1,18 @@
 import { type PropsWithChildren, useMemo } from 'react'
-import { usePortfolioContent } from '../hooks/usePortfolioContent'
-import { usePortfolioLanguage } from '../hooks/usePortfolioLanguage'
+import { content } from '../../i18n/content'
+import type { LanguageCode } from '../../shared/types'
 import { usePortfolioTheme } from '../hooks/usePortfolioTheme'
 import { PortfolioContext } from './PortfolioContext'
 import { ThemeContext } from './ThemeContext'
 
-export function PortfolioProvider({ children }: PropsWithChildren) {
-  const { currentLanguage, t } = usePortfolioLanguage()
+export function PortfolioProvider({
+  children,
+  currentLanguage,
+}: PropsWithChildren<{ currentLanguage: LanguageCode }>) {
   const { theme, toggleTheme } = usePortfolioTheme()
-  const content = usePortfolioContent(t, currentLanguage)
-
   const portfolioValue = useMemo(
-    () => ({
-      ...content,
-      currentLanguage,
-      t,
-    }),
-    [content, currentLanguage, t],
+    () => ({ currentLanguage, copy: content[currentLanguage] }),
+    [currentLanguage],
   )
   const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme])
 

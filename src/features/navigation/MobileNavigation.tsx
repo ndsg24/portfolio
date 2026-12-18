@@ -12,19 +12,19 @@ type MobileNavigationProps = {
 }
 
 export default function MobileNavigation({ activeSection, isOpen, menuRef, onClose }: MobileNavigationProps) {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
 
   return (
     <div
       aria-hidden={!isOpen}
-      aria-label={t('nav.mobileNavigation')}
+      aria-label={copy.nav.mobileNavigation}
       data-surface={activeSection === '#work' ? 'journey' : undefined}
       className={`mobile-menu ${isOpen ? 'open' : ''}`}
       id="mobile-navigation"
       ref={menuRef}
       tabIndex={-1}
     >
-      <nav className="mobile-menu-nav" aria-label={t('nav.mobileNavigation')}>
+      <nav className="mobile-menu-nav" aria-label={copy.nav.mobileNavigation}>
         {navigationItems.map((item) => (
           <a
             aria-current={activeSection === item.href ? 'location' : undefined}
@@ -33,7 +33,7 @@ export default function MobileNavigation({ activeSection, isOpen, menuRef, onClo
             key={item.href}
             onClick={onClose}
           >
-            <span>{t(item.labelKey)}</span>
+            <span>{copy.nav[item.labelKey]}</span>
             <ArrowUpRight aria-hidden="true" size={24} />
           </a>
         ))}

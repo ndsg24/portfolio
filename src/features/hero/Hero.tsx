@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useInView } from 'framer-motion'
+import { useSeen } from '../../shared/lib/useSeen'
 import { usePortfolio } from '../../app/providers/usePortfolio'
 import ReactBitsBackground from '../../shared/components/ReactBitsBackground/ReactBitsBackground'
 import { useActiveSection } from '../navigation/useActiveSection'
@@ -8,11 +8,11 @@ import { useHeroDeparture } from './useHeroDeparture'
 import './Hero.css'
 
 export default function Hero() {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
   const { activeSection } = useActiveSection()
   const heroRef = useHeroDeparture()
   const copyRef = useRef<HTMLDivElement>(null)
-  const seen = useInView(copyRef, { once: true, amount: 0.5 })
+  const seen = useSeen(copyRef, 0.5)
   return (
     <section ref={heroRef} className="hero" id="home" tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero-runway">
@@ -21,12 +21,12 @@ export default function Hero() {
           <div className="hero-layout">
             <div className="hero-copy" ref={copyRef} data-seen={seen} data-active={activeSection === '#home'}>
               <HeroIntro
-                title={t('hero.title')}
-                years={t('hero.years')}
-                latest={t('work.latest')}
-                statement={t('hero.statement')}
-                work={t('hero.ctaSecondary')}
-                contact={t('hero.ctaPrimary')}
+                title={copy.hero.title}
+                years={copy.hero.years}
+                latest={copy.work.latest}
+                statement={copy.hero.statement}
+                work={copy.hero.ctaSecondary}
+                contact={copy.hero.ctaPrimary}
               />
             </div>
           </div>

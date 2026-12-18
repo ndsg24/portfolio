@@ -4,14 +4,14 @@ import { usePortfolio } from '../../../app/providers/usePortfolio'
 import './Footer.css'
 
 function Footer() {
-  const { t } = usePortfolio()
+  const { copy } = usePortfolio()
 
   return (
     <footer className="footer">
-      <strong className="footer-identity">{t('footer.copyright')}</strong>
-      <span className="footer-meta">{t('footer.meta')}</span>
+      <strong className="footer-identity">{copy.footer.copyright}</strong>
+      <span className="footer-meta">{copy.footer.meta}</span>
       <a className="footer-back-top" href="#home">
-        {t('footer.backToTop')}
+        {copy.footer.backToTop}
         <ArrowUp size={15} aria-hidden="true" />
       </a>
     </footer>

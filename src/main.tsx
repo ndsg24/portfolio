@@ -20,7 +20,7 @@ async function startPage() {
 
     // Download and evaluate the app during the zoom, then mount in the still frame.
     const [{ mount }] = await Promise.all([import('./app/mount'), loader && waitForMotion(loader)])
-    mount(rootElement)
+    await mount(rootElement)
     if (loader?.isConnected && rootElement.isConnected) {
       loader.dataset.phase = 'revealing'
       await waitForMotion(loader)
