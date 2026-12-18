@@ -232,7 +232,7 @@ const en = {
         {
           id: 'falabella-atlas',
           contributions: [
-            'Led the migration of a logistics system from C# to TypeScript across the frontend and backend. Built operations tools with React, Next.js and Node.js.',
+            'Led the migration of a logistics system to TypeScript across the frontend and backend. Built operations tools with React, Next.js and Node.js.',
           ],
         },
       ],
@@ -303,7 +303,7 @@ const en = {
       {
         id: 'backend',
         label: 'Backend',
-        items: ['Node.js', 'NestJS', 'Express', 'Go', 'C#', '.NET', 'Laravel'],
+        items: ['Node.js', 'NestJS', 'Express', 'Go', 'Laravel'],
       },
       {
         id: 'architecture',
