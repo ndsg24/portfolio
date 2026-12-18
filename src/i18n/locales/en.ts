@@ -288,6 +288,8 @@ const en = {
       data: 'Store and exchange data',
       backend: 'Run the logic',
       frontend: 'Build the interface',
+      repositories: 'Version control',
+      methodologies: 'Organize team workflows',
       ai: 'Coding assistants',
       quality: 'Test and observe',
     },
@@ -328,8 +330,10 @@ const en = {
       {
         id: 'infrastructure',
         label: 'Infrastructure',
-        items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
+        items: ['Docker', 'Kubernetes', 'Argo', 'Rancher', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'repositories', label: 'Repositories', items: ['Bitbucket', 'GitLab', 'GitHub', 'Azure DevOps'] },
+      { id: 'methodologies', label: 'Methodologies', items: ['Scrum', 'Kanban'] },
       { id: 'ai', label: 'AI', items: ['Codex', 'Claude'] },
       {
         id: 'quality',

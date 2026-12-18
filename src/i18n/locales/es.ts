@@ -289,6 +289,8 @@ const es = {
       data: 'Persistir y comunicar',
       backend: 'Ejecutar la lógica',
       frontend: 'Dar acceso',
+      repositories: 'Versionar el código',
+      methodologies: 'Organizar el trabajo',
       ai: 'Asistentes de desarrollo',
       quality: 'Verificar y observar',
     },
@@ -335,8 +337,10 @@ const es = {
       {
         id: 'infrastructure',
         label: 'Infraestructura',
-        items: ['Docker', 'Kubernetes', 'AWS', 'Google Cloud (GCP)', 'Azure'],
+        items: ['Docker', 'Kubernetes', 'Argo', 'Rancher', 'AWS', 'Google Cloud (GCP)', 'Azure'],
       },
+      { id: 'repositories', label: 'Repositorios', items: ['Bitbucket', 'GitLab', 'GitHub', 'Azure DevOps'] },
+      { id: 'methodologies', label: 'Metodologías', items: ['Scrum', 'Kanban'] },
       { id: 'ai', label: 'IA', items: ['Codex', 'Claude'] },
       {
         id: 'quality',

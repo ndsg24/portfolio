@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   GitBranch,
+  IterationCw,
   Layers,
   Mail,
   Pause,
@@ -20,6 +21,7 @@ import { useStackTour } from './useStackTour'
 import './StackSection.css'
 
 const conceptIcons: Record<string, typeof Workflow> = {
+  Scrum: IterationCw,
   Codex: SquareTerminal,
   DDD: Layers,
   CQRS: GitBranch,

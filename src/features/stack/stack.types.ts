@@ -2,6 +2,8 @@ export const stackLayerOrder = [
   'infrastructure',
   'architecture',
   'data',
+  'methodologies',
+  'repositories',
   'backend',
   'frontend',
   'ai',
